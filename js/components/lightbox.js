@@ -38,10 +38,18 @@ window.Fengwei.lightbox = (function () {
 
     tagsEl.innerHTML = '';
     (item.tags || []).forEach(function (tag) {
-      const span = document.createElement('span');
-      span.className = 'lightbox-tag';
-      span.textContent = '#' + tag;
-      tagsEl.appendChild(span);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'lightbox-tag';
+      btn.textContent = '#' + tag;
+      btn.title = '查看所有 #' + tag + ' 作品';
+      btn.addEventListener('click', function () {
+        close();
+        if (window.Fengwei && window.Fengwei.gallery && window.Fengwei.gallery.filterByTag) {
+          window.Fengwei.gallery.filterByTag(tag);
+        }
+      });
+      tagsEl.appendChild(btn);
     });
 
     if (igLinkEl && window.Fengwei.siteConfig) {
