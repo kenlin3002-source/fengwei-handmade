@@ -1,0 +1,9 @@
+# 原始未壓縮圖檔保留於本機 photo/，僅推送優化後的 assets/ 上線以保持網站與倉庫輕量
+photo/
+
+# 系統與編輯器暫存檔
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
+*.pyc

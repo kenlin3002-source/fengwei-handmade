@@ -1,0 +1,49 @@
+/* =========================================================
+   鳳尾手作｜設計系統變數 (Design Tokens)
+   延續溫暖日系布作質感：米白亞麻 × 深棕 × 莫蘭迪暖綠 × 陶土紅
+   ========================================================= */
+
+:root {
+  /* 品牌色彩系統 */
+  --bg-linen: #FAF7F2;
+  --bg-card: #FFFDF9;
+  --bg-subtle: #F3EDE3;
+  --bg-warm-tint: #F7F1E7;
+
+  --text-main: #3E362E;
+  --text-sub: #6B5E51;
+  --text-muted: #938577;
+
+  --sage: #73866E;
+  --sage-deep: #53654E;
+  --sage-soft: #EEF3EC;
+  --sage-border: #C5D1C0;
+
+  --clay: #C26D53;
+  --clay-deep: #A4543C;
+  --clay-soft: #FAF0EC;
+  --clay-border: #E5C2B6;
+
+  --border-warm: #E7DDD0;
+  --stitch: #D8CDBE;
+
+  /* 字體 */
+  --font-serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
+  --font-sans: 'Noto Sans TC', 'PingFang TC', 'Hiragino Sans TC', 'Microsoft JhengHei', sans-serif;
+
+  /* 陰影與圓角 */
+  --shadow-soft: 0 8px 28px rgba(62, 54, 46, 0.06);
+  --shadow-hover: 0 14px 36px rgba(62, 54, 46, 0.11);
+  --shadow-float: 0 18px 44px rgba(62, 54, 46, 0.14);
+
+  --radius-xl: 24px;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+
+  /* 版面寬度與間距 */
+  --container-max: 1120px;
+  --nav-height: 70px;
+  --section-py: clamp(64px, 8vw, 108px);
+}

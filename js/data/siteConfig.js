@@ -1,0 +1,26 @@
+/* =========================================================
+   鳳尾手作｜網站設定與品牌資訊 (Site Configuration)
+   未來若要新增 LINE 連結、修改標語或調整課程項目，改這裡即可！
+   ========================================================= */
+
+window.Fengwei = window.Fengwei || {};
+
+window.Fengwei.siteConfig = {
+  brandName: '鳳尾手作',
+  brandEn: 'Fengwei Handmade',
+  founder: '婉碧老師',
+  slogan: '因為喜歡而開始～ 因為開始而喜歡～',
+  links: {
+    instagram: 'https://www.instagram.com/fengwei36/',
+    instagramHandle: '@fengwei36',
+    pinkoi: 'https://www.pinkoi.com/store/joe68823',
+    pinkoiStore: 'pinkoi.com/store/joe68823',
+  },
+  categories: [
+    { id: 'all', label: '全部作品' },
+    { id: 'bags', label: '包袋提袋' },
+    { id: 'tissue', label: '面紙套系列' },
+    { id: 'pouches', label: '日常布小物' },
+    { id: 'seasonal', label: '季節特色' },
+  ],
+};
