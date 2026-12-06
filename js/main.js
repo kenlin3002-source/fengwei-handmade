@@ -15,6 +15,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const yearEl = document.getElementById('copyrightYear');
   if (yearEl) {
-    yearEl.textContent = String(new Date().getFullYear());
+    yearEl.textContent = String(Math.max(2027, new Date().getFullYear()));
   }
 });
