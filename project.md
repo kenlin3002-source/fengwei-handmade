@@ -77,20 +77,26 @@ Fengwei/
 │   └── sections.css            # 各區塊版面、Grid、LightBox、RWD 斷點
 ├── js/
 │   ├── data/
-│   │   ├── siteConfig.js       # 品牌設定、外部連結、分類定義 (categories)
-│   │   └── works.js            # 作品資料庫（每筆含 id, title, category, shortDesc, detailDesc, image, tags）
+│   │   ├── siteConfig.js       # 品牌設定、外部連結、分類定義 (categories) 與精選上限 (featuredLimit)
+│   │   └── works.js            # 作品資料庫（支援單張 image 或多張 images 陣列、featured 精選標記）
 │   ├── components/
-│   │   ├── gallery.js          # 分類切換、#標籤 雙向篩選與卡片渲染
-│   │   ├── lightbox.js         # 大圖燈箱（Esc / ← / → 鍵盤操作、燈箱內 #標籤 聯動）
+│   │   ├── gallery.js          # 精選/分類切換、#標籤 雙向篩選與多圖標記卡片渲染
+│   │   ├── lightbox.js         # 大圖燈箱（Esc / ← / →、多圖圓點與手機左右滑動、燈箱內 #標籤 聯動）
 │   │   └── navigation.js       # Sticky Header、手機抽屜選單、IntersectionObserver 淡入
 │   └── main.js                 # 入口初始化與版權年份下限邏輯
 ├── assets/
 │   ├── brand/                  # logo-transparent.png, logo-portrait.png, logo-card.png, favicon.png
 │   ├── images/hero/            # 主視覺圖（最大邊 1600px, JPEG q86）
 │   └── images/works/           # 作品圖（最大邊 1200px, JPEG q86）
-├── photo/                      # 原始未壓縮照片（.gitignore 排除，不上傳 GitHub）
+├── photo/                      # 原始未壓縮照片庫（.gitignore 排除，不上傳 GitHub）
+│   ├── _brand/                 # Logo 與主視覺原圖
+│   ├── bags/                   # 包袋提袋原圖
+│   ├── pouches/                # 日常布小物原圖
+│   ├── tissue/                 # 面紙套系列原圖
+│   ├── seasonal/               # 季節特色原圖
+│   └── inbox/                  # 尚未整理／未上架暫存收件匣（optimize_assets.py 自動略過）
 ├── scripts/
-│   └── optimize_assets.py      # 圖片批次壓縮與 EXIF 自動轉正腳本
+│   └── optimize_assets.py      # 遞迴掃描分類資料夾、略過 inbox/、批次壓縮與 EXIF 自動轉正腳本
 ├── project.md                  # 本技術與品牌手冊
 ├── .gitignore
 └── README.md
@@ -146,7 +152,7 @@ Fengwei/
 
 ### Phase 1 — 作品擴充與相簿體驗升級（12 月中～1 月初）
 - **12/14 研習成果**：活動結束後將忠孝國中研習現場照與成果作品補充至 `#workshop` 區塊。
-- **單件作品多角度輪播**：擴充 `works.js` schema，支援 `images: [...]` 陣列（同時向後相容單張 `image`），讓同一件作品的正面、內裡、包布釦細節可在燈箱內左右滑動檢視。
+- **✅ 單件作品多角度輪播（2026-12-10 已實作）**：已擴充 `works.js` schema 支援 `images: [...]` 陣列（同時向後相容單張 `image`），同一件作品的細節照或同主題系列（如聖誕掛飾、鉤織水壺袋）可合併為單張代表卡並在燈箱內左右滑動／點擊圓點檢視。
 - **熱門 `#標籤` 快捷列**：當作品累積達 30+ 件時，在 `#works` 上方自動依標籤出現頻率排序渲染 Top N 常用標籤列。
 
 ### Phase 2 — 品牌差異化核心功能（1 月寒假）
@@ -161,3 +167,22 @@ Fengwei/
 
 ### Phase 4 — 品牌門面進階打磨（選配）
 - 綁定專屬網域（Custom Domain）至 GitHub Pages、新增 LINE 官方連結（於 `siteConfig.js` 擴充）、製作實體市集／研習立牌用 QR Code 小卡。
+
+---
+
+## 10. 結構演進與變更紀錄（Changelog）
+
+### 2026-12-10 — 作品集策展架構升級、RWD 修復與季節特色擴充（commit `2fb6bd5`）
+1. **原始素材庫 (`photo/`) 分類管理與腳本升級**：
+   - 建立 `_brand/`、`bags/`、`pouches/`、`tissue/`、`seasonal/` 與未上架暫存區 `inbox/` 子資料夾。
+   - 升級 `scripts/optimize_assets.py` 為遞迴掃描各分類資料夾，並自動略過 `inbox/`。
+2. **「全部作品」改為「精選作品」策展上限機制**：
+   - `siteConfig.js` 將預設分類改為 `精選作品`（`featured`）並設定 `featuredLimit: 9`（桌機 3×3 排），`gallery.js` 亦保留舊版 `?cat=all` URL 相容映射。
+3. **多圖系列卡片與無拉條燈箱升級**：
+   - `works.js` 支援 `images: [...]` 多圖陣列，將「小魚牛奶盒面紙套」與其細節圖合併，並收斂多款聖誕樹為「聖誕掛飾・迷你聖誕樹」系列卡。
+   - `gallery.js` 卡片縮圖新增 `N 張照片` 提示標籤；`lightbox.js` 支援圖片內建圓點切換、計數器（`照片 X / Y`）、手機觸控左右滑動（Touch Swipe）及開啟/切換自動重設捲軸。
+   - `sections.css` 移除 `.lightbox-info` 內部垂直拉條並收斂手機版高度比例，僅於極限矮螢幕（`@media (max-height: 540px)`）啟用外層 `.lightbox` 捲動備援。
+4. **「關於鳳尾手作」跨裝置拼貼修復**：
+   - 修正 `.about-collage` 在窄螢幕因 `align-items: end` 造成的左側上方留白問題，手機版改採 `display: contents` 讓兩張照片等高並排、標語框滿版置底。
+5. **季節特色擴充**：
+   - 經 Instagram `@fengwei36` 挑選並匯入 10 張高畫質原圖至 `photo/seasonal/`，使「季節特色」擴充至 7 張代表卡（全站共 22 件作品、33 個資產檔案，桌機／手機全站結構驗證零錯誤）。
