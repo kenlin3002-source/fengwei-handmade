@@ -23,4 +23,14 @@ window.Fengwei.siteConfig = {
     { id: 'pouches', label: '日常布小物' },
     { id: 'seasonal', label: '季節特色' },
   ],
+  getCategoryLabel: function (categoryId) {
+    if (!this._categoryMap) {
+      this._categoryMap = new Map(
+        (this.categories || []).map(function (c) {
+          return [c.id, c.label];
+        })
+      );
+    }
+    return this._categoryMap.get(categoryId) || '';
+  },
 };

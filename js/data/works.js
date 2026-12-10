@@ -3,7 +3,7 @@
    新增作品方式：
    1. 將新照片放入 photo/ 資料夾
    2. 執行 python scripts/optimize_assets.py 自動壓縮至 assets/images/works/
-   3. 在下方陣列新增一筆作品物件，頁面、分類與 #標籤 篩選會自動更新！
+   3. 在下方陣列新增一筆作品物件（只需填 category ID，顯示名稱會自動從 siteConfig.js 取得）
    ========================================================= */
 
 window.Fengwei = window.Fengwei || {};
@@ -13,7 +13,6 @@ window.Fengwei.works = [
     id: 'flower-tote',
     title: '花朵日常提袋',
     category: 'bags',
-    categoryLabel: '包袋提袋',
     image: 'assets/images/works/flowerbag.jpg',
     shortDesc: '輕巧隨性的棉麻提袋，陪你輕鬆出門散步與採買。',
     detailDesc:
@@ -24,7 +23,6 @@ window.Fengwei.works = [
     id: 'monochrome-crossbody',
     title: '隨性花朵斜背包',
     category: 'bags',
-    categoryLabel: '包袋提袋',
     image: 'assets/images/works/bag1.jpg',
     shortDesc: '圓弧貼身剪裁搭配可調式背帶，輕鬆融入每天的穿搭。',
     detailDesc:
@@ -35,7 +33,6 @@ window.Fengwei.works = [
     id: 'mist-blue-cat-tote',
     title: '小貓日常提袋',
     category: 'bags',
-    categoryLabel: '包袋提袋',
     image: 'assets/images/works/bag2.jpg',
     shortDesc: '方正挺括的手提包型，書本與日常小物都能整齊收納。',
     detailDesc:
@@ -46,7 +43,6 @@ window.Fengwei.works = [
     id: 'snow-fairy-shoulder-bag',
     title: '小鳥圓弧肩背包',
     category: 'bags',
-    categoryLabel: '包袋提袋',
     image: 'assets/images/works/modelbad.jpg',
     shortDesc: '溫柔拼接帆布與圓潤輪廓，背在肩上自然又輕盈。',
     detailDesc:
@@ -57,7 +53,6 @@ window.Fengwei.works = [
     id: 'dusty-poppy-tissue',
     title: '花開面紙套',
     category: 'tissue',
-    categoryLabel: '面紙套系列',
     image: 'assets/images/works/tissuebag3.jpg',
     shortDesc: '幫面紙穿上布衣裳，為書桌或客廳添上一點生活溫度。',
     detailDesc:
@@ -68,7 +63,6 @@ window.Fengwei.works = [
     id: 'trout-tissue-cover',
     title: '小魚牛奶盒面紙套',
     category: 'tissue',
-    categoryLabel: '面紙套系列',
     image: 'assets/images/works/tissuebag.jpg',
     shortDesc: '可愛的牛奶盒立體造型，搭配手工包布釦與棉繩扣環。',
     detailDesc:
@@ -79,7 +73,6 @@ window.Fengwei.works = [
     id: 'trout-button-detail',
     title: '小魚牛奶盒面紙套・細節',
     category: 'tissue',
-    categoryLabel: '面紙套系列',
     image: 'assets/images/works/tissuebag2.jpg',
     shortDesc: '藏在手工包布釦與工整車線裡的小小巧思。',
     detailDesc:
@@ -90,7 +83,6 @@ window.Fengwei.works = [
     id: 'camellia-snap-pouch',
     title: '花花壓釦小方包',
     category: 'pouches',
-    categoryLabel: '日常布小物',
     image: 'assets/images/works/squarebag1.jpg',
     shortDesc: '輕巧順手的翻蓋小方包，收納卡片、零錢或耳機都剛剛好。',
     detailDesc:
@@ -101,7 +93,6 @@ window.Fengwei.works = [
     id: 'black-cat-snap-pouch',
     title: '小黑貓壓釦小方包',
     category: 'pouches',
-    categoryLabel: '日常布小物',
     image: 'assets/images/works/squarebad2.jpg',
     shortDesc: '俏皮小貓陪伴的輕巧方包，日常隨身小物輕鬆歸位。',
     detailDesc:
@@ -112,7 +103,6 @@ window.Fengwei.works = [
     id: 'cream-flower-wrist-wallet',
     title: '花朵手腕短夾',
     category: 'pouches',
-    categoryLabel: '日常布小物',
     image: 'assets/images/works/moneybag3.jpg',
     shortDesc: '附可拆式手腕掛繩，午休買咖啡一拎就能輕鬆出門。',
     detailDesc:
@@ -123,7 +113,6 @@ window.Fengwei.works = [
     id: 'cream-cat-tote',
     title: '慵懶小貓提袋',
     category: 'bags',
-    categoryLabel: '包袋提袋',
     image: 'assets/images/works/catbag.jpg',
     shortDesc: '輕盈柔軟的棉麻手提袋，陪愛貓的你度過療癒的每一天。',
     detailDesc:
@@ -134,7 +123,6 @@ window.Fengwei.works = [
     id: 'silhouette-cat-tote',
     title: '小黑貓提袋',
     category: 'bags',
-    categoryLabel: '包袋提袋',
     image: 'assets/images/works/catbag2.jpg',
     shortDesc: '簡約俏皮的日常手提袋，輕巧好搭又耐看。',
     detailDesc:
@@ -145,7 +133,6 @@ window.Fengwei.works = [
     id: 'drink-bottle-carriers',
     title: '日常飲料提袋',
     category: 'bags',
-    categoryLabel: '包袋提袋',
     image: 'assets/images/works/bottlebag.jpg',
     shortDesc: '立體剪裁搭寬版提把，手搖飲與保溫瓶都能穩穩帶著走。',
     detailDesc:
@@ -156,7 +143,6 @@ window.Fengwei.works = [
     id: 'blue-cat-coin-pouch',
     title: '小貓拉鍊零錢包',
     category: 'pouches',
-    categoryLabel: '日常布小物',
     image: 'assets/images/works/catmoneybag.jpg',
     shortDesc: '圓弧底角與柔軟鋪棉手感，零錢與鑰匙都能安心收好。',
     detailDesc:
@@ -167,7 +153,6 @@ window.Fengwei.works = [
     id: 'indigo-hydrangea-pouch',
     title: '小花拉鍊零錢包',
     category: 'pouches',
-    categoryLabel: '日常布小物',
     image: 'assets/images/works/moneybag2.jpg',
     shortDesc: '清爽耐看的拉鍊小包，收票卡、零錢或線材都很順手。',
     detailDesc:
@@ -178,7 +163,6 @@ window.Fengwei.works = [
     id: 'lavender-daisy-pencil-case',
     title: '小雛菊立體筆袋',
     category: 'pouches',
-    categoryLabel: '日常布小物',
     image: 'assets/images/works/pancelbox.jpg',
     shortDesc: '梯形立體底部穩穩站好，讓書桌上的文具一目了然。',
     detailDesc:
@@ -189,7 +173,6 @@ window.Fengwei.works = [
     id: 'japanese-brocade-sachet',
     title: '和風三角香包',
     category: 'seasonal',
-    categoryLabel: '季節特色',
     image: 'assets/images/works/special.jpg',
     shortDesc: '立體飽滿的三角小香包，綴以溫潤木珠與小掛繩。',
     detailDesc:
@@ -200,7 +183,6 @@ window.Fengwei.works = [
     id: 'fabric-christmas-trees',
     title: '布作迷你聖誕樹',
     category: 'seasonal',
-    categoryLabel: '季節特色',
     image: 'assets/images/works/chrismastree.jpg',
     shortDesc: '用喜愛的布塊縫出立體小樹，點亮冬日的小小儀式感。',
     detailDesc:

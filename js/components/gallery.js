@@ -1,6 +1,6 @@
 /* =========================================================
    鳳尾手作｜作品集篩選與卡片渲染元件 (Gallery Component)
-   支援「品項分類」與「#標籤」雙向篩選
+   支援「品項分類」與「#標籤」雙向篩選、URL Deep Linking、安全 DOM 渲染
    ========================================================= */
 
 window.Fengwei = window.Fengwei || {};
@@ -8,10 +8,41 @@ window.Fengwei = window.Fengwei || {};
 window.Fengwei.gallery = (function () {
   let activeCategory = 'all';
   let activeTag = '';
+  let worksData = null;
   let filterBarEl, tagBarEl, gridEl;
 
+  /**
+   * 資料讀取層（Data Accessor）：
+   * 目前讀取 window.Fengwei.works 靜態資料；
+   * 未來若切換為外部 API (fetch)，只需替換此層並呼叫 setWorks() 即可。
+   */
+  function getAllWorks() {
+    if (Array.isArray(worksData)) return worksData;
+    return (window.Fengwei && window.Fengwei.works) || [];
+  }
+
+  function setWorks(list) {
+    worksData = Array.isArray(list) ? list : [];
+    renderAll();
+  }
+
+  function getCategoryLabel(categoryId) {
+    const cfg = window.Fengwei && window.Fengwei.siteConfig;
+    if (cfg && typeof cfg.getCategoryLabel === 'function') {
+      return cfg.getCategoryLabel(categoryId);
+    }
+    return '';
+  }
+
+  function isValidCategory(categoryId) {
+    const categories = (window.Fengwei.siteConfig && window.Fengwei.siteConfig.categories) || [];
+    return categories.some(function (cat) {
+      return cat.id === categoryId;
+    });
+  }
+
   function getFilteredWorks() {
-    const all = window.Fengwei.works || [];
+    const all = getAllWorks();
     if (activeTag) {
       return all.filter(function (w) {
         return Array.isArray(w.tags) && w.tags.indexOf(activeTag) !== -1;
@@ -24,16 +55,76 @@ window.Fengwei.gallery = (function () {
   }
 
   function countByCategory(catId) {
-    const all = window.Fengwei.works || [];
+    const all = getAllWorks();
     if (catId === 'all') return all.length;
     return all.filter(function (w) {
       return w.category === catId;
     }).length;
   }
 
+  function syncFilterUrl(mode) {
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('work');
+      if (activeTag) {
+        url.searchParams.set('tag', activeTag);
+        url.searchParams.delete('cat');
+      } else {
+        url.searchParams.delete('tag');
+        if (activeCategory && activeCategory !== 'all') {
+          url.searchParams.set('cat', activeCategory);
+        } else {
+          url.searchParams.delete('cat');
+        }
+      }
+      const nextUrl = url.pathname + url.search + url.hash;
+      if (mode === 'replace') {
+        window.history.replaceState({ cat: activeCategory, tag: activeTag }, '', nextUrl);
+      } else {
+        window.history.pushState({ cat: activeCategory, tag: activeTag }, '', nextUrl);
+      }
+    } catch (_) {
+      // 忽略受限環境的 history API 錯誤
+    }
+  }
+
+  function createZoomIcon() {
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('width', '16');
+    svg.setAttribute('height', '16');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '2.2');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+
+    const circle = document.createElementNS(svgNS, 'circle');
+    circle.setAttribute('cx', '11');
+    circle.setAttribute('cy', '11');
+    circle.setAttribute('r', '8');
+    svg.appendChild(circle);
+
+    [
+      ['21', '21', '16.65', '16.65'],
+      ['11', '8', '11', '14'],
+      ['8', '11', '14', '11'],
+    ].forEach(function (coords) {
+      const line = document.createElementNS(svgNS, 'line');
+      line.setAttribute('x1', coords[0]);
+      line.setAttribute('y1', coords[1]);
+      line.setAttribute('x2', coords[2]);
+      line.setAttribute('y2', coords[3]);
+      svg.appendChild(line);
+    });
+
+    return svg;
+  }
+
   function renderFilters() {
     const categories = (window.Fengwei.siteConfig && window.Fengwei.siteConfig.categories) || [];
-    filterBarEl.innerHTML = '';
+    filterBarEl.textContent = '';
 
     categories.forEach(function (cat) {
       const count = countByCategory(cat.id);
@@ -42,14 +133,21 @@ window.Fengwei.gallery = (function () {
       btn.type = 'button';
       btn.className = 'filter-btn' + (isSelected ? ' is-active' : '');
       btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-      btn.innerHTML =
-        '<span>' + cat.label + '</span>' +
-        '<span class="filter-count">' + count + '</span>';
+
+      const labelSpan = document.createElement('span');
+      labelSpan.textContent = cat.label;
+      const countSpan = document.createElement('span');
+      countSpan.className = 'filter-count';
+      countSpan.textContent = String(count);
+
+      btn.appendChild(labelSpan);
+      btn.appendChild(countSpan);
 
       btn.addEventListener('click', function () {
         activeCategory = cat.id;
         activeTag = '';
         renderAll();
+        syncFilterUrl('push');
       });
 
       filterBarEl.appendChild(btn);
@@ -58,89 +156,112 @@ window.Fengwei.gallery = (function () {
 
   function renderActiveTagBar(count) {
     if (!tagBarEl) return;
+    tagBarEl.textContent = '';
+
     if (!activeTag) {
       tagBarEl.classList.remove('is-visible');
-      tagBarEl.innerHTML = '';
       return;
     }
 
     tagBarEl.classList.add('is-visible');
-    tagBarEl.innerHTML =
-      '<div class="active-tag-chip">' +
-        '<span>篩選標籤：#' + activeTag + '（' + count + ' 件）</span>' +
-        '<button type="button" class="active-tag-clear" id="clearTagFilter">查看全部 ✕</button>' +
-      '</div>';
 
-    const clearBtn = document.getElementById('clearTagFilter');
-    if (clearBtn) {
-      clearBtn.addEventListener('click', function () {
-        activeTag = '';
-        activeCategory = 'all';
-        renderAll();
-      });
-    }
+    const chip = document.createElement('div');
+    chip.className = 'active-tag-chip';
+
+    const labelSpan = document.createElement('span');
+    labelSpan.textContent = '篩選標籤：#' + activeTag + '（' + count + ' 件）';
+
+    const clearBtn = document.createElement('button');
+    clearBtn.type = 'button';
+    clearBtn.className = 'active-tag-clear';
+    clearBtn.id = 'clearTagFilter';
+    clearBtn.textContent = '查看全部 ✕';
+    clearBtn.addEventListener('click', function () {
+      activeTag = '';
+      activeCategory = 'all';
+      renderAll();
+      syncFilterUrl('push');
+    });
+
+    chip.appendChild(labelSpan);
+    chip.appendChild(clearBtn);
+    tagBarEl.appendChild(chip);
   }
 
   function renderGrid() {
     const list = getFilteredWorks();
     renderActiveTagBar(list.length);
-    gridEl.innerHTML = '';
+    gridEl.textContent = '';
 
     list.forEach(function (item, idx) {
       const card = document.createElement('article');
       card.className = 'work-card';
-      card.setAttribute('tabindex', '0');
-      card.setAttribute('role', 'button');
-      card.setAttribute('aria-label', '查看作品：' + item.title);
 
-      const tagsHtml = (item.tags || [])
-        .map(function (t) {
-          const activeClass = t === activeTag ? ' is-active' : '';
-          return '<button type="button" class="work-card-tag' + activeClass + '" data-tag="' + t + '">#' + t + '</button>';
-        })
-        .join('');
+      // 縮圖區
+      const thumb = document.createElement('div');
+      thumb.className = 'work-thumb';
 
-      card.innerHTML =
-        '<div class="work-thumb">' +
-          '<img src="' + item.image + '" alt="' + item.title + '" loading="lazy">' +
-          '<span class="work-cat-badge">' + item.categoryLabel + '</span>' +
-          '<span class="work-zoom-hint" aria-hidden="true">' +
-            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
-              '<circle cx="11" cy="11" r="8"></circle>' +
-              '<line x1="21" y1="21" x2="16.65" y2="16.65"></line>' +
-              '<line x1="11" y1="8" x2="11" y2="14"></line>' +
-              '<line x1="8" y1="11" x2="14" y2="11"></line>' +
-            '</svg>' +
-          '</span>' +
-        '</div>' +
-        '<div class="work-body">' +
-          '<h3 class="work-title">' + item.title + '</h3>' +
-          '<p class="work-desc">' + item.shortDesc + '</p>' +
-          '<div class="work-card-tags">' + tagsHtml + '</div>' +
-        '</div>';
+      const img = document.createElement('img');
+      img.src = item.image;
+      img.alt = item.title;
+      img.loading = 'lazy';
 
-      // 點擊卡片上的 #標籤 直接篩選，不開啟燈箱
-      card.querySelectorAll('.work-card-tag').forEach(function (tagBtn) {
-        tagBtn.addEventListener('click', function (e) {
-          e.stopPropagation();
-          const chosen = tagBtn.getAttribute('data-tag') || '';
-          filterByTag(chosen === activeTag ? '' : chosen);
-        });
-      });
+      const catBadge = document.createElement('span');
+      catBadge.className = 'work-cat-badge';
+      catBadge.textContent = getCategoryLabel(item.category);
 
-      function handleOpen() {
-        window.Fengwei.lightbox.open(list, idx);
-      }
+      const zoomHint = document.createElement('span');
+      zoomHint.className = 'work-zoom-hint';
+      zoomHint.setAttribute('aria-hidden', 'true');
+      zoomHint.appendChild(createZoomIcon());
 
-      card.addEventListener('click', handleOpen);
-      card.addEventListener('keydown', function (e) {
-        if (e.target !== card) return;
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          handleOpen();
+      thumb.appendChild(img);
+      thumb.appendChild(catBadge);
+      thumb.appendChild(zoomHint);
+
+      // 內容區（將開燈箱的 button 放在標題內，配合 CSS stretched-link，避免巢狀互動元件）
+      const body = document.createElement('div');
+      body.className = 'work-body';
+
+      const titleEl = document.createElement('h3');
+      titleEl.className = 'work-title';
+
+      const triggerBtn = document.createElement('button');
+      triggerBtn.type = 'button';
+      triggerBtn.className = 'work-card-trigger';
+      triggerBtn.setAttribute('aria-label', '查看作品：' + item.title);
+      triggerBtn.textContent = item.title;
+      triggerBtn.addEventListener('click', function () {
+        if (window.Fengwei.lightbox && window.Fengwei.lightbox.open) {
+          window.Fengwei.lightbox.open(list, idx);
         }
       });
+      titleEl.appendChild(triggerBtn);
 
+      const descEl = document.createElement('p');
+      descEl.className = 'work-desc';
+      descEl.textContent = item.shortDesc;
+
+      const tagsWrap = document.createElement('div');
+      tagsWrap.className = 'work-card-tags';
+
+      (item.tags || []).forEach(function (t) {
+        const tagBtn = document.createElement('button');
+        tagBtn.type = 'button';
+        tagBtn.className = 'work-card-tag' + (t === activeTag ? ' is-active' : '');
+        tagBtn.textContent = '#' + t;
+        tagBtn.addEventListener('click', function () {
+          filterByTag(t === activeTag ? '' : t);
+        });
+        tagsWrap.appendChild(tagBtn);
+      });
+
+      body.appendChild(titleEl);
+      body.appendChild(descEl);
+      body.appendChild(tagsWrap);
+
+      card.appendChild(thumb);
+      card.appendChild(body);
       gridEl.appendChild(card);
     });
   }
@@ -154,10 +275,56 @@ window.Fengwei.gallery = (function () {
     activeTag = tag || '';
     if (!activeTag) activeCategory = 'all';
     renderAll();
+    syncFilterUrl('push');
 
     const worksSection = document.getElementById('works');
     if (worksSection && activeTag) {
       worksSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function applyStateFromUrl() {
+    let params;
+    try {
+      params = new URLSearchParams(window.location.search);
+    } catch (_) {
+      renderAll();
+      return;
+    }
+
+    const urlTag = params.get('tag') || '';
+    const urlCat = params.get('cat') || 'all';
+    const urlWorkId = params.get('work') || '';
+
+    if (urlTag) {
+      activeTag = urlTag;
+      activeCategory = 'all';
+    } else {
+      activeTag = '';
+      activeCategory = isValidCategory(urlCat) ? urlCat : 'all';
+    }
+
+    renderAll();
+
+    const lb = window.Fengwei && window.Fengwei.lightbox;
+    if (!lb) return;
+
+    if (urlWorkId) {
+      let targetList = getFilteredWorks();
+      let idx = targetList.findIndex(function (w) {
+        return w.id === urlWorkId;
+      });
+      if (idx === -1) {
+        targetList = getAllWorks();
+        idx = targetList.findIndex(function (w) {
+          return w.id === urlWorkId;
+        });
+      }
+      if (idx !== -1) {
+        lb.open(targetList, idx, { skipHistory: true });
+      }
+    } else if (typeof lb.isOpen === 'function' && lb.isOpen()) {
+      lb.close({ fromPopstate: true });
     }
   }
 
@@ -167,8 +334,9 @@ window.Fengwei.gallery = (function () {
     gridEl = document.getElementById('galleryGrid');
     if (!filterBarEl || !gridEl) return;
 
-    renderAll();
+    applyStateFromUrl();
+    window.addEventListener('popstate', applyStateFromUrl);
   }
 
-  return { init: init, filterByTag: filterByTag };
+  return { init: init, filterByTag: filterByTag, setWorks: setWorks };
 })();

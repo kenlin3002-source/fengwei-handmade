@@ -466,6 +466,7 @@
 }
 
 .work-card {
+  position: relative;
   background: var(--bg-card);
   border: 1px solid var(--border-warm);
   border-radius: var(--radius-lg);
@@ -555,6 +556,28 @@
   color: var(--text-main);
 }
 
+.work-card-trigger {
+  all: unset;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  display: inline;
+  text-align: left;
+}
+
+.work-card-trigger::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.work-card-trigger:focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
 .work-desc {
   margin: 0;
   font-size: 13.5px;
@@ -563,6 +586,8 @@
 }
 
 .work-card-tags {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
