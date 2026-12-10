@@ -14,6 +14,7 @@ window.Fengwei.lightbox = (function () {
   let pushedHistory = false;
   let touchStartX = 0;
   let touchStartY = 0;
+  const preloadedUrls = new Set();
 
   let rootEl,
     mediaEl,
@@ -83,6 +84,50 @@ window.Fengwei.lightbox = (function () {
     }
   }
 
+  function preloadUrl(url) {
+    if (!url || preloadedUrls.has(url)) return;
+    preloadedUrls.add(url);
+    const img = new Image();
+    img.src = url;
+  }
+
+  function preloadAdjacentImages() {
+    if (!currentList.length) return;
+    const curItem = currentList[currentIndex];
+    const curImgs = getWorkImages(curItem);
+    if (curImgs[currentImageIndex + 1]) preloadUrl(curImgs[currentImageIndex + 1]);
+    if (curImgs[currentImageIndex - 1]) preloadUrl(curImgs[currentImageIndex - 1]);
+
+    if (currentList.length > 1) {
+      const nextWork = currentList[(currentIndex + 1) % currentList.length];
+      const prevWork = currentList[(currentIndex - 1 + currentList.length) % currentList.length];
+      const nextImgs = getWorkImages(nextWork);
+      const prevImgs = getWorkImages(prevWork);
+      if (nextImgs.length) preloadUrl(nextImgs[0]);
+      if (prevImgs.length) preloadUrl(prevImgs[prevImgs.length - 1]);
+    }
+  }
+
+  function setMainImage(src, alt) {
+    const nextSrc = src || '';
+    imgEl.alt = alt || '';
+    if (imgEl.getAttribute('src') === nextSrc) {
+      imgEl.classList.remove('is-switching');
+      return;
+    }
+
+    imgEl.classList.add('is-switching');
+    const clearSwitch = function () {
+      imgEl.classList.remove('is-switching');
+    };
+    imgEl.onload = clearSwitch;
+    imgEl.onerror = clearSwitch;
+    imgEl.src = nextSrc;
+    if (imgEl.complete) {
+      window.requestAnimationFrame(clearSwitch);
+    }
+  }
+
   function renderCurrent() {
     const item = currentList[currentIndex];
     if (!item) return;
@@ -90,8 +135,10 @@ window.Fengwei.lightbox = (function () {
     const images = getWorkImages(item);
     if (currentImageIndex >= images.length) currentImageIndex = 0;
 
-    imgEl.src = images[currentImageIndex] || '';
-    imgEl.alt = item.title + (images.length > 1 ? '（第 ' + (currentImageIndex + 1) + ' 張）' : '');
+    setMainImage(
+      images[currentImageIndex] || '',
+      item.title + (images.length > 1 ? '（第 ' + (currentImageIndex + 1) + ' 張）' : '')
+    );
     catEl.textContent = getCategoryLabel(item.category);
     titleEl.textContent = item.title;
     descEl.textContent = item.detailDesc;
@@ -110,22 +157,32 @@ window.Fengwei.lightbox = (function () {
       dotsEl.textContent = '';
       if (images.length > 1) {
         dotsEl.style.display = 'flex';
-        images.forEach(function (_, idx) {
-          const dot = document.createElement('button');
-          dot.type = 'button';
-          dot.className = 'lightbox-dot' + (idx === currentImageIndex ? ' is-active' : '');
-          dot.setAttribute('aria-label', '切換至第 ' + (idx + 1) + ' 張照片');
-          dot.addEventListener('click', function (e) {
+        images.forEach(function (src, idx) {
+          const thumbBtn = document.createElement('button');
+          thumbBtn.type = 'button';
+          thumbBtn.className = 'lightbox-thumb' + (idx === currentImageIndex ? ' is-active' : '');
+          thumbBtn.setAttribute('aria-label', '切換至第 ' + (idx + 1) + ' 張照片');
+          thumbBtn.setAttribute('aria-pressed', idx === currentImageIndex ? 'true' : 'false');
+
+          const thumbImg = document.createElement('img');
+          thumbImg.src = src;
+          thumbImg.alt = '';
+          thumbImg.loading = 'lazy';
+          thumbBtn.appendChild(thumbImg);
+
+          thumbBtn.addEventListener('click', function (e) {
             e.stopPropagation();
             currentImageIndex = idx;
             renderCurrent();
           });
-          dotsEl.appendChild(dot);
+          dotsEl.appendChild(thumbBtn);
         });
       } else {
         dotsEl.style.display = 'none';
       }
     }
+
+    preloadAdjacentImages();
 
     tagsEl.textContent = '';
     (item.tags || []).forEach(function (tag) {

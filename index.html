@@ -509,19 +509,21 @@
       <button id="lbClose" type="button" class="lightbox-close" aria-label="關閉檢視">×</button>
 
       <div id="lbMedia" class="lightbox-media">
-        <img id="lbImage" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="">
-        <span id="lbPhotoCounter" class="lightbox-photo-counter" aria-live="polite"></span>
-        <div id="lbDots" class="lightbox-dots" aria-label="作品照片切換"></div>
-        <button id="lbPrev" type="button" class="lightbox-nav lightbox-prev" aria-label="上一張">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="15 18 9 12 15 6"></polyline>
-          </svg>
-        </button>
-        <button id="lbNext" type="button" class="lightbox-nav lightbox-next" aria-label="下一張">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="9 18 15 12 9 6"></polyline>
-          </svg>
-        </button>
+        <div class="lightbox-stage">
+          <img id="lbImage" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="">
+          <span id="lbPhotoCounter" class="lightbox-photo-counter" aria-live="polite"></span>
+          <button id="lbPrev" type="button" class="lightbox-nav lightbox-prev" aria-label="上一張">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <button id="lbNext" type="button" class="lightbox-nav lightbox-next" aria-label="下一張">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+        <div id="lbDots" class="lightbox-thumbs" aria-label="作品照片縮圖切換"></div>
       </div>
 
       <div class="lightbox-info">
