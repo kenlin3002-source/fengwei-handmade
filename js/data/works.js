@@ -93,6 +93,7 @@ window.Fengwei.works = [
     id: 'black-cat-snap-pouch',
     title: '小黑貓壓釦小方包',
     category: 'pouches',
+    featured: true,
     image: 'assets/images/works/squarebad2.jpg',
     shortDesc: '俏皮小貓陪伴的輕巧方包，日常隨身小物輕鬆歸位。',
     detailDesc:
@@ -155,6 +156,7 @@ window.Fengwei.works = [
     id: 'indigo-hydrangea-pouch',
     title: '小花拉鍊零錢包',
     category: 'pouches',
+    featured: true,
     image: 'assets/images/works/moneybag2.jpg',
     shortDesc: '清爽耐看的拉鍊小包，收票卡、零錢或線材都很順手。',
     detailDesc:
@@ -219,6 +221,7 @@ window.Fengwei.works = [
     id: 'cat-plaid-coasters',
     title: '小貓格紋布杯墊',
     category: 'seasonal',
+    featured: true,
     image: 'assets/images/works/season-catcup.jpg',
     shortDesc: '格紋圓形布杯墊搭配立體貓咪頭與小貓爪，療癒餐桌時光。',
     detailDesc:
@@ -239,6 +242,7 @@ window.Fengwei.works = [
     id: 'winter-keyhole-scarf',
     title: '冬日毛絨穿孔圍巾',
     category: 'seasonal',
+    featured: true,
     image: 'assets/images/works/season-winter.jpg',
     images: [
       'assets/images/works/season-winter.jpg',

@@ -9,7 +9,8 @@ window.Fengwei.gallery = (function () {
   let activeCategory = 'featured';
   let activeTag = '';
   let worksData = null;
-  let filterBarEl, tagBarEl, gridEl;
+  let currentFeaturedSample = null;
+  let filterBarEl, featuredToolbarEl, tagBarEl, gridEl;
 
   /**
    * 資料讀取層（Data Accessor）：
@@ -23,6 +24,7 @@ window.Fengwei.gallery = (function () {
 
   function setWorks(list) {
     worksData = Array.isArray(list) ? list : [];
+    currentFeaturedSample = null;
     renderAll();
   }
 
@@ -45,16 +47,100 @@ window.Fengwei.gallery = (function () {
     const cfg = window.Fengwei && window.Fengwei.siteConfig;
     return (cfg && typeof cfg.featuredLimit === 'number' && cfg.featuredLimit > 0)
       ? cfg.featuredLimit
-      : 9;
+      : 12;
   }
 
-  function getFeaturedWorks() {
+  function getCategoryLimit() {
+    const cfg = window.Fengwei && window.Fengwei.siteConfig;
+    return (cfg && typeof cfg.categoryLimit === 'number' && cfg.categoryLimit > 0)
+      ? cfg.categoryLimit
+      : 18;
+  }
+
+  function shuffleArray(list) {
+    const arr = list.slice();
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  function getFeaturedPool() {
     const all = getAllWorks();
-    const limit = getFeaturedLimit();
     const featured = all.filter(function (w) {
       return Boolean(w.featured);
     });
-    return (featured.length > 0 ? featured : all).slice(0, limit);
+    return featured.length > 0 ? featured : all;
+  }
+
+  /**
+   * 依各分類均衡配額從精選池隨機抽樣，確保四大分類皆有露面且不超過 featuredLimit
+   */
+  function sampleFeaturedWorks() {
+    const pool = getFeaturedPool();
+    const limit = getFeaturedLimit();
+
+    if (pool.length <= limit) {
+      return shuffleArray(pool);
+    }
+
+    const categories = (window.Fengwei.siteConfig && window.Fengwei.siteConfig.categories) || [];
+    const catOrder = categories
+      .map(function (c) {
+        return c.id;
+      })
+      .filter(function (id) {
+        return id !== 'featured';
+      });
+
+    const buckets = new Map();
+    pool.forEach(function (item) {
+      const key = item.category || '_other';
+      if (!buckets.has(key)) buckets.set(key, []);
+      buckets.get(key).push(item);
+    });
+
+    const bucketKeys = shuffleArray(
+      catOrder.filter(function (id) {
+        return buckets.has(id);
+      })
+    );
+    buckets.forEach(function (_, key) {
+      if (bucketKeys.indexOf(key) === -1) bucketKeys.push(key);
+    });
+    bucketKeys.forEach(function (key) {
+      buckets.set(key, shuffleArray(buckets.get(key)));
+    });
+
+    const picked = [];
+    let progress = true;
+    while (picked.length < limit && progress) {
+      progress = false;
+      for (let i = 0; i < bucketKeys.length && picked.length < limit; i++) {
+        const list = buckets.get(bucketKeys[i]);
+        if (list && list.length > 0) {
+          picked.push(list.pop());
+          progress = true;
+        }
+      }
+    }
+
+    return shuffleArray(picked);
+  }
+
+  function getFeaturedWorks(forceReshuffle) {
+    if (forceReshuffle || !Array.isArray(currentFeaturedSample)) {
+      currentFeaturedSample = sampleFeaturedWorks();
+    }
+    return currentFeaturedSample;
+  }
+
+  function reshuffleFeatured() {
+    currentFeaturedSample = sampleFeaturedWorks();
+    renderAll();
   }
 
   function isValidCategory(categoryId) {
@@ -72,17 +158,20 @@ window.Fengwei.gallery = (function () {
       });
     }
     if (activeCategory === 'featured') return getFeaturedWorks();
-    return all.filter(function (w) {
-      return w.category === activeCategory;
-    });
+    return all
+      .filter(function (w) {
+        return w.category === activeCategory;
+      })
+      .slice(0, getCategoryLimit());
   }
 
   function countByCategory(catId) {
     const all = getAllWorks();
     if (catId === 'featured') return getFeaturedWorks().length;
-    return all.filter(function (w) {
+    const total = all.filter(function (w) {
       return w.category === catId;
     }).length;
+    return Math.min(total, getCategoryLimit());
   }
 
   function syncFilterUrl(mode) {
@@ -175,6 +264,69 @@ window.Fengwei.gallery = (function () {
 
       filterBarEl.appendChild(btn);
     });
+  }
+
+  function createShuffleIcon() {
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('width', '14');
+    svg.setAttribute('height', '14');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '2.2');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+
+    const p1 = document.createElementNS(svgNS, 'polyline');
+    p1.setAttribute('points', '23 4 23 10 17 10');
+    svg.appendChild(p1);
+
+    const p2 = document.createElementNS(svgNS, 'path');
+    p2.setAttribute('d', 'M20.49 15a9 9 0 1 1-2.12-9.36L23 10');
+    svg.appendChild(p2);
+
+    return svg;
+  }
+
+  function renderFeaturedToolbar() {
+    if (!featuredToolbarEl) return;
+    featuredToolbarEl.textContent = '';
+
+    const poolSize = getFeaturedPool().length;
+    const shownCount = getFeaturedWorks().length;
+    const shouldShow = !activeTag && activeCategory === 'featured' && poolSize > 1;
+
+    if (!shouldShow) {
+      featuredToolbarEl.classList.remove('is-visible');
+      return;
+    }
+
+    featuredToolbarEl.classList.add('is-visible');
+
+    const hint = document.createElement('span');
+    hint.textContent =
+      poolSize > shownCount
+        ? '從 ' + poolSize + ' 件精選作品中隨機策展 ' + shownCount + ' 件'
+        : '精選 ' + shownCount + ' 件代表作品';
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'shuffleFeaturedBtn';
+    btn.className = 'featured-shuffle-btn';
+    btn.appendChild(createShuffleIcon());
+
+    const btnLabel = document.createElement('span');
+    btnLabel.textContent = '換一批精選';
+    btn.appendChild(btnLabel);
+
+    btn.addEventListener('click', function () {
+      reshuffleFeatured();
+    });
+
+    featuredToolbarEl.appendChild(hint);
+    featuredToolbarEl.appendChild(btn);
   }
 
   function renderActiveTagBar(count) {
@@ -298,6 +450,7 @@ window.Fengwei.gallery = (function () {
 
   function renderAll() {
     renderFilters();
+    renderFeaturedToolbar();
     renderGrid();
   }
 
@@ -361,6 +514,7 @@ window.Fengwei.gallery = (function () {
 
   function init() {
     filterBarEl = document.getElementById('galleryFilters');
+    featuredToolbarEl = document.getElementById('featuredToolbar');
     tagBarEl = document.getElementById('activeTagBar');
     gridEl = document.getElementById('galleryGrid');
     if (!filterBarEl || !gridEl) return;
@@ -369,5 +523,10 @@ window.Fengwei.gallery = (function () {
     window.addEventListener('popstate', applyStateFromUrl);
   }
 
-  return { init: init, filterByTag: filterByTag, setWorks: setWorks };
+  return {
+    init: init,
+    filterByTag: filterByTag,
+    setWorks: setWorks,
+    reshuffleFeatured: reshuffleFeatured,
+  };
 })();

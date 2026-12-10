@@ -16,7 +16,8 @@ window.Fengwei.siteConfig = {
     pinkoi: 'https://www.pinkoi.com/store/joe68823',
     pinkoiStore: 'pinkoi.com/store/joe68823',
   },
-  featuredLimit: 15,
+  featuredLimit: 12,
+  categoryLimit: 18,
   categories: [
     { id: 'featured', label: '精選作品' },
     { id: 'bags', label: '包袋提袋' },

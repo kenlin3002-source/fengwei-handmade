@@ -98,6 +98,7 @@ Fengwei/
 ├── scripts/
 │   └── optimize_assets.py      # 遞迴掃描分類資料夾、略過 inbox/、批次壓縮與 EXIF 自動轉正腳本
 ├── project.md                  # 本技術與品牌手冊
+├── GALLERY_STRUCTURE.md        # 作品區結構規劃、精選隨機規則與各分類容量上限指南
 ├── .gitignore
 └── README.md
 ```
@@ -186,3 +187,12 @@ Fengwei/
    - 修正 `.about-collage` 在窄螢幕因 `align-items: end` 造成的左側上方留白問題，手機版改採 `display: contents` 讓兩張照片等高並排、標語框滿版置底。
 5. **季節特色擴充**：
    - 經 Instagram `@fengwei36` 挑選並匯入 10 張高畫質原圖至 `photo/seasonal/`，使「季節特色」擴充至 7 張代表卡（全站共 22 件作品、33 個資產檔案，桌機／手機全站結構驗證零錯誤）。
+
+### 2026-12-11 — 精選 12 件分類均衡隨機策展、分類上限 18 與多圖燈箱跨作品切換修復
+1. **精選區上限與隨機策展**：
+   - `siteConfig.js` 設定 `featuredLimit: 12`（桌機 3×4、手機 2×6 皆齊整）與 `categoryLimit: 18`。
+   - `gallery.js` 實作精選池分類均衡隨機抽樣（Round-Robin）與「換一批精選」按鈕，並補充 4 件高畫質小物／季節作品入精選池（共 19 件精選輪播）。
+2. **修復多圖系列卡燈箱導覽 Bug**：
+   - 修正 `lightbox.js` 中 `stepMedia()` 在多圖作品內強制循環導致無法按左／右切回上下一件作品的問題，改為超出當前作品首／尾張時順暢銜接上／下一個作品。
+3. **新增結構規範文件**：
+   - 建立 `GALLERY_STRUCTURE.md` 記錄作品區上限、精選池規則、多圖收納原則與新增 SOP。

@@ -214,27 +214,41 @@ window.Fengwei.lightbox = (function () {
     }
   }
 
-  function stepWork(delta) {
+  function stepWork(delta, startAtLastImage) {
     if (currentList.length <= 1) return;
     currentIndex = (currentIndex + delta + currentList.length) % currentList.length;
-    currentImageIndex = 0;
+    const nextItem = currentList[currentIndex];
+    const nextImages = getWorkImages(nextItem);
+    currentImageIndex = startAtLastImage && nextImages.length > 0 ? nextImages.length - 1 : 0;
     renderCurrent();
     resetScroll();
-    const currentItem = currentList[currentIndex];
-    if (currentItem) {
-      updateWorkUrl(currentItem.id, 'replace');
+    if (nextItem) {
+      updateWorkUrl(nextItem.id, 'replace');
     }
   }
 
   function stepMedia(delta) {
     const item = currentList[currentIndex];
     const images = getWorkImages(item);
-    if (images.length > 1) {
-      currentImageIndex = (currentImageIndex + delta + images.length) % images.length;
+
+    // 若目前清單僅有單一作品，則在該作品的多張照片間循環
+    if (currentList.length <= 1) {
+      if (images.length > 1) {
+        currentImageIndex = (currentImageIndex + delta + images.length) % images.length;
+        renderCurrent();
+      }
+      return;
+    }
+
+    const nextImageIndex = currentImageIndex + delta;
+    if (nextImageIndex >= 0 && nextImageIndex < images.length) {
+      currentImageIndex = nextImageIndex;
       renderCurrent();
       return;
     }
-    stepWork(delta);
+
+    // 超出目前作品的照片範圍時，順暢切換至上一個／下一個作品
+    stepWork(delta, delta < 0);
   }
 
   function init() {
