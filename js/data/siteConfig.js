@@ -16,8 +16,9 @@ window.Fengwei.siteConfig = {
     pinkoi: 'https://www.pinkoi.com/store/joe68823',
     pinkoiStore: 'pinkoi.com/store/joe68823',
   },
+  featuredLimit: 9,
   categories: [
-    { id: 'all', label: '全部作品' },
+    { id: 'featured', label: '精選作品' },
     { id: 'bags', label: '包袋提袋' },
     { id: 'tissue', label: '面紙套系列' },
     { id: 'pouches', label: '日常布小物' },

@@ -240,7 +240,11 @@ function Optimize-BrandLogo {
 }
 
 $heroSet = @('outside.jpg', 'outside2.jpg', 'brow.jpg')
-Get-ChildItem -LiteralPath $photoDir -File | Sort-Object Name | ForEach-Object {
+Get-ChildItem -LiteralPath $photoDir -Recurse -File | Where-Object {
+    $relPath = $_.FullName.Substring($photoDir.Length).TrimStart('\', '/')
+    $topFolder = ($relPath -split '[\\/]')[0].ToLower()
+    $topFolder -ne 'inbox' -and -not $topFolder.StartsWith('.')
+} | Sort-Object Name | ForEach-Object {
     if ($_.Name -ieq 'LOGO.jpg') {
         Optimize-BrandLogo -SrcPath $_.FullName -BrandDir $brandDir
     } elseif ($_.Extension -match '^\.(jpg|jpeg|png|webp)$') {

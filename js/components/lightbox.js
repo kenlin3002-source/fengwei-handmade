@@ -10,13 +10,34 @@ window.Fengwei.lightbox = (function () {
 
   let currentList = [];
   let currentIndex = 0;
+  let currentImageIndex = 0;
   let pushedHistory = false;
+  let touchStartX = 0;
+  let touchStartY = 0;
 
-  let rootEl, imgEl, catEl, titleEl, descEl, tagsEl, counterEl, igLinkEl, prevBtn, nextBtn, closeBtn;
+  let rootEl,
+    mediaEl,
+    infoEl,
+    imgEl,
+    photoCounterEl,
+    dotsEl,
+    catEl,
+    titleEl,
+    descEl,
+    tagsEl,
+    counterEl,
+    igLinkEl,
+    prevBtn,
+    nextBtn,
+    closeBtn;
 
   function cacheDom() {
     rootEl = document.getElementById('workLightbox');
+    mediaEl = document.getElementById('lbMedia');
+    infoEl = rootEl ? rootEl.querySelector('.lightbox-info') : null;
     imgEl = document.getElementById('lbImage');
+    photoCounterEl = document.getElementById('lbPhotoCounter');
+    dotsEl = document.getElementById('lbDots');
     catEl = document.getElementById('lbCategory');
     titleEl = document.getElementById('lbTitle');
     descEl = document.getElementById('lbDesc');
@@ -26,6 +47,13 @@ window.Fengwei.lightbox = (function () {
     prevBtn = document.getElementById('lbPrev');
     nextBtn = document.getElementById('lbNext');
     closeBtn = document.getElementById('lbClose');
+  }
+
+  function getWorkImages(item) {
+    if (item && Array.isArray(item.images) && item.images.length > 0) {
+      return item.images;
+    }
+    return item && item.image ? [item.image] : [];
   }
 
   function getCategoryLabel(categoryId) {
@@ -59,12 +87,45 @@ window.Fengwei.lightbox = (function () {
     const item = currentList[currentIndex];
     if (!item) return;
 
-    imgEl.src = item.image;
-    imgEl.alt = item.title;
+    const images = getWorkImages(item);
+    if (currentImageIndex >= images.length) currentImageIndex = 0;
+
+    imgEl.src = images[currentImageIndex] || '';
+    imgEl.alt = item.title + (images.length > 1 ? '（第 ' + (currentImageIndex + 1) + ' 張）' : '');
     catEl.textContent = getCategoryLabel(item.category);
     titleEl.textContent = item.title;
     descEl.textContent = item.detailDesc;
     counterEl.textContent = (currentIndex + 1) + ' / ' + currentList.length;
+
+    if (photoCounterEl) {
+      if (images.length > 1) {
+        photoCounterEl.textContent = '照片 ' + (currentImageIndex + 1) + ' / ' + images.length;
+        photoCounterEl.style.display = 'inline-flex';
+      } else {
+        photoCounterEl.style.display = 'none';
+      }
+    }
+
+    if (dotsEl) {
+      dotsEl.textContent = '';
+      if (images.length > 1) {
+        dotsEl.style.display = 'flex';
+        images.forEach(function (_, idx) {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'lightbox-dot' + (idx === currentImageIndex ? ' is-active' : '');
+          dot.setAttribute('aria-label', '切換至第 ' + (idx + 1) + ' 張照片');
+          dot.addEventListener('click', function (e) {
+            e.stopPropagation();
+            currentImageIndex = idx;
+            renderCurrent();
+          });
+          dotsEl.appendChild(dot);
+        });
+      } else {
+        dotsEl.style.display = 'none';
+      }
+    }
 
     tagsEl.textContent = '';
     (item.tags || []).forEach(function (tag) {
@@ -86,9 +147,14 @@ window.Fengwei.lightbox = (function () {
       igLinkEl.href = window.Fengwei.siteConfig.links.instagram;
     }
 
-    const showNav = currentList.length > 1;
-    prevBtn.style.display = showNav ? 'flex' : 'none';
-    nextBtn.style.display = showNav ? 'flex' : 'none';
+    const showMediaNav = images.length > 1 || currentList.length > 1;
+    prevBtn.style.display = showMediaNav ? 'flex' : 'none';
+    nextBtn.style.display = showMediaNav ? 'flex' : 'none';
+  }
+
+  function resetScroll() {
+    if (infoEl) infoEl.scrollTop = 0;
+    if (rootEl) rootEl.scrollTop = 0;
   }
 
   function isOpen() {
@@ -99,11 +165,13 @@ window.Fengwei.lightbox = (function () {
     const opts = options || {};
     currentList = list || [];
     currentIndex = Math.max(0, Math.min(index || 0, currentList.length - 1));
+    currentImageIndex = 0;
     if (!currentList.length) return;
 
     renderCurrent();
     rootEl.classList.add('is-open');
     document.body.style.overflow = 'hidden';
+    resetScroll();
 
     const currentItem = currentList[currentIndex];
     if (!opts.skipHistory && currentItem) {
@@ -146,14 +214,27 @@ window.Fengwei.lightbox = (function () {
     }
   }
 
-  function step(delta) {
+  function stepWork(delta) {
     if (currentList.length <= 1) return;
     currentIndex = (currentIndex + delta + currentList.length) % currentList.length;
+    currentImageIndex = 0;
     renderCurrent();
+    resetScroll();
     const currentItem = currentList[currentIndex];
     if (currentItem) {
       updateWorkUrl(currentItem.id, 'replace');
     }
+  }
+
+  function stepMedia(delta) {
+    const item = currentList[currentIndex];
+    const images = getWorkImages(item);
+    if (images.length > 1) {
+      currentImageIndex = (currentImageIndex + delta + images.length) % images.length;
+      renderCurrent();
+      return;
+    }
+    stepWork(delta);
   }
 
   function init() {
@@ -165,12 +246,36 @@ window.Fengwei.lightbox = (function () {
     });
     prevBtn.addEventListener('click', function (e) {
       e.stopPropagation();
-      step(-1);
+      stepMedia(-1);
     });
     nextBtn.addEventListener('click', function (e) {
       e.stopPropagation();
-      step(1);
+      stepMedia(1);
     });
+
+    if (mediaEl) {
+      mediaEl.addEventListener(
+        'touchstart',
+        function (e) {
+          if (!e.touches || !e.touches.length) return;
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        },
+        { passive: true }
+      );
+      mediaEl.addEventListener(
+        'touchend',
+        function (e) {
+          if (!e.changedTouches || !e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+            stepMedia(dx < 0 ? 1 : -1);
+          }
+        },
+        { passive: true }
+      );
+    }
 
     rootEl.addEventListener('click', function (e) {
       if (e.target === rootEl) close();
@@ -179,8 +284,8 @@ window.Fengwei.lightbox = (function () {
     document.addEventListener('keydown', function (e) {
       if (!isOpen()) return;
       if (e.key === 'Escape') close();
-      else if (e.key === 'ArrowLeft') step(-1);
-      else if (e.key === 'ArrowRight') step(1);
+      else if (e.key === 'ArrowLeft') stepMedia(-1);
+      else if (e.key === 'ArrowRight') stepMedia(1);
     });
   }
 

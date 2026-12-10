@@ -6,7 +6,7 @@
 window.Fengwei = window.Fengwei || {};
 
 window.Fengwei.gallery = (function () {
-  let activeCategory = 'all';
+  let activeCategory = 'featured';
   let activeTag = '';
   let worksData = null;
   let filterBarEl, tagBarEl, gridEl;
@@ -34,6 +34,29 @@ window.Fengwei.gallery = (function () {
     return '';
   }
 
+  function getWorkImages(item) {
+    if (item && Array.isArray(item.images) && item.images.length > 0) {
+      return item.images;
+    }
+    return item && item.image ? [item.image] : [];
+  }
+
+  function getFeaturedLimit() {
+    const cfg = window.Fengwei && window.Fengwei.siteConfig;
+    return (cfg && typeof cfg.featuredLimit === 'number' && cfg.featuredLimit > 0)
+      ? cfg.featuredLimit
+      : 9;
+  }
+
+  function getFeaturedWorks() {
+    const all = getAllWorks();
+    const limit = getFeaturedLimit();
+    const featured = all.filter(function (w) {
+      return Boolean(w.featured);
+    });
+    return (featured.length > 0 ? featured : all).slice(0, limit);
+  }
+
   function isValidCategory(categoryId) {
     const categories = (window.Fengwei.siteConfig && window.Fengwei.siteConfig.categories) || [];
     return categories.some(function (cat) {
@@ -48,7 +71,7 @@ window.Fengwei.gallery = (function () {
         return Array.isArray(w.tags) && w.tags.indexOf(activeTag) !== -1;
       });
     }
-    if (activeCategory === 'all') return all;
+    if (activeCategory === 'featured') return getFeaturedWorks();
     return all.filter(function (w) {
       return w.category === activeCategory;
     });
@@ -56,7 +79,7 @@ window.Fengwei.gallery = (function () {
 
   function countByCategory(catId) {
     const all = getAllWorks();
-    if (catId === 'all') return all.length;
+    if (catId === 'featured') return getFeaturedWorks().length;
     return all.filter(function (w) {
       return w.category === catId;
     }).length;
@@ -71,7 +94,7 @@ window.Fengwei.gallery = (function () {
         url.searchParams.delete('cat');
       } else {
         url.searchParams.delete('tag');
-        if (activeCategory && activeCategory !== 'all') {
+        if (activeCategory && activeCategory !== 'featured') {
           url.searchParams.set('cat', activeCategory);
         } else {
           url.searchParams.delete('cat');
@@ -175,10 +198,10 @@ window.Fengwei.gallery = (function () {
     clearBtn.type = 'button';
     clearBtn.className = 'active-tag-clear';
     clearBtn.id = 'clearTagFilter';
-    clearBtn.textContent = '查看全部 ✕';
+    clearBtn.textContent = '回到精選 ✕';
     clearBtn.addEventListener('click', function () {
       activeTag = '';
-      activeCategory = 'all';
+      activeCategory = 'featured';
       renderAll();
       syncFilterUrl('push');
     });
@@ -198,11 +221,12 @@ window.Fengwei.gallery = (function () {
       card.className = 'work-card';
 
       // 縮圖區
+      const images = getWorkImages(item);
       const thumb = document.createElement('div');
       thumb.className = 'work-thumb';
 
       const img = document.createElement('img');
-      img.src = item.image;
+      img.src = images[0] || '';
       img.alt = item.title;
       img.loading = 'lazy';
 
@@ -217,6 +241,12 @@ window.Fengwei.gallery = (function () {
 
       thumb.appendChild(img);
       thumb.appendChild(catBadge);
+      if (images.length > 1) {
+        const multiBadge = document.createElement('span');
+        multiBadge.className = 'work-multi-badge';
+        multiBadge.textContent = images.length + ' 張照片';
+        thumb.appendChild(multiBadge);
+      }
       thumb.appendChild(zoomHint);
 
       // 內容區（將開燈箱的 button 放在標題內，配合 CSS stretched-link，避免巢狀互動元件）
@@ -273,7 +303,7 @@ window.Fengwei.gallery = (function () {
 
   function filterByTag(tag) {
     activeTag = tag || '';
-    if (!activeTag) activeCategory = 'all';
+    if (!activeTag) activeCategory = 'featured';
     renderAll();
     syncFilterUrl('push');
 
@@ -293,15 +323,16 @@ window.Fengwei.gallery = (function () {
     }
 
     const urlTag = params.get('tag') || '';
-    const urlCat = params.get('cat') || 'all';
+    const rawCat = params.get('cat') || 'featured';
+    const urlCat = rawCat === 'all' ? 'featured' : rawCat;
     const urlWorkId = params.get('work') || '';
 
     if (urlTag) {
       activeTag = urlTag;
-      activeCategory = 'all';
+      activeCategory = 'featured';
     } else {
       activeTag = '';
-      activeCategory = isValidCategory(urlCat) ? urlCat : 'all';
+      activeCategory = isValidCategory(urlCat) ? urlCat : 'featured';
     }
 
     renderAll();

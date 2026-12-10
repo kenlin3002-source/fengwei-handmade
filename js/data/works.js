@@ -1,9 +1,10 @@
 /* =========================================================
    鳳尾手作｜作品集資料庫 (Works Catalog)
    新增作品方式：
-   1. 將新照片放入 photo/ 資料夾
+   1. 將新照片放入 photo/<分類>/ 資料夾（尚未上架可先放 photo/inbox/）
    2. 執行 python scripts/optimize_assets.py 自動壓縮至 assets/images/works/
-   3. 在下方陣列新增一筆作品物件（只需填 category ID，顯示名稱會自動從 siteConfig.js 取得）
+   3. 在下方陣列新增一筆作品物件（支援單張 image 或多張 images 陣列；
+      加上 featured: true 會出現在首頁「精選作品」中）
    ========================================================= */
 
 window.Fengwei = window.Fengwei || {};
@@ -13,6 +14,7 @@ window.Fengwei.works = [
     id: 'flower-tote',
     title: '花朵日常提袋',
     category: 'bags',
+    featured: true,
     image: 'assets/images/works/flowerbag.jpg',
     shortDesc: '輕巧隨性的棉麻提袋，陪你輕鬆出門散步與採買。',
     detailDesc:
@@ -23,6 +25,7 @@ window.Fengwei.works = [
     id: 'monochrome-crossbody',
     title: '隨性花朵斜背包',
     category: 'bags',
+    featured: true,
     image: 'assets/images/works/bag1.jpg',
     shortDesc: '圓弧貼身剪裁搭配可調式背帶，輕鬆融入每天的穿搭。',
     detailDesc:
@@ -33,6 +36,7 @@ window.Fengwei.works = [
     id: 'mist-blue-cat-tote',
     title: '小貓日常提袋',
     category: 'bags',
+    featured: true,
     image: 'assets/images/works/bag2.jpg',
     shortDesc: '方正挺括的手提包型，書本與日常小物都能整齊收納。',
     detailDesc:
@@ -63,26 +67,22 @@ window.Fengwei.works = [
     id: 'trout-tissue-cover',
     title: '小魚牛奶盒面紙套',
     category: 'tissue',
+    featured: true,
     image: 'assets/images/works/tissuebag.jpg',
-    shortDesc: '可愛的牛奶盒立體造型，搭配手工包布釦與棉繩扣環。',
+    images: [
+      'assets/images/works/tissuebag.jpg',
+      'assets/images/works/tissuebag2.jpg',
+    ],
+    shortDesc: '可愛的牛奶盒立體造型，搭配手工包布釦與棉繩扣環（點擊可看細節照）。',
     detailDesc:
-      '像牛奶盒一樣挺括可愛的面紙套，免拉鍊也能輕鬆套入與更換面紙，清爽的氣息為日常空間添上一抹小趣味。',
-    tags: ['牛奶盒面紙套', '包布釦', '小魚'],
-  },
-  {
-    id: 'trout-button-detail',
-    title: '小魚牛奶盒面紙套・細節',
-    category: 'tissue',
-    image: 'assets/images/works/tissuebag2.jpg',
-    shortDesc: '藏在手工包布釦與工整車線裡的小小巧思。',
-    detailDesc:
-      '每一顆包布釦都細心挑選圖案位置再親手壓製，搭上柔軟棉繩與整齊車線——這些不經意發現的小細節，正是鳳尾手作最珍惜的溫度。',
-    tags: ['牛奶盒面紙套', '包布釦', '手作細節'],
+      '像牛奶盒一樣挺括可愛的面紙套，免拉鍊也能輕鬆套入與更換面紙。每一顆包布釦都細心挑選圖案位置再親手壓製，搭上柔軟棉繩與整齊車線——這些不經意發現的小細節，正是鳳尾手作最珍惜的溫度。',
+    tags: ['牛奶盒面紙套', '包布釦', '小魚', '手作細節'],
   },
   {
     id: 'camellia-snap-pouch',
     title: '花花壓釦小方包',
     category: 'pouches',
+    featured: true,
     image: 'assets/images/works/squarebag1.jpg',
     shortDesc: '輕巧順手的翻蓋小方包，收納卡片、零錢或耳機都剛剛好。',
     detailDesc:
@@ -103,6 +103,7 @@ window.Fengwei.works = [
     id: 'cream-flower-wrist-wallet',
     title: '花朵手腕短夾',
     category: 'pouches',
+    featured: true,
     image: 'assets/images/works/moneybag3.jpg',
     shortDesc: '附可拆式手腕掛繩，午休買咖啡一拎就能輕鬆出門。',
     detailDesc:
@@ -133,6 +134,7 @@ window.Fengwei.works = [
     id: 'drink-bottle-carriers',
     title: '日常飲料提袋',
     category: 'bags',
+    featured: true,
     image: 'assets/images/works/bottlebag.jpg',
     shortDesc: '立體剪裁搭寬版提把，手搖飲與保溫瓶都能穩穩帶著走。',
     detailDesc:
@@ -173,6 +175,7 @@ window.Fengwei.works = [
     id: 'japanese-brocade-sachet',
     title: '和風三角香包',
     category: 'seasonal',
+    featured: true,
     image: 'assets/images/works/special.jpg',
     shortDesc: '立體飽滿的三角小香包，綴以溫潤木珠與小掛繩。',
     detailDesc:
@@ -181,12 +184,74 @@ window.Fengwei.works = [
   },
   {
     id: 'fabric-christmas-trees',
-    title: '布作迷你聖誕樹',
+    title: '聖誕掛飾・迷你聖誕樹',
     category: 'seasonal',
-    image: 'assets/images/works/chrismastree.jpg',
-    shortDesc: '用喜愛的布塊縫出立體小樹，點亮冬日的小小儀式感。',
+    featured: true,
+    image: 'assets/images/works/season-chrisx1.jpg',
+    images: [
+      'assets/images/works/season-chrisx1.jpg',
+      'assets/images/works/chrismastree.jpg',
+      'assets/images/works/season-chrisa.jpg',
+      'assets/images/works/season-chrisb.jpg',
+    ],
+    shortDesc: '用喜愛的布塊與毛絨素材做出立體小樹，點亮冬日儀式感（點擊可看多款造型）。',
     detailDesc:
-      '每棵迷你聖誕樹都帶著不同的布料表情，附有小掛環，無論夾成一串掛旗或掛在包包上，都能為季節添上一抹溫暖。',
+      '集結拼布款、毛絨款與經典花色迷你聖誕樹，每棵都有不同的布料表情與小掛環，無論擺在桌角、夾成一串掛旗或掛在包包上，都能為冬日添上一抹溫暖。',
     tags: ['聖誕掛飾', '季節限定', '居家小物'],
+  },
+  {
+    id: 'crochet-bottle-carrier',
+    title: '鉤織網格水壺袋',
+    category: 'seasonal',
+    image: 'assets/images/works/season-capbagx.jpg',
+    images: [
+      'assets/images/works/season-capbagx.jpg',
+      'assets/images/works/season-capbagx1.jpg',
+      'assets/images/works/season-capbagx2.jpg',
+    ],
+    shortDesc: '焦糖暖棕色手工鉤織網袋，透氣貼合瓶身（點擊可看編織細節）。',
+    detailDesc:
+      '一針一線手工鉤織出紮實杯底與透氣菱格網身，搭配同色系手提織帶，裝上冰霸杯或隨行水壺輕巧又充滿手作質感。',
+    tags: ['鉤織', '水壺袋', '季節限定'],
+  },
+  {
+    id: 'cat-plaid-coasters',
+    title: '小貓格紋布杯墊',
+    category: 'seasonal',
+    image: 'assets/images/works/season-catcup.jpg',
+    shortDesc: '格紋圓形布杯墊搭配立體貓咪頭與小貓爪，療癒餐桌時光。',
+    detailDesc:
+      '柔霧綠與乾燥粉格紋棉布縫製的圓潤杯墊，角落藏著打盹的小貓與立體小手手，為午後咖啡或茶飲時光添上一點可愛陪伴。',
+    tags: ['小貓', '居家小物', '布杯墊'],
+  },
+  {
+    id: 'crochet-flower-charms',
+    title: '鉤織小花迷你掛飾',
+    category: 'seasonal',
+    image: 'assets/images/works/season-cupbag.jpg',
+    shortDesc: '立體五瓣毛線鉤織小花，掛在帆布包或鑰匙上溫柔又吸睛。',
+    detailDesc:
+      '選用乾燥玫瑰粉、芥末黃與莫蘭迪藍等暖秋配色毛線鉤織而成，厚實飽滿的花瓣造型搭配掛繩，為日常包款點綴一抹季節感。',
+    tags: ['鉤織', '小花掛飾', '季節限定'],
+  },
+  {
+    id: 'winter-keyhole-scarf',
+    title: '冬日毛絨穿孔圍巾',
+    category: 'seasonal',
+    image: 'assets/images/works/season-winter.jpg',
+    shortDesc: '日系數字印花搭配羊羔絨內裡，穿孔設計保暖不滑落。',
+    detailDesc:
+      '外層選用挺括俏皮的數字印花棉布，內裡拼接柔軟暖呼呼的米白羊羔絨，一穿即固定在頸間，騎車或冬日散步都輕便暖和。',
+    tags: ['冬日暖物', '穿孔圍巾', '季節限定'],
+  },
+  {
+    id: 'fabric-scrunchies',
+    title: '手作印花大腸髮圈',
+    category: 'seasonal',
+    image: 'assets/images/works/season-hair.jpg',
+    shortDesc: '精選日系小鳥、碎花與格紋布料縫製的蓬鬆布髮圈。',
+    detailDesc:
+      '保留棉麻與二重紗的柔軟蓬鬆度，綁起來溫柔不扯髮，戴在手腕上也像小巧的布藝飾品，是市集最受歡迎的日常小驚喜。',
+    tags: ['布髮圈', '市集小物', '隨身配件'],
   },
 ];
