@@ -193,6 +193,7 @@ window.Fengwei.works = [
       'assets/images/works/chrismastree.jpg',
       'assets/images/works/season-chrisa.jpg',
       'assets/images/works/season-chrisb.jpg',
+      'assets/images/works/season-3.jpg',
     ],
     shortDesc: '用喜愛的布塊與毛絨素材做出立體小樹，點亮冬日儀式感（點擊可看多款造型）。',
     detailDesc:
@@ -239,9 +240,14 @@ window.Fengwei.works = [
     title: '冬日毛絨穿孔圍巾',
     category: 'seasonal',
     image: 'assets/images/works/season-winter.jpg',
-    shortDesc: '日系數字印花搭配羊羔絨內裡，穿孔設計保暖不滑落。',
+    images: [
+      'assets/images/works/season-winter.jpg',
+      'assets/images/works/season-1.jpg',
+      'assets/images/works/season-2.jpg',
+    ],
+    shortDesc: '日系印花棉布搭配羊羔絨內裡，穿孔設計保暖不滑落（點擊可看實戴與多款花色）。',
     detailDesc:
-      '外層選用挺括俏皮的數字印花棉布，內裡拼接柔軟暖呼呼的米白羊羔絨，一穿即固定在頸間，騎車或冬日散步都輕便暖和。',
+      '外層選用挺括俏皮的日系印花棉布，內裡拼接柔軟暖呼呼的米白羊羔絨，一穿即固定在頸間，騎車或冬日散步都輕便暖和。',
     tags: ['冬日暖物', '穿孔圍巾', '季節限定'],
   },
   {
@@ -253,5 +259,124 @@ window.Fengwei.works = [
     detailDesc:
       '保留棉麻與二重紗的柔軟蓬鬆度，綁起來溫柔不扯髮，戴在手腕上也像小巧的布藝飾品，是市集最受歡迎的日常小驚喜。',
     tags: ['布髮圈', '市集小物', '隨身配件'],
+  },
+  {
+    id: 'cat-flap-crossbody',
+    title: '小貓翻蓋斜背包',
+    category: 'bags',
+    featured: true,
+    image: 'assets/images/works/bags-3-1.jpg',
+    images: [
+      'assets/images/works/bags-3-1.jpg',
+      'assets/images/works/bags-3-2.jpg',
+    ],
+    shortDesc: '圓弧翻蓋搭古銅壓釦，可愛貓咪陪你輕鬆出門散步（點擊可看不同款式）。',
+    detailDesc:
+      '貼身圓潤的包型配上可調式斜背帶，翻蓋一扣就能安心收好隨身物品，無論逛書店、散步或日常採買都很自在。',
+    tags: ['斜背包', '小貓', '外出包'],
+  },
+  {
+    id: 'storybook-pocket-tote',
+    title: '童話畫框口袋提袋',
+    category: 'bags',
+    featured: true,
+    image: 'assets/images/works/bags-1.jpg',
+    shortDesc: '溫暖焦糖帆布拼接可愛畫框布料，袋前口袋好收好拿。',
+    detailDesc:
+      '厚實挺括的帆布袋身搭配古銅壓釦，前方外口袋方便隨手放進手機、鑰匙或悠遊卡，拎著出門就自帶好心情。',
+    tags: ['日常提袋', '手提包', '壓釦'],
+  },
+  {
+    id: 'lakeside-sunny-tote',
+    title: '暖陽花朵口袋提袋',
+    category: 'bags',
+    featured: true,
+    image: 'assets/images/works/bags-5.jpg',
+    shortDesc: '清爽明亮的外口袋帆布提袋，裝進一天的好天氣與隨身小物。',
+    detailDesc:
+      '原色帆布搭上明快活潑的印花外袋，袋型立體好裝又不笨重，從日常通勤到週末湖畔散步都很合適。',
+    tags: ['日常提袋', '花朵', '壓釦'],
+  },
+  {
+    id: 'indigo-patchwork-mini-crossbody',
+    title: '靛藍格紋隨身斜背包',
+    category: 'bags',
+    image: 'assets/images/works/bags-2.jpg',
+    shortDesc: '輕巧直立的隨身小包，手機、錢包與鑰匙剛好一袋帶著走。',
+    detailDesc:
+      '沉穩耐看的靛藍布面配上古銅壓釦與可調式背帶，出門買咖啡或輕裝散步時，免提大包也能輕鬆自在。',
+    tags: ['斜背包', '外出包', '壓釦'],
+  },
+  {
+    id: 'mocha-dot-tote',
+    title: '咖啡圓花日常提袋',
+    category: 'bags',
+    image: 'assets/images/works/bags-4.jpg',
+    shortDesc: '溫潤大地色系手提袋，簡約耐看又好搭配日常穿搭。',
+    detailDesc:
+      '直立式的袋身能穩穩放進書本、筆記本與水壺，同布料車縫的提把與袋口壓釦，讓每次出門都俐落順手。',
+    tags: ['日常提袋', '手提包', '壓釦'],
+  },
+  {
+    id: 'hanging-tissue-cover',
+    title: '掛式雙釦面紙套',
+    category: 'tissue',
+    featured: true,
+    image: 'assets/images/works/tissue-5.jpg',
+    images: [
+      'assets/images/works/tissue-5.jpg',
+      'assets/images/works/tissue-2-1.jpg',
+      'assets/images/works/tissue-2-2.jpg',
+    ],
+    shortDesc: '附可拆式壓釦掛環，掛在車上、椅背或牆面都順手好用（點擊可看多款花色）。',
+    detailDesc:
+      '上方貼心的壓釦提環可隨處吊掛，正面雙壓釦方便快速補充抽取式面紙，省空間又為居家或車內添上一抹日系風景。',
+    tags: ['掛式面紙套', '花朵', '居家小物'],
+  },
+  {
+    id: 'bird-pocket-tissue-pouch',
+    title: '花鳥隨身面紙包',
+    category: 'tissue',
+    featured: true,
+    image: 'assets/images/works/tissue-4-1.jpg',
+    images: [
+      'assets/images/works/tissue-4-1.jpg',
+      'assets/images/works/tissue-4-2.jpg',
+    ],
+    shortDesc: '對折壓釦收納的隨身面紙套，放進包包不散落也不弄皺（點擊可看展開細節）。',
+    detailDesc:
+      '把常用的面紙包溫柔收進可愛布套裡，翻蓋壓釦一扣即可整齊放進隨身包，取用衛生紙時也多了份手作儀式感。',
+    tags: ['隨身面紙包', '小鳥', '隨身收納'],
+  },
+  {
+    id: 'nordic-doodle-tissue-box',
+    title: '幾何塗鴉桌上面紙套',
+    category: 'tissue',
+    featured: true,
+    image: 'assets/images/works/tissue-1.jpg',
+    shortDesc: '清爽北歐感筆觸布料縫製的立體面紙套，讓桌面瞬間亮起來。',
+    detailDesc:
+      '立體打角讓軟包裝抽取式面紙也能挺括有型，上方雙側壓釦設計讓更換面紙快速又輕鬆。',
+    tags: ['桌上面紙套', '居家小物', '壓釦'],
+  },
+  {
+    id: 'patchwork-floral-tissue-box',
+    title: '拼布與小花桌上面紙套',
+    category: 'tissue',
+    image: 'assets/images/works/tissue-3.jpg',
+    shortDesc: '溫柔綠意格紋與小花布款，為餐桌與書桌換上自然氣息。',
+    detailDesc:
+      '厚實棉麻布料搭配工整壓線，服貼包覆日常抽取式面紙，放在客廳茶幾或工作桌旁都很耐看。',
+    tags: ['桌上面紙套', '花朵', '居家小物'],
+  },
+  {
+    id: 'animal-fabric-buttons',
+    title: '柴犬與小貓手工包布釦',
+    category: 'seasonal',
+    image: 'assets/images/works/season-4.jpg',
+    shortDesc: '精選表情位置親手壓製的圓潤包布釦，每顆都是獨一無二的小可愛。',
+    detailDesc:
+      '細心對準柴犬與貓咪的臉龐構圖再壓製成形，可作為衣物點綴、髮飾配件或包袋上的手作亮點。',
+    tags: ['包布釦', '小貓', '手作細節'],
   },
 ];
