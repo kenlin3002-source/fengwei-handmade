@@ -164,16 +164,6 @@ window.Fengwei.works = [
     tags: ['花朵', '拉鍊零錢包', '隨身收納'],
   },
   {
-    id: 'lavender-daisy-pencil-case',
-    title: '小雛菊立體筆袋',
-    category: 'pouches',
-    image: 'assets/images/works/pancelbox.jpg',
-    shortDesc: '梯形立體底部穩穩站好，讓書桌上的文具一目了然。',
-    detailDesc:
-      '輕柔療癒的日常筆袋，立體打角讓容量比看起來更能裝，除了收納文具，當作隨身小物包也很適合。',
-    tags: ['立體筆袋', '花朵', '文具收納'],
-  },
-  {
     id: 'japanese-brocade-sachet',
     title: '和風三角香包',
     category: 'seasonal',
@@ -192,7 +182,6 @@ window.Fengwei.works = [
     image: 'assets/images/works/season-chrisx1.jpg',
     images: [
       'assets/images/works/season-chrisx1.jpg',
-      'assets/images/works/chrismastree.jpg',
       'assets/images/works/season-chrisa.jpg',
       'assets/images/works/season-chrisb.jpg',
       'assets/images/works/season-3.jpg',
@@ -343,11 +332,7 @@ window.Fengwei.works = [
     category: 'tissue',
     featured: true,
     image: 'assets/images/works/tissue-4-1.jpg',
-    images: [
-      'assets/images/works/tissue-4-1.jpg',
-      'assets/images/works/tissue-4-2.jpg',
-    ],
-    shortDesc: '對折壓釦收納的隨身面紙套，放進包包不散落也不弄皺（點擊可看展開細節）。',
+    shortDesc: '對折壓釦收納的隨身面紙套，放進包包不散落也不弄皺。',
     detailDesc:
       '把常用的面紙包溫柔收進可愛布套裡，翻蓋壓釦一扣即可整齊放進隨身包，取用衛生紙時也多了份手作儀式感。',
     tags: ['隨身面紙包', '小鳥', '隨身收納'],
