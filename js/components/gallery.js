@@ -77,11 +77,13 @@ window.Fengwei.gallery = (function () {
   }
 
   /**
-   * 依各分類均衡配額從精選池隨機抽樣，確保四大分類皆有露面且不超過 featuredLimit
+   * 依各分類均衡配額從精選池隨機抽樣，確保四大分類皆有露面且不超過 featuredLimit；
+   * 若傳入 prevIds（換一批時），各分類優先抽出上一輪未出現的作品以提升新鮮感。
    */
-  function sampleFeaturedWorks() {
+  function sampleFeaturedWorks(prevIds) {
     const pool = getFeaturedPool();
     const limit = getFeaturedLimit();
+    const prevSet = prevIds instanceof Set ? prevIds : null;
 
     if (pool.length <= limit) {
       return shuffleArray(pool);
@@ -112,7 +114,23 @@ window.Fengwei.gallery = (function () {
       if (bucketKeys.indexOf(key) === -1) bucketKeys.push(key);
     });
     bucketKeys.forEach(function (key) {
-      buckets.set(key, shuffleArray(buckets.get(key)));
+      const items = buckets.get(key);
+      if (prevSet && prevSet.size > 0) {
+        const fresh = shuffleArray(
+          items.filter(function (w) {
+            return !prevSet.has(w.id);
+          })
+        );
+        const repeated = shuffleArray(
+          items.filter(function (w) {
+            return prevSet.has(w.id);
+          })
+        );
+        // pop() 會從陣列尾端取出，因此把 fresh 放尾端讓它最先被抽中
+        buckets.set(key, repeated.concat(fresh));
+      } else {
+        buckets.set(key, shuffleArray(items));
+      }
     });
 
     const picked = [];
@@ -139,7 +157,12 @@ window.Fengwei.gallery = (function () {
   }
 
   function reshuffleFeatured() {
-    currentFeaturedSample = sampleFeaturedWorks();
+    const prevIds = new Set(
+      (currentFeaturedSample || []).map(function (w) {
+        return w.id;
+      })
+    );
+    currentFeaturedSample = sampleFeaturedWorks(prevIds);
     renderAll();
   }
 
@@ -378,9 +401,13 @@ window.Fengwei.gallery = (function () {
       thumb.className = 'work-thumb';
 
       const img = document.createElement('img');
+      img.className = 'work-thumb-primary';
       img.src = images[0] || '';
       img.alt = item.title;
       img.loading = 'lazy';
+      if (item.thumbPosition) {
+        img.style.objectPosition = item.thumbPosition;
+      }
 
       const catBadge = document.createElement('span');
       catBadge.className = 'work-cat-badge';
@@ -392,6 +419,19 @@ window.Fengwei.gallery = (function () {
       zoomHint.appendChild(createZoomIcon());
 
       thumb.appendChild(img);
+      if (images.length > 1) {
+        card.classList.add('has-multi');
+        const secondaryImg = document.createElement('img');
+        secondaryImg.className = 'work-thumb-secondary';
+        secondaryImg.src = images[1];
+        secondaryImg.alt = '';
+        secondaryImg.setAttribute('aria-hidden', 'true');
+        secondaryImg.loading = 'lazy';
+        if (item.thumbPosition) {
+          secondaryImg.style.objectPosition = item.thumbPosition;
+        }
+        thumb.appendChild(secondaryImg);
+      }
       thumb.appendChild(catBadge);
       if (images.length > 1) {
         const multiBadge = document.createElement('span');

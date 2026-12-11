@@ -33,8 +33,18 @@ $photoDir = $env:FW_PHOTO_DIR
 $heroDir  = $env:FW_HERO_DIR
 $worksDir = $env:FW_WORKS_DIR
 $brandDir = $env:FW_BRAND_DIR
+$forceAll = ($env:FW_FORCE -eq '1')
 
 New-Item -ItemType Directory -Force -Path $heroDir, $worksDir, $brandDir | Out-Null
+
+function Test-NeedsUpdate {
+    param([string]$SrcPath, [string]$DstPath)
+    if ($forceAll) { return $true }
+    if (-not (Test-Path -LiteralPath $DstPath)) { return $true }
+    $srcTime = (Get-Item -LiteralPath $SrcPath).LastWriteTimeUtc
+    $dstTime = (Get-Item -LiteralPath $DstPath).LastWriteTimeUtc
+    return ($srcTime -gt $dstTime)
+}
 
 function Save-OptimizedJpeg {
     param([string]$SrcPath, [string]$DstPath, [int]$MaxDim, [int]$Quality)
@@ -240,22 +250,43 @@ function Optimize-BrandLogo {
 }
 
 $heroSet = @('outside.jpg', 'outside2.jpg', 'brow.jpg')
+$processed = 0
+$skipped = 0
 Get-ChildItem -LiteralPath $photoDir -Recurse -File | Where-Object {
     $relPath = $_.FullName.Substring($photoDir.Length).TrimStart('\', '/')
     $topFolder = ($relPath -split '[\\/]')[0].ToLower()
     $topFolder -ne 'inbox' -and -not $topFolder.StartsWith('.')
 } | Sort-Object Name | ForEach-Object {
     if ($_.Name -ieq 'LOGO.jpg') {
-        Optimize-BrandLogo -SrcPath $_.FullName -BrandDir $brandDir
+        $logoDst = Join-Path $brandDir 'logo-transparent.png'
+        if (Test-NeedsUpdate -SrcPath $_.FullName -DstPath $logoDst) {
+            Optimize-BrandLogo -SrcPath $_.FullName -BrandDir $brandDir
+            $processed++
+        } else {
+            $skipped++
+        }
     } elseif ($_.Extension -match '^\.(jpg|jpeg|png|webp)$') {
         $cleanName = [System.IO.Path]::GetFileNameWithoutExtension($_.Name).ToLower() + '.jpg'
         if ($heroSet -contains $_.Name.ToLower()) {
-            Save-OptimizedJpeg -SrcPath $_.FullName -DstPath (Join-Path $heroDir $cleanName) -MaxDim 1600 -Quality 86
+            $dstPath = Join-Path $heroDir $cleanName
+            if (Test-NeedsUpdate -SrcPath $_.FullName -DstPath $dstPath) {
+                Save-OptimizedJpeg -SrcPath $_.FullName -DstPath $dstPath -MaxDim 1600 -Quality 86
+                $processed++
+            } else {
+                $skipped++
+            }
         } else {
-            Save-OptimizedJpeg -SrcPath $_.FullName -DstPath (Join-Path $worksDir $cleanName) -MaxDim 1200 -Quality 86
+            $dstPath = Join-Path $worksDir $cleanName
+            if (Test-NeedsUpdate -SrcPath $_.FullName -DstPath $dstPath) {
+                Save-OptimizedJpeg -SrcPath $_.FullName -DstPath $dstPath -MaxDim 1200 -Quality 86
+                $processed++
+            } else {
+                $skipped++
+            }
         }
     }
 }
+Write-Output "SUMMARY | processed=$processed, skipped=$skipped (incremental=$($forceAll -eq $false))"
 """
 
 
@@ -271,6 +302,7 @@ def main() -> None:
     env["FW_HERO_DIR"] = str(root / "assets" / "images" / "hero")
     env["FW_WORKS_DIR"] = str(root / "assets" / "images" / "works")
     env["FW_BRAND_DIR"] = str(root / "assets" / "brand")
+    env["FW_FORCE"] = "1" if "--force" in sys.argv[1:] else "0"
 
     result = subprocess.run(
         ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", PS_OPTIMIZE_SCRIPT],

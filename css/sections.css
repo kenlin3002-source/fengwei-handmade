@@ -544,11 +544,24 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.work-thumb-secondary {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .work-card:hover .work-thumb img {
   transform: scale(1.05);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .work-card.has-multi:hover .work-thumb-secondary {
+    opacity: 1;
+  }
 }
 
 .work-cat-badge {
@@ -1043,6 +1056,7 @@
   align-items: center;
   justify-content: center;
   padding: 18px;
+  overflow: hidden;
 }
 
 .lightbox-stage img {
@@ -1054,11 +1068,49 @@
   border-radius: 10px;
   box-shadow: 0 8px 24px rgba(62, 54, 46, 0.13);
   background: var(--bg-card);
-  transition: opacity 0.18s ease;
+  cursor: zoom-in;
+  transform-origin: center center;
+  transition: opacity 0.18s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
 .lightbox-stage img.is-switching {
   opacity: 0.35;
+}
+
+.lightbox-stage img.is-dragging {
+  transition: none;
+}
+
+.lightbox-stage.is-zoomed img {
+  cursor: zoom-out;
+  transform: scale(1.85);
+}
+
+.lightbox-zoom-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border-warm);
+  background: rgba(255, 253, 249, 0.92);
+  color: var(--text-main);
+  box-shadow: 0 2px 10px rgba(62, 54, 46, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.lightbox-zoom-btn:hover,
+.lightbox-zoom-btn.is-active {
+  background: var(--sage);
+  border-color: var(--sage);
+  color: #FFFFFF;
 }
 
 .lightbox-nav {
@@ -1268,6 +1320,10 @@
 
   .lightbox-stage {
     padding: 12px;
+  }
+
+  .lightbox-zoom-btn {
+    right: 56px;
   }
 
   .lightbox-thumbs {

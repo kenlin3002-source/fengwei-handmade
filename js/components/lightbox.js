@@ -14,12 +14,16 @@ window.Fengwei.lightbox = (function () {
   let pushedHistory = false;
   let touchStartX = 0;
   let touchStartY = 0;
+  let isSwipingHorizontal = false;
+  let isZoomed = false;
   const preloadedUrls = new Set();
 
   let rootEl,
     mediaEl,
+    stageEl,
     infoEl,
     imgEl,
+    zoomBtn,
     photoCounterEl,
     dotsEl,
     catEl,
@@ -35,8 +39,10 @@ window.Fengwei.lightbox = (function () {
   function cacheDom() {
     rootEl = document.getElementById('workLightbox');
     mediaEl = document.getElementById('lbMedia');
+    stageEl = mediaEl ? mediaEl.querySelector('.lightbox-stage') : null;
     infoEl = rootEl ? rootEl.querySelector('.lightbox-info') : null;
     imgEl = document.getElementById('lbImage');
+    zoomBtn = document.getElementById('lbZoom');
     photoCounterEl = document.getElementById('lbPhotoCounter');
     dotsEl = document.getElementById('lbDots');
     catEl = document.getElementById('lbCategory');
@@ -128,9 +134,54 @@ window.Fengwei.lightbox = (function () {
     }
   }
 
+  function resetZoom() {
+    isZoomed = false;
+    if (stageEl) stageEl.classList.remove('is-zoomed');
+    if (imgEl) {
+      imgEl.style.transformOrigin = 'center center';
+      imgEl.style.transform = '';
+      imgEl.style.opacity = '';
+      imgEl.classList.remove('is-dragging');
+    }
+    if (zoomBtn) {
+      zoomBtn.classList.remove('is-active');
+      zoomBtn.setAttribute('aria-pressed', 'false');
+      zoomBtn.setAttribute('aria-label', '放大檢視細節');
+    }
+  }
+
+  function toggleZoom(clientX, clientY) {
+    if (!stageEl || !imgEl) return;
+    if (isZoomed) {
+      resetZoom();
+      return;
+    }
+    isZoomed = true;
+    stageEl.classList.add('is-zoomed');
+    if (zoomBtn) {
+      zoomBtn.classList.add('is-active');
+      zoomBtn.setAttribute('aria-pressed', 'true');
+      zoomBtn.setAttribute('aria-label', '還原圖片大小');
+    }
+    if (typeof clientX === 'number' && typeof clientY === 'number') {
+      updateZoomOrigin(clientX, clientY);
+    }
+  }
+
+  function updateZoomOrigin(clientX, clientY) {
+    if (!isZoomed || !stageEl || !imgEl) return;
+    const rect = stageEl.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const xPct = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+    const yPct = Math.max(0, Math.min(100, ((clientY - rect.top) / rect.height) * 100));
+    imgEl.style.transformOrigin = xPct.toFixed(1) + '% ' + yPct.toFixed(1) + '%';
+  }
+
   function renderCurrent() {
     const item = currentList[currentIndex];
     if (!item) return;
+
+    resetZoom();
 
     const images = getWorkImages(item);
     if (currentImageIndex >= images.length) currentImageIndex = 0;
@@ -245,6 +296,7 @@ window.Fengwei.lightbox = (function () {
 
     rootEl.classList.remove('is-open');
     document.body.style.overflow = '';
+    resetZoom();
     imgEl.src = TRANSPARENT_IMG;
     imgEl.alt = '';
 
@@ -324,22 +376,67 @@ window.Fengwei.lightbox = (function () {
       stepMedia(1);
     });
 
+    if (zoomBtn) {
+      zoomBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        toggleZoom();
+      });
+    }
+
+    if (imgEl) {
+      imgEl.addEventListener('click', function (e) {
+        e.stopPropagation();
+        toggleZoom(e.clientX, e.clientY);
+      });
+    }
+
+    if (stageEl) {
+      stageEl.addEventListener('mousemove', function (e) {
+        if (isZoomed) updateZoomOrigin(e.clientX, e.clientY);
+      });
+    }
+
     if (mediaEl) {
       mediaEl.addEventListener(
         'touchstart',
         function (e) {
-          if (!e.touches || !e.touches.length) return;
+          if (!e.touches || !e.touches.length || isZoomed) return;
           touchStartX = e.touches[0].clientX;
           touchStartY = e.touches[0].clientY;
+          isSwipingHorizontal = false;
+        },
+        { passive: true }
+      );
+      mediaEl.addEventListener(
+        'touchmove',
+        function (e) {
+          if (!e.touches || !e.touches.length || isZoomed || !imgEl) return;
+          const dx = e.touches[0].clientX - touchStartX;
+          const dy = e.touches[0].clientY - touchStartY;
+          if (!isSwipingHorizontal && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
+            isSwipingHorizontal = true;
+            imgEl.classList.add('is-dragging');
+          }
+          if (isSwipingHorizontal) {
+            const clamped = Math.max(-72, Math.min(72, dx * 0.38));
+            imgEl.style.transform = 'translateX(' + clamped.toFixed(1) + 'px)';
+            imgEl.style.opacity = String(Math.max(0.65, 1 - Math.abs(clamped) / 220));
+          }
         },
         { passive: true }
       );
       mediaEl.addEventListener(
         'touchend',
         function (e) {
-          if (!e.changedTouches || !e.changedTouches.length) return;
+          if (!e.changedTouches || !e.changedTouches.length || isZoomed) return;
           const dx = e.changedTouches[0].clientX - touchStartX;
           const dy = e.changedTouches[0].clientY - touchStartY;
+          if (imgEl) {
+            imgEl.classList.remove('is-dragging');
+            imgEl.style.transform = '';
+            imgEl.style.opacity = '';
+          }
+          isSwipingHorizontal = false;
           if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
             stepMedia(dx < 0 ? 1 : -1);
           }
