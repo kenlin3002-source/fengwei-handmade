@@ -77,11 +77,11 @@ Fengwei/
 │   └── sections.css            # 各區塊版面、Grid、LightBox、RWD 斷點
 ├── js/
 │   ├── data/
-│   │   ├── siteConfig.js       # 品牌設定、外部連結、分類定義 (categories) 與精選上限 (featuredLimit)
-│   │   └── works.js            # 作品資料庫（支援單張 image 或多張 images 陣列、featured 精選標記）
+│   │   ├── siteConfig.js       # 品牌設定、外部連結、分類定義 (categories)、featuredLimit (12) 與 categoryLimit (18)
+│   │   └── works.js            # 作品資料庫（image / images、featured、選填 thumbPosition、收斂後零單一標籤）
 │   ├── components/
-│   │   ├── gallery.js          # 精選/分類切換、#標籤 雙向篩選與多圖標記卡片渲染
-│   │   ├── lightbox.js         # 大圖燈箱（Esc / ← / →、多圖圓點與手機左右滑動、燈箱內 #標籤 聯動）
+│   │   ├── gallery.js          # 精選均衡避重抽樣、分類上限、多圖 Hover 預覽、#標籤篩選與 URL Deep Linking
+│   │   ├── lightbox.js         # 固定畫框燈箱、多圖縮圖列、跨作品銜接、1.85× 細節放大、手機跟手滑動與背景預載
 │   │   └── navigation.js       # Sticky Header、手機抽屜選單、IntersectionObserver 淡入
 │   └── main.js                 # 入口初始化與版權年份下限邏輯
 ├── assets/
@@ -94,11 +94,15 @@ Fengwei/
 │   ├── pouches/                # 日常布小物原圖
 │   ├── tissue/                 # 面紙套系列原圖
 │   ├── seasonal/               # 季節特色原圖
-│   └── inbox/                  # 尚未整理／未上架暫存收件匣（optimize_assets.py 自動略過）
+│   └── inbox/                  # 尚未整理／暫退收件匣（optimize_assets.py 自動略過）
 ├── scripts/
-│   └── optimize_assets.py      # 遞迴掃描分類資料夾、略過 inbox/、批次壓縮與 EXIF 自動轉正腳本
-├── project.md                  # 本技術與品牌手冊
-├── GALLERY_STRUCTURE.md        # 作品區結構規劃、精選隨機規則與各分類容量上限指南
+│   ├── optimize_assets.py      # 遞迴增量壓縮（mtime 比對，--force 可全量重壓）與 EXIF 自動轉正腳本
+│   └── validate_works.py       # Zero-Dependency 作品資料、圖檔大小寫、解析度與單一標籤健檢腳本
+├── .github/workflows/
+│   └── validate.yml            # GitHub Actions 自動執行 validate_works.py
+├── project.md                  # 本技術與品牌總手冊（大方向與長期規劃）
+├── structure.md                # 全站架構導航與寫死結構規則手冊（跨對話接續規範）
+├── GEMINI.md                   # 專案工作區 AI 協作與手冊分工規則
 ├── .gitignore
 └── README.md
 ```
@@ -133,8 +137,8 @@ Fengwei/
 | **P0** | ✅ 已實作 | **消除 `categoryLabel` 資料冗餘** | `siteConfig.js` 提供 `getCategoryLabel()`（`Map` 快取查詢），`works.js` 僅維護 `category` ID，由 `gallery.js` 與 `lightbox.js` 動態取得顯示名稱。 |
 | **P0** | ✅ 已實作 | **修復卡片 DOM 巢狀互動結構（A11y）與 XSS 防護** | `gallery.js` 全面改用 `createElement` + `textContent` 安全渲染；卡片點擊使用 `<h3 class="work-title"><button class="work-card-trigger">` 搭配 CSS stretched-link（`::after`），與 `z-index: 2` 的 `#tag` 按鈕完全分離。 |
 | **P1** | ✅ 已實作 | **URL Query State 同步（Deep Linking）** | 整合 `URLSearchParams`（`?cat=`、`?tag=`、`?work=`）與 `popstate` 監聽，支援直接分享篩選／作品連結，並支援手機按返回鍵關閉燈箱。 |
-| **P1** | ⏳ 待排程 | **GitHub Actions 靜態資料驗證 CI** | 新增 `.github/workflows/validate.yml`，於每次 push 自動檢查 `works.js` 語法、`id` 唯一性與圖片路徑大小寫完全比對。 |
-| **P2** | ⏳ 待排程 | **`optimize_assets.py` 增量壓縮與 WebP 支援** | 加入 `mtime` / size 比對跳過未變更圖片；未來可評估同步輸出 `.webp` 搭配 `<picture>`。 |
+| **P1** | ✅ 已實作 | **GitHub Actions 靜態資料驗證 CI** | 建立 `scripts/validate_works.py` 與 `.github/workflows/validate.yml`，於每次 push / PR 自動檢查 `id` 唯一性、分類合法性、圖檔大小寫完全比對、分類上限 `≤ 18`、精選圖 `≥ 900px` 與單一標籤提示。 |
+| **P2** | ✅ 增量已實作 | **`optimize_assets.py` 增量壓縮與 WebP 支援** | 已實作 `LastWriteTimeUtc` 增量壓縮跳過未變動原圖（支援 `--force` 全量重壓）；未來可視需要再評估同步輸出 `.webp`。 |
 | **P2** | ✅ 已實作 | **燈箱預設空 `src` 處理** | `#lbImage` 預設與關閉時改用 `1×1` 透明 SVG Data URI，避免空 `src=""` 觸發多餘請求。 |
 
 ---
@@ -152,9 +156,10 @@ Fengwei/
 ## 9. 長期升級路線圖（功能階段規劃）
 
 ### Phase 1 — 作品擴充與相簿體驗升級（12 月中～1 月初）
+- **✅ 「精選布作作品一覽」全區架構定案（2026-12-11 完成）**：完成精選 12 件均衡避重隨機策展、分類上限 18 件、零單一標籤收斂、多圖 Hover 預覽、`thumbPosition` 焦點支援、固定畫框暖色燈箱（含縮圖列／細節放大／跨作品導覽／手機跟手滑動）、增量壓縮與 CI 健檢；後續只需陸續補充各分類作品內容即可。
+- **✅ 單件作品多角度輪播（2026-12-10 已實作）**：已擴充 `works.js` schema 支援 `images: [...]` 陣列（同時向後相容單張 `image`），同一件作品的細節照或同主題系列可合併為單張代表卡並在燈箱內切換檢視。
 - **12/14 研習成果**：活動結束後將忠孝國中研習現場照與成果作品補充至 `#workshop` 區塊。
-- **✅ 單件作品多角度輪播（2026-12-10 已實作）**：已擴充 `works.js` schema 支援 `images: [...]` 陣列（同時向後相容單張 `image`），同一件作品的細節照或同主題系列（如聖誕掛飾、鉤織水壺袋）可合併為單張代表卡並在燈箱內左右滑動／點擊圓點檢視。
-- **熱門 `#標籤` 快捷列**：當作品累積達 30+ 件時，在 `#works` 上方自動依標籤出現頻率排序渲染 Top N 常用標籤列。
+- *(已評估暫緩)* **熱門 `#標籤` 快捷列**：因頂部已有分類篩選列，避免過度複雜化，改以「全站零單一標籤收斂」取代。
 
 ### Phase 2 — 品牌差異化核心功能（1 月寒假）
 - **數位「小物選布區」布花圖鑑（`js/data/fabrics.js`）**：
@@ -188,11 +193,16 @@ Fengwei/
 5. **季節特色擴充**：
    - 經 Instagram `@fengwei36` 挑選並匯入 10 張高畫質原圖至 `photo/seasonal/`，使「季節特色」擴充至 7 張代表卡（全站共 22 件作品、33 個資產檔案，桌機／手機全站結構驗證零錯誤）。
 
-### 2026-12-11 — 精選 12 件分類均衡隨機策展、分類上限 18 與多圖燈箱跨作品切換修復
-1. **精選區上限與隨機策展**：
-   - `siteConfig.js` 設定 `featuredLimit: 12`（桌機 3×4、手機 2×6 皆齊整）與 `categoryLimit: 18`。
-   - `gallery.js` 實作精選池分類均衡隨機抽樣（Round-Robin）與「換一批精選」按鈕，並補充 4 件高畫質小物／季節作品入精選池（共 19 件精選輪播）。
-2. **修復多圖系列卡燈箱導覽 Bug**：
-   - 修正 `lightbox.js` 中 `stepMedia()` 在多圖作品內強制循環導致無法按左／右切回上下一件作品的問題，改為超出當前作品首／尾張時順暢銜接上／下一個作品。
-3. **新增結構規範文件**：
-   - 建立 `GALLERY_STRUCTURE.md` 記錄作品區上限、精選池規則、多圖收納原則與新增 SOP。
+### 2026-12-11 — 「精選布作作品一覽」架構定案、燈箱全面升級、標籤收斂與全站手冊分工
+1. **作品區策展與第一階架構定案**：
+   - `siteConfig.js` 設定 `featuredLimit: 12`（桌機 3×4、手機 2×6 皆齊整）與 `categoryLimit: 18`（各分類持續補圖，暫不加「顯示更多」）。
+   - `gallery.js` 實作精選池分類均衡隨機抽樣（Round-Robin）＋ 換批避重機制（「換一批精選」優先抽出上一輪未出現作品），支援 `thumbPosition` 縮圖焦點微調與桌機多圖卡 Hover 預覽第 2 張。
+2. **第二階燈箱質感與互動全面升級**：
+   - 修正 `lightbox.js` 多圖系列卡受困無法按左／右切回上下件作品的 Bug，改為首尾張自動銜接上下件作品。
+   - 桌機鎖定 `min(560px, 86vh)`、手機鎖定 `clamp(275px, 44vh, 360px)` 消除跨比例切換跳動（0px jump）；改採暖米灰畫廊底色（`#F3EDE4`）、底部多圖縮圖列、1.85× 細節放大（`#lbZoom` 與點擊主圖，手機防重疊位移）、背景預載與手機跟手滑動微動畫。
+3. **素材畫質把關與全站標籤收斂**：
+   - 移除 3 張低解析度舊圖（`pancelbox.jpg`、`chrismastree.jpg`、`tissue-4-2.jpg`）並退回 `photo/inbox/`，全站 31 件作品／42 張展示圖均為高畫質。
+   - 全站 `#標籤` 由 37 個（含 20 個單一標籤）收斂為 **18 個高頻標籤（0 個單一標籤）**，每顆標籤皆可逛多件作品。
+4. **工程防呆與雙軌手冊分工定案**：
+   - `scripts/optimize_assets.py` 升級增量壓縮（支援 `--force`）；新增 `scripts/validate_works.py` 與 `.github/workflows/validate.yml` 自動健檢。
+   - 建立全站結構導航 [`structure.md`](structure.md) 與專案工作區規則 [`GEMINI.md`](GEMINI.md)，明確區分「`structure.md` 專管寫死結構規則主動同步」與「`project.md` 專管大方向由使用者決定更新」。
