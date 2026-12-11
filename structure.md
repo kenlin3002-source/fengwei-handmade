@@ -41,6 +41,7 @@ Fengwei/
 │   └── validate.yml              # Push / PR 自動執行 validate_works.py
 ├── structure.md                  # 本文件（全站結構導航與硬規則）
 ├── project.md                    # 品牌與長期規劃總手冊
+├── changelog.md                  # 階段性開發變更紀錄
 └── GEMINI.md                     # 工作區 AI 協作規則
 ```
 
