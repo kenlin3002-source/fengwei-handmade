@@ -1,0 +1,132 @@
+# 鳳尾手作｜全站架構導航與結構規則手冊 (`structure.md`)
+
+> 本文件專寫全站各功能區的**「寫死結構規則、檔案導航、資料 Schema、互動規範與變更時間紀錄」**，供不同對話窗與日後擴充無縫接續、不誤改既定規則或踩到地雷。
+> - **大方向、品牌紅線與長期路線圖**請見 [`project.md`](project.md)。
+> - **更新原則**：僅在修改「寫死的結構規則」或使用者明確指示時更新本檔；日常換圖、改字、微調顏色不需異動（見 [`GEMINI.md`](GEMINI.md)）。
+
+---
+
+## 1. 全站檔案與模組導航
+
+採 **Zero-Build 純靜態模組化架構**（IIFE + `window.Fengwei` 命名空間，依序以 `<script defer>` 載入，不需建置工具）：
+
+```text
+Fengwei/
+├── index.html                    # 單頁主結構（Header、Hero、About、Works、Custom、Workshop、Contact、Footer、Lightbox）
+├── css/
+│   ├── tokens.css                # 色彩、字型、間距、圓角、陰影 Design Tokens
+│   ├── base.css                  # Reset、容器、按鈕、分隔線、.reveal 進場動畫
+│   └── sections.css              # 全站各區塊版面、Grid、燈箱與 RWD 斷點（960px / 760px / 480px / max-height: 540px）
+├── js/
+│   ├── data/
+│   │   ├── siteConfig.js         # 品牌設定、外部連結、分類定義 (categories)、featuredLimit (12)、categoryLimit (18)
+│   │   └── works.js              # 作品資料庫（主圖 image、多圖 images、精選 featured、選填 thumbPosition、tags）
+│   ├── components/
+│   │   ├── navigation.js         # Sticky Header、手機選單、IntersectionObserver 淡入
+│   │   ├── gallery.js            # 精選均衡避重抽樣、分類上限、多圖 Hover 預覽、#標籤篩選、URL Deep Linking
+│   │   └── lightbox.js           # 固定畫框燈箱、跨作品切換、多圖縮圖列、1.85× 細節放大、手機跟手滑動、圖片預載
+│   └── main.js                   # 入口初始化與版權年份下限（Math.max(2027, currentYear)）
+├── assets/
+│   ├── brand/                    # 去背原創 Logo、人像小圖示、OG 圖卡、Favicon（禁止以 AI 圖替換）
+│   └── images/
+│       ├── hero/                 # 主視覺與品牌氛圍圖（長邊 1600px, JPEG q86）
+│       └── works/                # 作品展示圖（長邊 1200px, JPEG q86，全小寫檔名）
+├── photo/                        # 原始高畫質素材庫（.gitignore 排除，不上傳 GitHub）
+│   ├── _brand/ | bags/ | pouches/ | tissue/ | seasonal/
+│   └── inbox/                    # 未上架／退回暫存區（optimize_assets.py 自動略過）
+├── scripts/
+│   ├── optimize_assets.py        # Windows WIC 增量壓縮＋EXIF 轉正＋Logo 去背（--force 可全量重壓）
+│   └── validate_works.py         # Zero-Dependency 資料與圖檔完整性健檢腳本
+├── .github/workflows/
+│   └── validate.yml              # Push / PR 自動執行 validate_works.py
+├── structure.md                  # 本文件（全站結構導航與硬規則）
+├── project.md                    # 品牌與長期規劃總手冊
+└── GEMINI.md                     # 工作區 AI 協作規則
+```
+
+---
+
+## 2. 全站區塊架構與跨區硬規則
+
+| 區塊 ID | 名稱 | 核心結構與寫死規則 |
+|---|---|---|
+| `#siteHeader` | 頂部導覽列 | Sticky 導覽列；`≤ 760px` 切換為漢堡抽屜選單 `#mobileMenu`。 |
+| `.hero` | 品牌主視覺 | 左文案（原創手繪 Logo、Slogan、媽媽親筆四行詩句不可改斷行節奏）＋ 右側雜誌拼貼圖框。 |
+| `#about` | 品牌理念 | 左側 `.about-collage` 拼貼在 `≤ 480px` 採 `display: contents` 讓兩圖等高並排、標語框滿版置底。 |
+| `#works` | 精選布作作品一覽 | **詳見第 3 節**。⚠️ `#galleryGrid` **禁止**加 `.reveal`（避免容器過高導致 IntersectionObserver 永遠不觸發）。 |
+| `#custom` | 客製選布服務 | 三步驟引導＋實拍圖框；未來數位「小物選布區（`fabrics.js`）」預留擴充點。 |
+| `#workshop` | 手作教學與研習邀約 | 三大特色卡＋邀約橫幅；未來可擴充研習花絮照。 |
+| `#contact` | 聯絡與賣場 | Instagram (`@fengwei36`) 與 Pinkoi 設計館雙主軸卡片。 |
+| `footer` | 頁尾 | 版權年份下限寫死為 **`2027`** 起跳（`Math.max(2027, new Date().getFullYear())`）。 |
+
+- **Scroll Reveal 全站防呆**：`navigation.js` 的 `IntersectionObserver` 維持 `{ threshold: 0, rootMargin: '0px 0px -10px 0px' }`，確保矮螢幕與手機橫向正常顯示。
+- **Deep Linking 狀態同步**：支援 `?cat=`、`?tag=`、`?work=` 與瀏覽器 `popstate` 返回鍵（舊版 `?cat=all` 自動相容映射至 `featured`）。
+
+---
+
+## 3. 作品集（`#works`）與燈箱（`#workLightbox`）結構規範
+
+### 3.1 容量上限與響應式網格（`js/data/siteConfig.js`）
+桌機 **3 欄**（`> 960px`）、平板／手機 **2 欄**（`≤ 960px`），上限皆採 **6 的倍數** 以確保跨裝置無落單空格：
+
+| 區塊 | 設定鍵 | 上限（卡片數） | 桌機 (3 欄) | 手機 (2 欄) |
+|---|---|---:|---|---|
+| **精選作品 (`featured`)** | `featuredLimit` | **12** | 4 排齊整 | 6 排齊整 |
+| **四大分類 (`bags` / `tissue` / `pouches` / `seasonal`)** | `categoryLimit` | **18** | 最多 6 排 | 最多 9 排 |
+
+> 目前各分類仍在持續補圖階段，**暫不導入「顯示更多（Load More）」折疊機制**，也不於分類列下方另加「熱門 `#標籤` 快捷列」。
+
+### 3.2 精選池與均衡避重隨機策展（`js/components/gallery.js`）
+1. **精選池（Featured Pool）**：在 `works.js` 標記 `featured: true` 即可入池；主圖長邊必須 `≥ 900px`（由 `validate_works.py` 把關）。
+2. **分類均衡抽樣（Round-Robin Quota）**：將精選池依四大分類分組、各自洗牌後輪流各抽 1 件至滿 12 件，確保四大分類均衡露面（只要各類 ≥ 3 件即為 3:3:3:3）。
+3. **換批避重機制**：點擊「換一批精選（`#shuffleFeaturedBtn`）」時，各分類優先抽出上一輪未出現的作品。
+4. **狀態穩定性**：同一瀏覽階段內切換其他分類再切回「精選作品」不會無故重洗；`?work=<id>` 若未抽中當批精選，會自動 fallback 至全站作品開啟燈箱。
+
+### 3.3 第一階卡片互動、欄位 Schema 與標籤原則
+- **`works.js` 欄位 Schema**：
+  - 必填：`id`（唯一）、`title`、`category`、`image`、`shortDesc`、`detailDesc`、`tags`
+  - 選填：`featured`（`boolean`）、`images`（多圖陣列，首張即主圖）、`thumbPosition`（CSS `object-position`，如 `'center 25%'`，用於微調非正方圖在 `1:1` 縮圖的裁切焦點）
+- **多圖系列卡 Hover 預覽**：具多圖的卡片會加上 `.has-multi` 並渲染 `.work-thumb-secondary`；僅在桌機（`@media (hover: hover) and (pointer: fine)`）懸停時淡入顯示第 2 張花色，觸控裝置維持單圖不干擾捲動。
+- **標籤收斂原則**：`#標籤` 應維持**零單一標籤**（每顆標籤至少涵蓋 ≥ 2 件作品），歸納於既有高頻主題／品項／工藝標籤下。
+
+### 3.4 第二階燈箱規範（`js/components/lightbox.js`）
+1. **固定畫框尺寸（0px 跳動）**：
+   - 桌機 `.lightbox-dialog` 固定高度 `min(560px, 86vh)`；手機（`≤ 960px`）`.lightbox-media` 固定高度 `clamp(275px, 44vh, 360px)`，橫圖／正方圖／直圖切換不跳動。
+   - 媒體區採暖米灰畫廊底色（`#F3EDE4`）；手機版 `#lbZoom` 位移至 `right: 56px` 避免與右上 `#lbClose` 重疊。
+2. **多圖縮圖列與跨作品銜接**：
+   - 多圖系列卡於底部顯示獨立小縮圖列（`#lbDots` / `.lightbox-thumbs`），單圖作品自動隱藏。
+   - 第 1 張按左（或 `←`／右滑）→ 切至**上一個作品的最後一張**；最後 1 張按右（或 `→`／左滑）→ 切至**下一個作品的第 1 張**。
+3. **細節放大、背景預載與手機滑動手感**：
+   - 點擊主圖或 `#lbZoom` 切換 `1.85×` 放大檢視（桌機滑鼠移動跟隨焦點，切圖／關閉自動還原）。
+   - 開啟與切圖時自動預載相鄰照片；手機左右滑動具跟手微位移與淡出回饋（放大狀態下停用滑動切換）。
+
+---
+
+## 4. 未來功能區結構預留（擴充時直接補寫於此）
+
+- **`#custom` 數位「小物選布區」**：未來新增 `js/data/fabrics.js` 與選布互動器時，於此記錄布料 schema（`id` / `status: available|low|soldout`）與客製詢價規則。
+- **媽媽的攝影小札（光影日常）**：未來新增獨立攝影專區時，於此記錄相簿排版上限與圖片規格。
+- **`#workshop` 研習花絮區**：未來整合忠孝國中研習成果照片時，於此記錄卡片上限與圖說結構。
+
+---
+
+## 5. 圖片管線、資料健檢與新增作品 SOP
+
+1. 將原圖放入 `photo/<分類>/`（未上架或暫退圖放 `photo/inbox/`）。
+2. 檔名一律**全小寫、無空白與中文**（避免 GitHub Pages Linux 大小寫破圖）。
+3. 執行壓縮腳本（預設增量壓縮，跳過未變動原圖；全量重壓加 `--force`）：
+   ```powershell
+   python scripts/optimize_assets.py
+   ```
+4. 更新 `js/data/works.js`（新增物件或併入既有系列卡 `images`）。
+5. 執行資料與圖檔完整性健檢（GitHub Actions `.github/workflows/validate.yml` 亦會在 push / PR 自動執行）：
+   ```powershell
+   python scripts/validate_works.py
+   ```
+   檢查項目：ID 唯一性、分類合法性、圖檔存在且大小寫完全一致、各分類 `≤ 18`、精選主圖 `≥ 900px`、是否出現單一標籤。
+
+---
+
+## 6. 結構規則變更紀錄（Changelog）
+
+- **2026-12-11**：將 `GALLERY_STRUCTURE.md` 升級為全站共用的 `structure.md`；定案精選 12 件分類均衡避重隨機抽樣、分類上限 18 件、`thumbPosition` 欄位、多圖 Hover 預覽、零單一標籤規範、燈箱固定畫框＋暖米灰底色＋縮圖列＋1.85× 細節放大＋手機跟手滑動、增量壓縮與 `validate_works.py` CI 健檢。
