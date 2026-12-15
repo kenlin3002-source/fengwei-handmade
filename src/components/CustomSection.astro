@@ -1,0 +1,497 @@
+---
+import { siteConfig } from '../data/siteConfig.js';
+import { withBase } from '../utils/url.js';
+
+const steps = [
+  {
+    num: '01',
+    title: '挑選喜愛的品項與布花',
+    desc: '可先在網站作品集或 IG 精選「小物選布區／布花色」看看現有布料。',
+  },
+  {
+    num: '02',
+    title: '私訊確認尺寸與細節',
+    desc: '透過 Instagram 私訊或 Pinkoi 設計館聊聊，確認布料庫存與製作期。',
+  },
+  {
+    num: '03',
+    title: '細心裁切車縫、安心寄達',
+    desc: '每件作品皆依序手工縫製完成，讓獨一無二的布作陪伴你的日常。',
+  },
+];
+
+const swatches = [
+  {
+    id: 'floral',
+    tag: '日系花卉',
+    name: '山茶花棉麻布',
+    image: withBase('assets/images/works/squarebag1.jpg'),
+    alt: '日系黑白山茶花布料手作壓釦小方包實拍',
+    pos: 'center 60%',
+  },
+  {
+    id: 'cat',
+    tag: '俏皮貓咪',
+    name: '灰藍小貓厚棉布',
+    image: withBase('assets/images/works/catmoneybag.jpg'),
+    alt: '灰藍底可愛小貓印花棉麻拉鍊零錢包布料實拍',
+    pos: 'center 52%',
+  },
+  {
+    id: 'woven',
+    tag: '素雅織紋',
+    name: '靛藍條紋小花布',
+    image: withBase('assets/images/works/moneybag2.jpg'),
+    alt: '靛藍條紋小花棉麻拉鍊零錢包織紋實拍',
+    pos: 'center 52%',
+  },
+];
+---
+
+<section id="custom" class="section section-tinted custom-editorial" data-custom-section>
+  <div class="container custom-grid">
+    <!-- 左側：開放式文案＋輕量細線步驟列 -->
+    <div class="custom-copy">
+      <span class="eyebrow is-clay">CUSTOM FABRIC</span>
+      <h2 class="section-title">專屬客製選布，縫出你的命定花色</h2>
+      <p class="section-lead">
+        喜歡某個包款版型，但想換成自己最愛的貓咪、花卉或素雅織紋嗎？鳳尾手作設有專屬「小物選布區」與日系布花庫存，開放挑選喜愛花色為你量身車縫。
+      </p>
+
+      <ol class="custom-steps">
+        {steps.map((step, idx) => (
+          <li class="custom-step" style={`--step-i: ${idx};`}>
+            <span class="custom-step-line" aria-hidden="true"></span>
+            <span class="custom-step-num" aria-hidden="true">{step.num}</span>
+            <div class="custom-step-body">
+              <strong>{step.title}</strong>
+              <span>{step.desc}</span>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <span class="custom-step-line custom-step-line-end" aria-hidden="true"></span>
+
+      <div class="custom-actions">
+        <a
+          href={siteConfig.links.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+        >
+          前往 IG 挑布私訊
+        </a>
+        <a
+          href={siteConfig.links.pinkoi}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline"
+        >
+          逛逛 Pinkoi 現貨
+        </a>
+      </div>
+    </div>
+
+    <!-- 右側：布樣觸感拼貼櫥窗 -->
+    <div class="custom-showcase">
+      <div class="swatch-stage">
+        {swatches.map((swatch, idx) => (
+          <figure
+            class={`swatch-card swatch-card--${idx + 1}`}
+            style={`--card-i: ${idx};`}
+          >
+            <div class="swatch-thumb">
+              <img
+                src={swatch.image}
+                alt={swatch.alt}
+                loading="lazy"
+                style={`object-position: ${swatch.pos};`}
+              />
+            </div>
+            <figcaption class="swatch-meta">
+              <span class="swatch-tag">{swatch.tag}</span>
+              <span class="swatch-name">{swatch.name}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <p class="swatch-footnote">
+        每一塊布花裁切位置皆略有不同，都是獨一無二的手作風景
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .custom-editorial {
+    overflow-x: clip;
+  }
+
+  .custom-grid {
+    display: grid;
+    grid-template-columns: 0.96fr 1.04fr;
+    gap: clamp(36px, 5vw, 72px);
+    align-items: center;
+  }
+
+  /* ====== 左側開放式閱讀與細線步驟 ====== */
+  .custom-copy {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .custom-editorial.is-entered .custom-copy {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .custom-steps {
+    margin: 26px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .custom-step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 12px;
+    align-items: baseline;
+    padding: 15px 4px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) calc(80ms + var(--step-i, 0) * 85ms),
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) calc(80ms + var(--step-i, 0) * 85ms);
+  }
+
+  .custom-editorial.is-entered .custom-step {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .custom-step-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    border-top: 1px dashed var(--stitch);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(60ms + var(--step-i, 0) * 85ms);
+  }
+
+  .custom-step-line-end {
+    position: relative;
+    display: block;
+    --step-i: 3;
+  }
+
+  .custom-editorial.is-entered .custom-step-line {
+    transform: scaleX(1);
+  }
+
+  .custom-step-num {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--clay-deep);
+    user-select: none;
+  }
+
+  .custom-step-body strong {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 3px;
+  }
+
+  .custom-step-body span {
+    display: block;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--text-sub);
+  }
+
+  .custom-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  /* ====== 右側布樣視覺拼貼櫥窗 ====== */
+  .custom-showcase {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .swatch-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1.12;
+  }
+
+  .swatch-card {
+    position: absolute;
+    margin: 0;
+    padding: 8px 8px 11px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-warm);
+    border-radius: 16px;
+    box-shadow: var(--shadow-soft);
+    opacity: 0;
+    transform: rotate(var(--rot, 0deg)) translateY(18px);
+    transition:
+      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) calc(100ms + var(--card-i, 0) * 100ms),
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.35s ease,
+      border-color 0.3s ease;
+    will-change: transform;
+  }
+
+  .custom-editorial.is-entered .swatch-card {
+    opacity: 1;
+    transform: rotate(var(--rot, 0deg)) translateY(0);
+  }
+
+  /* 錯落微重疊座標（確保三張圖說皆零遮擋） */
+  .swatch-card--1 {
+    top: 20%;
+    left: 0%;
+    width: 50%;
+    z-index: 3;
+    --rot: -2deg;
+  }
+
+  .swatch-card--2 {
+    top: 0%;
+    right: 0%;
+    width: 46%;
+    z-index: 2;
+    --rot: 2.2deg;
+  }
+
+  .swatch-card--3 {
+    bottom: 0%;
+    right: 8%;
+    width: 48%;
+    z-index: 1;
+    --rot: -1.2deg;
+  }
+
+  .swatch-thumb {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--bg-subtle);
+  }
+
+  .swatch-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .swatch-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 4px 0;
+  }
+
+  .swatch-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--clay-deep);
+    white-space: nowrap;
+  }
+
+  .swatch-name {
+    font-family: var(--font-serif);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .swatch-card:hover {
+      z-index: 10;
+      transform: rotate(0deg) translateY(-7px) scale(1.025);
+      box-shadow: var(--shadow-float);
+      border-color: var(--clay-border);
+    }
+
+    .swatch-card:hover .swatch-thumb img {
+      transform: scale(1.08);
+    }
+  }
+
+  .swatch-footnote {
+    margin: 22px auto 0;
+    padding-top: 12px;
+    border-top: 1px dashed var(--stitch);
+    max-width: 420px;
+    text-align: center;
+    font-family: var(--font-serif);
+    font-size: 13px;
+    line-height: 1.65;
+    letter-spacing: 0.03em;
+    color: var(--text-muted);
+    text-wrap: balance;
+  }
+
+  /* ====== 響應式斷點 ====== */
+  @media (max-width: 960px) {
+    .custom-grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    .custom-showcase {
+      max-width: 480px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .swatch-stage {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      aspect-ratio: auto;
+      align-items: start;
+    }
+
+    .swatch-card,
+    .custom-editorial.is-entered .swatch-card {
+      position: static;
+      width: 100%;
+      transform: none;
+      padding: 7px 7px 10px;
+      border-radius: 14px;
+    }
+
+    .swatch-card--1 {
+      grid-column: 1 / -1;
+    }
+
+    .swatch-card--1 .swatch-thumb {
+      aspect-ratio: 4 / 3;
+    }
+
+    .swatch-card--3 {
+      margin-top: 10px;
+    }
+
+    .swatch-meta {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 8px 3px 0;
+    }
+
+    .swatch-card--1 .swatch-meta {
+      flex-direction: row;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .swatch-name {
+      font-size: 12.5px;
+    }
+
+    .swatch-footnote {
+      margin-top: 18px;
+      font-size: 12.5px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .custom-actions .btn {
+      width: 100%;
+    }
+
+    .custom-step {
+      grid-template-columns: 30px 1fr;
+      gap: 10px;
+      padding: 13px 2px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .custom-copy,
+    .custom-step,
+    .swatch-card {
+      opacity: 1;
+      transition: none;
+    }
+
+    .custom-copy,
+    .custom-step {
+      transform: none;
+    }
+
+    .swatch-card {
+      transform: rotate(var(--rot, 0deg));
+    }
+
+    .custom-step-line {
+      transform: scaleX(1);
+      transition: none;
+    }
+
+    .swatch-thumb img {
+      transition: none;
+    }
+
+    @media (max-width: 640px) {
+      .swatch-card {
+        transform: none;
+      }
+    }
+  }
+</style>
+
+<script>
+  function initCustomSection() {
+    const section = document.querySelector<HTMLElement>('[data-custom-section]');
+    if (!section) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      section.classList.add('is-entered');
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            section.classList.add('is-entered');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0, rootMargin: '0px 0px -10px 0px' }
+    );
+    observer.observe(section);
+  }
+
+  initCustomSection();
+</script>

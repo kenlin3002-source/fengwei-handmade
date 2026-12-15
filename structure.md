@@ -20,6 +20,8 @@ Fengwei/
 │   ├── components/
 │   │   ├── SiteHeader.astro      # 共用頂部導覽列與手機抽屜選單
 │   │   ├── SiteFooter.astro      # 共用頁尾（版權年份下限 2027）
+│   │   ├── AboutSection.astro    # 首頁品牌理念區（日系手札圖文聯動切換＋縫線展開進場）
+│   │   ├── CustomSection.astro   # 首頁客製選布區（開放式步驟列＋3 張布樣觸感拼貼櫥窗）
 │   │   └── Lightbox.astro        # 共用作品大圖燈箱
 │   ├── pages/
 │   │   └── index.astro           # 首頁（Hero、About、Works、Custom、Workshop、Contact）
@@ -68,9 +70,9 @@ Fengwei/
 |---|---|---|
 | `#siteHeader` | 頂部導覽列 | Sticky 導覽列；`≤ 760px` 切換為漢堡抽屜選單 `#mobileMenu`。 |
 | `.hero` | 品牌主視覺 | 左文案（原創手繪 Logo、Slogan、媽媽親筆四行詩句不可改斷行節奏）＋ 右側雜誌拼貼圖框。 |
-| `#about` | 品牌理念 | 左側 `.about-collage` 拼貼在 `≤ 480px` 採 `display: contents` 讓兩圖等高並排、標語框滿版置底。 |
+| `#about` | 品牌理念 | 獨立元件 `AboutSection.astro`；右側無框閱讀流 3 段理念與左側手札相框圖文聯動（支援滑鼠／點擊／鍵盤 Focus），手機版採「標題 → 相框 → 段落 → 金句」順序，捲動進場嚴守 `threshold: 0` 與 `prefers-reduced-motion`。 |
 | `#works` | 精選布作作品一覽 | **詳見第 3 節**。⚠️ `#galleryGrid` **禁止**加 `.reveal`（避免容器過高導致 IntersectionObserver 永遠不觸發）。 |
-| `#custom` | 客製選布服務 | 三步驟引導＋實拍圖框；未來數位「小物選布區（`fabrics.js`）」預留擴充點。 |
+| `#custom` | 客製選布服務 | 獨立元件 `CustomSection.astro`；開放式左右構圖（輕量細線三步驟＋右側 3 張錯落實拍布樣拼貼櫥窗，手機版轉為 1+2 網格無重疊），預留未來數位「小物選布區（`fabrics.astro`）」擴充點。 |
 | `#workshop` | 手作教學與研習邀約 | 三大特色卡＋邀約橫幅；未來可擴充研習花絮照。 |
 | `#contact` | 聯絡與賣場 | Instagram (`@fengwei36`) 與 Pinkoi 設計館雙主軸卡片。 |
 | `footer` | 頁尾 | 版權年份下限寫死為 **`2027`** 起跳（`Math.max(2027, new Date().getFullYear())`）。 |

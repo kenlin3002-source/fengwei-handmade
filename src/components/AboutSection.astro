@@ -1,0 +1,710 @@
+---
+import { withBase } from '../utils/url.js';
+
+const pillars = [
+  {
+    num: '01',
+    title: '耐看又好用的日系布作',
+    text: '從托特包、斜背包、飲料提袋，到面紙套、壓釦小方包與拉鍊零錢包，每件版型都經過反覆試用，兼顧輕巧手感與收納順手度。',
+    image: withBase('assets/images/hero/outside2.jpg'),
+    alt: '鳳尾手作布包與桌上面紙套陳列風景',
+    caption: '日系布作陳列桌角與手寫木牌，每件版型都經過反覆試用',
+    pos: 'center 74%',
+  },
+  {
+    num: '02',
+    title: '藏在細節裡的對花巧思',
+    text: '講究裁片構圖、工整壓線與鋪棉挺度，連一顆小小的手工包布釦與古銅壓釦位置都不馬虎，讓拿到實品的瞬間就能感受到手作誠意。',
+    image: withBase('assets/images/works/tissuebag2.jpg'),
+    alt: '手工對花包布釦與工整車線微距特寫',
+    caption: '細心對齊花色的手工包布釦與工整車線微距',
+    pos: 'center 48%',
+  },
+  {
+    num: '03',
+    title: '布藝、光影與季節溫度',
+    text: '除了日常布作主力，也喜愛以相機留住花草與作品在自然光下的模樣，偶爾在冬日或節慶點綴應景小物與編織作品，讓生活多一點季節感。',
+    image: withBase('assets/images/hero/photography-101.jpg'),
+    alt: '自然光下的手作三角布旗、老屋瓦簷與台北 101 日常攝影',
+    caption: '手作布旗、老屋瓦簷與 101，鏡頭裡的台北日常光影',
+    pos: 'center 76%',
+  },
+];
+---
+
+<section id="about" class="section section-tinted about-editorial" data-about-section>
+  <div class="container about-layout">
+    <!-- 左側（手機為中段）：日系手札相框＋手作紙籤金句 -->
+    <div class="about-visual-col">
+      <figure class="about-stage">
+        <div class="about-viewport">
+          {pillars.map((item, idx) => (
+            <img
+              src={item.image}
+              alt={item.alt}
+              loading={idx === 0 ? 'eager' : 'lazy'}
+              class:list={['about-slide', idx === 0 && 'is-active']}
+              style={`object-position: ${item.pos};`}
+              data-about-slide={idx}
+            />
+          ))}
+        </div>
+
+        <figcaption class="about-stage-bar">
+          <span class="about-stage-caption" data-about-caption aria-live="polite">
+            {pillars[0].caption}
+          </span>
+          <span class="about-stage-meta">
+            <span class="about-stage-index" data-about-index>01 / 03</span>
+            <span class="about-stage-dots" aria-hidden="true">
+              {pillars.map((_, idx) => (
+                <span
+                  class:list={['about-stage-dot', idx === 0 && 'is-active']}
+                  data-about-dot={idx}
+                ></span>
+              ))}
+            </span>
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- 手作紙籤金句（桌機置於左側相框下方，手機置於三段理念下方以縮短相框與段落距離） -->
+    <blockquote class="about-quote-tag">
+      <p class="about-quote-text">
+        「把每一塊讓人心動的布料，縫成每天都用得上的小確幸。」
+      </p>
+      <footer class="about-quote-by">— 鳳尾手作・針線手札</footer>
+    </blockquote>
+
+    <!-- 右上（手機為頂段）：標題與引言 -->
+    <div class="about-header-col">
+      <span class="eyebrow">ABOUT FENGWEI</span>
+      <h2 class="section-title">從熱愛出發的針線時光</h2>
+      <p class="section-lead">
+        「鳳尾手作」沒有匆忙量產的節奏，只有對布料肌理、配色和諧與實用版型的細細琢磨。上千篇創作紀錄裡，裝著對布作長年的喜歡、偶爾嘗試編織小物的新鮮感，以及鏡頭裡細膩捕捉的日常風景。
+      </p>
+      <p class="about-cue">
+        <span class="about-cue-dot" aria-hidden="true"></span>
+        <span class="about-cue-desktop">游標移過或點擊段落，切換左側實拍風景</span>
+        <span class="about-cue-mobile">點擊下方任一段落，切換實拍風景</span>
+      </p>
+    </div>
+
+    <!-- 右下（手機為底段）：無框閱讀流＋手縫虛線分隔 -->
+    <div class="about-story-col">
+      <ol class="journal-list">
+        {pillars.map((item, idx) => (
+          <li
+            class:list={['journal-item', idx === 0 && 'is-active']}
+            style={`--stagger: ${idx};`}
+            data-about-item={idx}
+          >
+            <span class="journal-stitch" aria-hidden="true"></span>
+            <span class="journal-num" aria-hidden="true">{item.num}</span>
+            <div class="journal-body">
+              <h3 class="journal-title">
+                <button
+                  type="button"
+                  class="journal-trigger"
+                  aria-pressed={idx === 0 ? 'true' : 'false'}
+                  data-about-trigger={idx}
+                >
+                  {item.title}
+                </button>
+              </h3>
+              <p class="journal-text">{item.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <span class="journal-stitch journal-stitch-end" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-editorial {
+    overflow-x: clip;
+  }
+
+  .about-layout {
+    display: grid;
+    grid-template-columns: 0.88fr 1.12fr;
+    grid-template-areas:
+      'visual header'
+      'visual story'
+      'quote story';
+    column-gap: clamp(34px, 5vw, 68px);
+    row-gap: 20px;
+    align-items: start;
+  }
+
+  .about-visual-col {
+    grid-area: visual;
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .about-header-col {
+    grid-area: header;
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) 40ms,
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 40ms;
+  }
+
+  .about-story-col {
+    grid-area: story;
+  }
+
+  .about-editorial.is-entered .about-visual-col,
+  .about-editorial.is-entered .about-header-col,
+  .about-editorial.is-entered .about-quote-tag {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ====== 左側手札相框 ====== */
+  .about-stage {
+    margin: 0;
+    padding: 10px 10px 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-warm);
+    border-radius: 20px;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .about-viewport {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--bg-subtle);
+  }
+
+  .about-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.06);
+    z-index: 1;
+    pointer-events: none;
+    transition:
+      opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+
+  .about-slide.is-active {
+    opacity: 1;
+    transform: scale(1);
+    z-index: 2;
+    animation: aboutKenBurns 11s ease-out forwards;
+  }
+
+  @keyframes aboutKenBurns {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.045);
+    }
+  }
+
+  .about-stage-bar {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 6px 0;
+  }
+
+  .about-stage-caption {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text-sub);
+    min-height: 2.6em;
+    transition: opacity 0.24s ease;
+  }
+
+  .about-stage-caption.is-fading {
+    opacity: 0;
+  }
+
+  .about-stage-meta {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+    padding-top: 2px;
+  }
+
+  .about-stage-index {
+    font-family: var(--font-serif);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--clay-deep);
+    white-space: nowrap;
+  }
+
+  .about-stage-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .about-stage-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 99px;
+    background: var(--stitch);
+    transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+  }
+
+  .about-stage-dot.is-active {
+    width: 18px;
+    background: var(--clay);
+  }
+
+  /* ====== 手作紙籤金句（去僵硬白框） ====== */
+  .about-quote-tag {
+    grid-area: quote;
+    position: relative;
+    margin: 2px 4px 0;
+    padding: 4px 0 4px 18px;
+    border-left: 2px dashed var(--clay-border);
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) 180ms,
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 180ms;
+  }
+
+  .about-quote-text {
+    margin: 0 0 6px;
+    font-family: var(--font-serif);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.85;
+    letter-spacing: 0.04em;
+    color: var(--sage-deep);
+    text-wrap: balance;
+  }
+
+  .about-quote-by {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+  }
+
+  /* ====== 互動微提示 ====== */
+  .about-cue {
+    margin: 14px 0 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    letter-spacing: 0.03em;
+  }
+
+  .about-cue-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--sage);
+    opacity: 0.72;
+  }
+
+  .about-cue-mobile {
+    display: none;
+  }
+
+  @media (hover: none), (pointer: coarse) {
+    .about-cue-desktop {
+      display: none;
+    }
+
+    .about-cue-mobile {
+      display: inline;
+    }
+  }
+
+  /* ====== 右側無框閱讀流 ====== */
+  .journal-list {
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .journal-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 10px;
+    align-items: start;
+    padding: 22px 8px 22px 20px;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) calc(90ms + var(--stagger, 0) * 90ms),
+      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) calc(90ms + var(--stagger, 0) * 90ms);
+  }
+
+  .about-editorial.is-entered .journal-item {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* 縫線展開分隔線 */
+  .journal-stitch {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    border-top: 1px dashed var(--stitch);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) calc(60ms + var(--stagger, 0) * 90ms);
+  }
+
+  .journal-stitch-end {
+    position: relative;
+    display: block;
+    --stagger: 3;
+  }
+
+  .about-editorial.is-entered .journal-stitch {
+    transform: scaleX(1);
+  }
+
+  /* 左側聚焦縫線指示條 */
+  .journal-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 20px;
+    bottom: 20px;
+    width: 2.5px;
+    border-radius: 99px;
+    background: linear-gradient(180deg, var(--clay) 0%, var(--sage) 100%);
+    transform: scaleY(0);
+    transform-origin: top center;
+    opacity: 0;
+    transition:
+      transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.28s ease;
+  }
+
+  .journal-item.is-active::before {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+
+  /* 襯線淡色數字 */
+  .journal-num {
+    font-family: var(--font-serif);
+    font-size: clamp(23px, 2.4vw, 28px);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+    color: rgba(115, 134, 110, 0.38);
+    transition: color 0.3s ease;
+    user-select: none;
+  }
+
+  .journal-item.is-active .journal-num,
+  .journal-item:hover .journal-num {
+    color: var(--clay);
+  }
+
+  .journal-body {
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .journal-item.is-active .journal-body {
+    transform: translateX(3px);
+  }
+
+  .journal-title {
+    margin: 0 0 7px;
+    font-family: var(--font-serif);
+    font-size: 17.5px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text-main);
+  }
+
+  .journal-trigger {
+    all: unset;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    display: inline-block;
+    transition: color 0.25s ease;
+  }
+
+  .journal-trigger::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .journal-trigger:focus-visible {
+    outline: 2px solid var(--sage);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+
+  .journal-item.is-active .journal-trigger {
+    color: var(--sage-deep);
+  }
+
+  .journal-text {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.82;
+    color: var(--text-sub);
+    transition: color 0.25s ease;
+  }
+
+  .journal-item.is-active .journal-text {
+    color: var(--text-main);
+  }
+
+  /* ====== 響應式斷點 ====== */
+  @media (max-width: 960px) {
+    .about-layout {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        'header'
+        'visual'
+        'story'
+        'quote';
+      row-gap: 18px;
+    }
+
+    .about-cue-desktop {
+      display: none;
+    }
+
+    .about-cue-mobile {
+      display: inline;
+    }
+
+    .about-visual-col {
+      max-width: 540px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .about-viewport {
+      aspect-ratio: 4 / 3;
+    }
+
+    .about-quote-tag {
+      margin-top: 8px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .about-stage {
+      padding: 8px 8px 12px;
+      border-radius: 16px;
+    }
+
+    .about-viewport {
+      aspect-ratio: 4 / 3;
+      border-radius: 10px;
+    }
+
+    .about-stage-bar {
+      padding: 10px 4px 0;
+      gap: 10px;
+    }
+
+    .about-stage-caption {
+      font-size: 12.5px;
+      min-height: 3.1em;
+    }
+
+    .about-quote-tag {
+      margin: 14px 2px 0;
+      padding-left: 14px;
+    }
+
+    .about-quote-text {
+      font-size: 14px;
+    }
+
+    .journal-item {
+      grid-template-columns: 38px 1fr;
+      gap: 8px;
+      padding: 18px 4px 18px 14px;
+    }
+
+    .journal-num {
+      font-size: 21px;
+    }
+
+    .journal-title {
+      font-size: 16px;
+    }
+
+    .journal-text {
+      font-size: 14px;
+      line-height: 1.75;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .about-visual-col,
+    .about-header-col,
+    .about-quote-tag,
+    .journal-item {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .journal-stitch {
+      transform: scaleX(1);
+      transition: none;
+    }
+
+    .about-slide {
+      transition: none;
+      transform: none;
+    }
+
+    .about-slide.is-active {
+      animation: none;
+      transform: none;
+    }
+
+    .journal-num,
+    .journal-trigger,
+    .journal-text,
+    .journal-body,
+    .journal-item::before,
+    .about-stage-dot,
+    .about-stage-caption {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  function initAboutSection() {
+    const section = document.querySelector<HTMLElement>('[data-about-section]');
+    if (!section) return;
+
+    const slides = Array.from(section.querySelectorAll<HTMLImageElement>('[data-about-slide]'));
+    const items = Array.from(section.querySelectorAll<HTMLElement>('[data-about-item]'));
+    const triggers = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-about-trigger]'));
+    const dots = Array.from(section.querySelectorAll<HTMLElement>('[data-about-dot]'));
+    const captionEl = section.querySelector<HTMLElement>('[data-about-caption]');
+    const indexEl = section.querySelector<HTMLElement>('[data-about-index]');
+
+    const captions = [
+      '日系布作陳列桌角與手寫木牌，每件版型都經過反覆試用',
+      '細心對齊花色的手工包布釦與工整車線微距',
+      '手作布旗、老屋瓦簷與 101，鏡頭裡的台北日常光影',
+    ];
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+    let activeIdx = 0;
+    let captionTimer: number | null = null;
+
+    function setActive(nextIdx: number) {
+      if (nextIdx === activeIdx || nextIdx < 0 || nextIdx >= slides.length) return;
+      activeIdx = nextIdx;
+
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('is-active', i === activeIdx);
+      });
+
+      items.forEach((item, i) => {
+        item.classList.toggle('is-active', i === activeIdx);
+      });
+
+      triggers.forEach((btn, i) => {
+        btn.setAttribute('aria-pressed', i === activeIdx ? 'true' : 'false');
+      });
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('is-active', i === activeIdx);
+      });
+
+      if (indexEl) {
+        indexEl.textContent = `0${activeIdx + 1} / 0${slides.length}`;
+      }
+
+      if (captionEl) {
+        if (captionTimer !== null) {
+          window.clearTimeout(captionTimer);
+          captionTimer = null;
+        }
+        if (reducedMotion) {
+          captionEl.textContent = captions[activeIdx] || '';
+        } else {
+          captionEl.classList.add('is-fading');
+          captionTimer = window.setTimeout(() => {
+            captionEl.textContent = captions[activeIdx] || '';
+            captionEl.classList.remove('is-fading');
+            captionTimer = null;
+          }, 150);
+        }
+      }
+    }
+
+    items.forEach((item, idx) => {
+      item.addEventListener('click', () => setActive(idx));
+      item.addEventListener('mouseenter', () => {
+        if (supportsHover.matches) {
+          setActive(idx);
+        }
+      });
+    });
+
+    triggers.forEach((btn, idx) => {
+      btn.addEventListener('focus', () => setActive(idx));
+    });
+
+    // 進場展開動畫（嚴守 threshold: 0 防呆）
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      section.classList.add('is-entered');
+    } else {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              section.classList.add('is-entered');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0, rootMargin: '0px 0px -10px 0px' }
+      );
+      observer.observe(section);
+    }
+  }
+
+  initAboutSection();
+</script>

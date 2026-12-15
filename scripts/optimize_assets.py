@@ -246,7 +246,7 @@ function Optimize-BrandLogo {
     }
 }
 
-$heroSet = @('outside.jpg', 'outside2.jpg', 'brow.jpg')
+$heroSet = @('outside.jpg', 'outside2.jpg', 'brow.jpg', 'photography-101.jpg')
 $seenWorkNames = @{}
 $conflicts = New-Object System.Collections.Generic.List[string]
 $processed = 0
@@ -261,9 +261,10 @@ $files = Get-ChildItem -LiteralPath $photoDir -Recurse -File | Where-Object {
 foreach ($f in $files) {
     if ($f.Name -ieq 'LOGO.jpg') { continue }
     if ($f.Extension -notmatch '^\.(jpg|jpeg|png|webp)$') { continue }
-    if ($heroSet -contains $f.Name.ToLower()) { continue }
-    $cleanName = [System.IO.Path]::GetFileNameWithoutExtension($f.Name).ToLower() + '.jpg'
     $relPath = $f.FullName.Substring($photoDir.Length).TrimStart('\', '/')
+    $topFolder = ($relPath -split '[\\/]')[0].ToLower()
+    if (($topFolder -eq '_brand') -or ($heroSet -contains $f.Name.ToLower())) { continue }
+    $cleanName = [System.IO.Path]::GetFileNameWithoutExtension($f.Name).ToLower() + '.jpg'
     if ($seenWorkNames.ContainsKey($cleanName)) {
         $conflicts.Add("同名衝突 [$cleanName]: $($seenWorkNames[$cleanName]) 與 $relPath")
     } else {
@@ -288,7 +289,9 @@ foreach ($f in $files) {
         }
     } elseif ($f.Extension -match '^\.(jpg|jpeg|png|webp)$') {
         $cleanName = [System.IO.Path]::GetFileNameWithoutExtension($f.Name).ToLower() + '.jpg'
-        if ($heroSet -contains $f.Name.ToLower()) {
+        $relPath = $f.FullName.Substring($photoDir.Length).TrimStart('\', '/')
+        $topFolder = ($relPath -split '[\\/]')[0].ToLower()
+        if (($topFolder -eq '_brand') -or ($heroSet -contains $f.Name.ToLower())) {
             $dstPath = Join-Path $heroDir $cleanName
             if (Test-NeedsUpdate -SrcPath $f.FullName -DstPath $dstPath) {
                 Save-OptimizedJpeg -SrcPath $f.FullName -DstPath $dstPath -MaxDim 1600 -Quality 86

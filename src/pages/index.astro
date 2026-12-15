@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import AboutSection from '../components/AboutSection.astro';
+import CustomSection from '../components/CustomSection.astro';
 import Lightbox from '../components/Lightbox.astro';
 import { siteConfig } from '../data/siteConfig.js';
 import { withBase } from '../utils/url.js';
@@ -86,71 +88,7 @@ import { withBase } from '../utils/url.js';
     </section>
 
     <!-- ====== 品牌理念 About ====== -->
-    <section id="about" class="section section-tinted">
-      <div class="container about-grid">
-        <div class="about-collage reveal">
-          <div class="about-photo-tall">
-            <img
-              src={withBase('assets/images/hero/outside2.jpg')}
-              alt="鳳尾手作布包與桌上面紙套陳列風景"
-              loading="lazy"
-            />
-          </div>
-          <div class="about-photo-stack">
-            <div class="about-photo-square">
-              <img
-                src={withBase('assets/images/works/tissuebag2.jpg')}
-                alt="手工對花包布釦與工整車線微距特寫"
-                loading="lazy"
-              />
-            </div>
-            <div class="about-quote-box">
-              「把每一塊讓人心動的布料，縫成每天都用得上的小確幸。」
-            </div>
-          </div>
-        </div>
-
-        <div class="reveal">
-          <span class="eyebrow">ABOUT FENGWEI</span>
-          <h2 class="section-title">從熱愛出發的針線時光</h2>
-          <p class="section-lead">
-            「鳳尾手作」沒有匆忙量產的節奏，只有對布料肌理、配色和諧與實用版型的細細琢磨。上千篇創作紀錄裡，裝著對布作長年的喜歡、偶爾嘗試編織小物的新鮮感，以及鏡頭裡細膩捕捉的日常風景。
-          </p>
-
-          <div class="pillar-list">
-            <div class="pillar-card">
-              <span class="pillar-num">01</span>
-              <div>
-                <h3 class="pillar-title">耐看又好用的日系布作</h3>
-                <p class="pillar-text">
-                  從托特包、斜背包、飲料提袋，到面紙套、壓釦小方包與拉鍊零錢包，每件版型都經過反覆試用，兼顧輕巧手感與收納順手度。
-                </p>
-              </div>
-            </div>
-
-            <div class="pillar-card">
-              <span class="pillar-num">02</span>
-              <div>
-                <h3 class="pillar-title">藏在細節裡的對花巧思</h3>
-                <p class="pillar-text">
-                  講究裁片構圖、工整壓線與鋪棉挺度，連一顆小小的手工包布釦與古銅壓釦位置都不馬虎，讓拿到實品的瞬間就能感受到手作誠意。
-                </p>
-              </div>
-            </div>
-
-            <div class="pillar-card">
-              <span class="pillar-num">03</span>
-              <div>
-                <h3 class="pillar-title">布藝、光影與季節溫度</h3>
-                <p class="pillar-text">
-                  除了日常布作主力，也喜愛以相機留住花草與作品在自然光下的模樣，偶爾在冬日或節慶點綴應景小物與編織作品，讓生活多一點季節感。
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <AboutSection />
 
     <!-- ====== 精選作品集 Works Gallery ====== -->
     <section id="works" class="section">
@@ -178,73 +116,7 @@ import { withBase } from '../utils/url.js';
     </section>
 
     <!-- ====== 客製選布服務 Custom Order ====== -->
-    <section id="custom" class="section section-tinted">
-      <div class="container">
-        <div class="custom-box reveal">
-          <div>
-            <span class="eyebrow is-clay">CUSTOM FABRIC</span>
-            <h2 class="section-title">專屬客製選布，縫出你的命定花色</h2>
-            <p class="section-lead">
-              喜歡某個包款版型，但想換成自己最愛的貓咪、花卉或素雅織紋嗎？鳳尾手作設有專屬「小物選布區」與日系布花庫存，開放挑選喜愛花色為你量身車縫。
-            </p>
-
-            <ol class="steps-list">
-              <li class="step-item">
-                <span class="step-tag">STEP 1</span>
-                <div class="step-content">
-                  <strong>挑選喜愛的品項與布花</strong>
-                  <span>可先在網站作品集或 IG 精選「小物選布區／布花色」看看現有布料。</span>
-                </div>
-              </li>
-              <li class="step-item">
-                <span class="step-tag">STEP 2</span>
-                <div class="step-content">
-                  <strong>私訊確認尺寸與細節</strong>
-                  <span>透過 Instagram 私訊或 Pinkoi 設計館聊聊，確認布料庫存與製作期。</span>
-                </div>
-              </li>
-              <li class="step-item">
-                <span class="step-tag">STEP 3</span>
-                <div class="step-content">
-                  <strong>細心裁切車縫、安心寄達</strong>
-                  <span>每件作品皆依序手工縫製完成，讓獨一無二的布作陪伴你的日常。</span>
-                </div>
-              </li>
-            </ol>
-
-            <div class="hero-actions" style="margin-bottom:0">
-              <a
-                href={siteConfig.links.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-primary"
-              >
-                前往 IG 挑布私訊
-              </a>
-              <a
-                href={siteConfig.links.pinkoi}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-outline"
-              >
-                逛逛 Pinkoi 現貨
-              </a>
-            </div>
-          </div>
-
-          <div class="custom-photo-frame">
-            <img
-              src={withBase('assets/images/works/squarebag1.jpg')}
-              alt="日系黑白山茶花布料手作壓釦小方包實拍"
-              loading="lazy"
-            />
-            <div class="custom-photo-label">
-              每一塊布花裁切位置皆略有不同，都是獨一無二的手作風景
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <CustomSection />
 
     <!-- ====== 手作教學與研習邀約 Workshop ====== -->
     <section id="workshop" class="section">
