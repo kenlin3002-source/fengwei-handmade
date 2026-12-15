@@ -85,6 +85,8 @@ def parse_works(path: Path) -> list[dict]:
         m_title = re.search(r"title:\s*'([^']+)'", block)
         m_cat = re.search(r"category:\s*'([^']+)'", block)
         m_img = re.search(r"image:\s*'([^']+)'", block)
+        m_short = re.search(r"shortDesc:\s*'([^']*)'", block)
+        m_detail = re.search(r"detailDesc:\s*'([^']*)'", block)
         m_feat = re.search(r"featured:\s*(true|false)", block)
         m_imgs = re.search(r"images:\s*\[([^\]]*)\]", block, re.S)
         m_tags = re.search(r"tags:\s*\[([^\]]*)\]", block, re.S)
@@ -99,6 +101,8 @@ def parse_works(path: Path) -> list[dict]:
                 "id": m_id.group(1),
                 "title": m_title.group(1) if m_title else "",
                 "category": m_cat.group(1) if m_cat else "",
+                "shortDesc": m_short.group(1).strip() if m_short else "",
+                "detailDesc": m_detail.group(1).strip() if m_detail else "",
                 "featured": bool(m_feat and m_feat.group(1) == "true"),
                 "image": m_img.group(1) if m_img else "",
                 "images": images,
@@ -139,6 +143,10 @@ def main() -> int:
 
         if not w["title"]:
             errors.append(f"作品 {wid} 缺少 title")
+        if not w["shortDesc"]:
+            errors.append(f"作品 {wid} 缺少 shortDesc")
+        if not w["detailDesc"]:
+            errors.append(f"作品 {wid} 缺少 detailDesc")
         if w["category"] not in valid_cats:
             errors.append(f"作品 {wid} 使用了無效分類：{w['category']}")
         else:

@@ -22,9 +22,6 @@ import subprocess
 import sys
 from pathlib import Path
 
-HERO_FILES = {"outside.jpg", "outside2.jpg", "brow.jpg"}
-LOGO_FILE = "LOGO.jpg"
-
 PS_OPTIMIZE_SCRIPT = r"""
 Add-Type -AssemblyName PresentationCore
 Add-Type -AssemblyName System.Drawing
@@ -250,35 +247,59 @@ function Optimize-BrandLogo {
 }
 
 $heroSet = @('outside.jpg', 'outside2.jpg', 'brow.jpg')
+$seenWorkNames = @{}
+$conflicts = New-Object System.Collections.Generic.List[string]
 $processed = 0
 $skipped = 0
-Get-ChildItem -LiteralPath $photoDir -Recurse -File | Where-Object {
+$files = Get-ChildItem -LiteralPath $photoDir -Recurse -File | Where-Object {
     $relPath = $_.FullName.Substring($photoDir.Length).TrimStart('\', '/')
     $topFolder = ($relPath -split '[\\/]')[0].ToLower()
     $topFolder -ne 'inbox' -and -not $topFolder.StartsWith('.')
-} | Sort-Object Name | ForEach-Object {
-    if ($_.Name -ieq 'LOGO.jpg') {
+} | Sort-Object FullName
+
+# 先檢查不同分類子資料夾是否有壓平後同名衝突，避免靜默覆蓋
+foreach ($f in $files) {
+    if ($f.Name -ieq 'LOGO.jpg') { continue }
+    if ($f.Extension -notmatch '^\.(jpg|jpeg|png|webp)$') { continue }
+    if ($heroSet -contains $f.Name.ToLower()) { continue }
+    $cleanName = [System.IO.Path]::GetFileNameWithoutExtension($f.Name).ToLower() + '.jpg'
+    $relPath = $f.FullName.Substring($photoDir.Length).TrimStart('\', '/')
+    if ($seenWorkNames.ContainsKey($cleanName)) {
+        $conflicts.Add("同名衝突 [$cleanName]: $($seenWorkNames[$cleanName]) 與 $relPath")
+    } else {
+        $seenWorkNames[$cleanName] = $relPath
+    }
+}
+if ($conflicts.Count -gt 0) {
+    foreach ($msg in $conflicts) {
+        [Console]::Error.WriteLine("[ERROR] $msg")
+    }
+    exit 1
+}
+
+foreach ($f in $files) {
+    if ($f.Name -ieq 'LOGO.jpg') {
         $logoDst = Join-Path $brandDir 'logo-transparent.png'
-        if (Test-NeedsUpdate -SrcPath $_.FullName -DstPath $logoDst) {
-            Optimize-BrandLogo -SrcPath $_.FullName -BrandDir $brandDir
+        if (Test-NeedsUpdate -SrcPath $f.FullName -DstPath $logoDst) {
+            Optimize-BrandLogo -SrcPath $f.FullName -BrandDir $brandDir
             $processed++
         } else {
             $skipped++
         }
-    } elseif ($_.Extension -match '^\.(jpg|jpeg|png|webp)$') {
-        $cleanName = [System.IO.Path]::GetFileNameWithoutExtension($_.Name).ToLower() + '.jpg'
-        if ($heroSet -contains $_.Name.ToLower()) {
+    } elseif ($f.Extension -match '^\.(jpg|jpeg|png|webp)$') {
+        $cleanName = [System.IO.Path]::GetFileNameWithoutExtension($f.Name).ToLower() + '.jpg'
+        if ($heroSet -contains $f.Name.ToLower()) {
             $dstPath = Join-Path $heroDir $cleanName
-            if (Test-NeedsUpdate -SrcPath $_.FullName -DstPath $dstPath) {
-                Save-OptimizedJpeg -SrcPath $_.FullName -DstPath $dstPath -MaxDim 1600 -Quality 86
+            if (Test-NeedsUpdate -SrcPath $f.FullName -DstPath $dstPath) {
+                Save-OptimizedJpeg -SrcPath $f.FullName -DstPath $dstPath -MaxDim 1600 -Quality 86
                 $processed++
             } else {
                 $skipped++
             }
         } else {
             $dstPath = Join-Path $worksDir $cleanName
-            if (Test-NeedsUpdate -SrcPath $_.FullName -DstPath $dstPath) {
-                Save-OptimizedJpeg -SrcPath $_.FullName -DstPath $dstPath -MaxDim 1200 -Quality 86
+            if (Test-NeedsUpdate -SrcPath $f.FullName -DstPath $dstPath) {
+                Save-OptimizedJpeg -SrcPath $f.FullName -DstPath $dstPath -MaxDim 1200 -Quality 86
                 $processed++
             } else {
                 $skipped++
