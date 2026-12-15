@@ -156,14 +156,14 @@ window.Fengwei.gallery = (function () {
     return currentFeaturedSample;
   }
 
-  function reshuffleFeatured() {
+  function reshuffleFeatured(focusTarget) {
     const prevIds = new Set(
       (currentFeaturedSample || []).map(function (w) {
         return w.id;
       })
     );
     currentFeaturedSample = sampleFeaturedWorks(prevIds);
-    renderAll();
+    renderAll(focusTarget);
   }
 
   function isValidCategory(categoryId) {
@@ -267,6 +267,7 @@ window.Fengwei.gallery = (function () {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'filter-btn' + (isSelected ? ' is-active' : '');
+      btn.dataset.category = cat.id;
       btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
 
       const labelSpan = document.createElement('span');
@@ -281,7 +282,7 @@ window.Fengwei.gallery = (function () {
       btn.addEventListener('click', function () {
         activeCategory = cat.id;
         activeTag = '';
-        renderAll();
+        renderAll({ type: 'category', id: cat.id });
         syncFilterUrl('push');
       });
 
@@ -345,7 +346,7 @@ window.Fengwei.gallery = (function () {
     btn.appendChild(btnLabel);
 
     btn.addEventListener('click', function () {
-      reshuffleFeatured();
+      reshuffleFeatured({ type: 'shuffle' });
     });
 
     featuredToolbarEl.appendChild(hint);
@@ -377,7 +378,7 @@ window.Fengwei.gallery = (function () {
     clearBtn.addEventListener('click', function () {
       activeTag = '';
       activeCategory = 'featured';
-      renderAll();
+      renderAll({ type: 'category', id: 'featured' });
       syncFilterUrl('push');
     });
 
@@ -386,10 +387,49 @@ window.Fengwei.gallery = (function () {
     tagBarEl.appendChild(chip);
   }
 
+  function renderEmptyState() {
+    const empty = document.createElement('div');
+    empty.className = 'works-empty';
+    empty.setAttribute('role', 'status');
+
+    const title = document.createElement('p');
+    title.className = 'works-empty-title';
+    title.textContent = activeTag
+      ? '找不到標記「#' + activeTag + '」的作品'
+      : '這個分類目前尚無作品';
+
+    const desc = document.createElement('p');
+    desc.className = 'works-empty-desc';
+    desc.textContent = activeTag
+      ? '這個標籤可能已重新整理或暫無對應作品，歡迎回到精選作品慢慢逛。'
+      : '作品正在陸續整理上架中，歡迎先看看其他分類或精選作品。';
+
+    const backBtn = document.createElement('button');
+    backBtn.type = 'button';
+    backBtn.className = 'btn btn-outline works-empty-btn';
+    backBtn.textContent = '回到精選作品';
+    backBtn.addEventListener('click', function () {
+      activeTag = '';
+      activeCategory = 'featured';
+      renderAll({ type: 'category', id: 'featured' });
+      syncFilterUrl('push');
+    });
+
+    empty.appendChild(title);
+    empty.appendChild(desc);
+    empty.appendChild(backBtn);
+    gridEl.appendChild(empty);
+  }
+
   function renderGrid() {
     const list = getFilteredWorks();
     renderActiveTagBar(list.length);
     gridEl.textContent = '';
+
+    if (!list.length) {
+      renderEmptyState();
+      return;
+    }
 
     list.forEach(function (item, idx) {
       const card = document.createElement('article');
@@ -451,6 +491,7 @@ window.Fengwei.gallery = (function () {
       const triggerBtn = document.createElement('button');
       triggerBtn.type = 'button';
       triggerBtn.className = 'work-card-trigger';
+      triggerBtn.dataset.workId = item.id;
       triggerBtn.setAttribute('aria-label', '查看作品：' + item.title);
       triggerBtn.textContent = item.title;
       triggerBtn.addEventListener('click', function () {
@@ -488,21 +529,39 @@ window.Fengwei.gallery = (function () {
     });
   }
 
-  function renderAll() {
+  function restoreFocus(focusTarget) {
+    if (!focusTarget) return;
+    let targetEl = null;
+    if (focusTarget.type === 'category' && filterBarEl) {
+      targetEl = filterBarEl.querySelector('button[data-category="' + focusTarget.id + '"]');
+    } else if (focusTarget.type === 'shuffle') {
+      targetEl = document.getElementById('shuffleFeaturedBtn');
+    } else if (focusTarget.type === 'clearTag') {
+      targetEl = document.getElementById('clearTagFilter');
+    }
+    if (targetEl && typeof targetEl.focus === 'function') {
+      targetEl.focus({ preventScroll: true });
+    }
+  }
+
+  function renderAll(focusTarget) {
     renderFilters();
     renderFeaturedToolbar();
     renderGrid();
+    restoreFocus(focusTarget);
   }
 
   function filterByTag(tag) {
     activeTag = tag || '';
     if (!activeTag) activeCategory = 'featured';
-    renderAll();
+    renderAll(activeTag ? { type: 'clearTag' } : { type: 'category', id: 'featured' });
     syncFilterUrl('push');
 
     const worksSection = document.getElementById('works');
     if (worksSection && activeTag) {
-      worksSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const reduceMotion =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      worksSection.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
     }
   }
 
@@ -520,15 +579,24 @@ window.Fengwei.gallery = (function () {
     const urlCat = rawCat === 'all' ? 'featured' : rawCat;
     const urlWorkId = params.get('work') || '';
 
+    let nextTag = '';
+    let nextCat = 'featured';
     if (urlTag) {
-      activeTag = urlTag;
-      activeCategory = 'featured';
+      nextTag = urlTag;
+      nextCat = 'featured';
     } else {
-      activeTag = '';
-      activeCategory = isValidCategory(urlCat) ? urlCat : 'featured';
+      nextTag = '';
+      nextCat = isValidCategory(urlCat) ? urlCat : 'featured';
     }
 
-    renderAll();
+    const filterChanged = nextTag !== activeTag || nextCat !== activeCategory;
+    const isInitialRender = gridEl && gridEl.children.length === 0;
+    activeTag = nextTag;
+    activeCategory = nextCat;
+
+    if (filterChanged || isInitialRender) {
+      renderAll();
+    }
 
     const lb = window.Fengwei && window.Fengwei.lightbox;
     if (!lb) return;

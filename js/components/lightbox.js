@@ -16,9 +16,11 @@ window.Fengwei.lightbox = (function () {
   let touchStartY = 0;
   let isSwipingHorizontal = false;
   let isZoomed = false;
+  let lastFocusedEl = null;
   const preloadedUrls = new Set();
 
   let rootEl,
+    dialogEl,
     mediaEl,
     stageEl,
     infoEl,
@@ -38,6 +40,7 @@ window.Fengwei.lightbox = (function () {
 
   function cacheDom() {
     rootEl = document.getElementById('workLightbox');
+    dialogEl = rootEl ? rootEl.querySelector('.lightbox-dialog') : null;
     mediaEl = document.getElementById('lbMedia');
     stageEl = mediaEl ? mediaEl.querySelector('.lightbox-stage') : null;
     infoEl = rootEl ? rootEl.querySelector('.lightbox-info') : null;
@@ -225,6 +228,10 @@ window.Fengwei.lightbox = (function () {
             e.stopPropagation();
             currentImageIndex = idx;
             renderCurrent();
+            const activeThumb = dotsEl ? dotsEl.querySelectorAll('.lightbox-thumb')[idx] : null;
+            if (activeThumb && typeof activeThumb.focus === 'function') {
+              activeThumb.focus({ preventScroll: true });
+            }
           });
           dotsEl.appendChild(thumbBtn);
         });
@@ -243,7 +250,7 @@ window.Fengwei.lightbox = (function () {
       btn.textContent = '#' + tag;
       btn.title = '查看所有 #' + tag + ' 作品';
       btn.addEventListener('click', function () {
-        close({ skipHistoryBack: true });
+        close({ skipHistoryBack: true, skipRestoreFocus: true });
         if (window.Fengwei && window.Fengwei.gallery && window.Fengwei.gallery.filterByTag) {
           window.Fengwei.gallery.filterByTag(tag);
         }
@@ -269,6 +276,35 @@ window.Fengwei.lightbox = (function () {
     return Boolean(rootEl && rootEl.classList.contains('is-open'));
   }
 
+  function getFocusableElements() {
+    if (!dialogEl) return [];
+    const selector = 'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    return Array.prototype.slice.call(dialogEl.querySelectorAll(selector)).filter(function (el) {
+      return el.offsetParent !== null && window.getComputedStyle(el).visibility !== 'hidden';
+    });
+  }
+
+  function handleFocusTrap(e) {
+    const focusables = getFocusableElements();
+    if (!focusables.length) {
+      e.preventDefault();
+      return;
+    }
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    const active = document.activeElement;
+
+    if (e.shiftKey) {
+      if (active === first || !dialogEl.contains(active)) {
+        e.preventDefault();
+        last.focus();
+      }
+    } else if (active === last || !dialogEl.contains(active)) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+
   function open(list, index, options) {
     const opts = options || {};
     currentList = list || [];
@@ -276,10 +312,19 @@ window.Fengwei.lightbox = (function () {
     currentImageIndex = 0;
     if (!currentList.length) return;
 
+    if (!isOpen() && document.activeElement instanceof HTMLElement) {
+      lastFocusedEl = document.activeElement;
+    }
+
     renderCurrent();
     rootEl.classList.add('is-open');
+    rootEl.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     resetScroll();
+
+    if (closeBtn && typeof closeBtn.focus === 'function') {
+      closeBtn.focus({ preventScroll: true });
+    }
 
     const currentItem = currentList[currentIndex];
     if (!opts.skipHistory && currentItem) {
@@ -295,10 +340,17 @@ window.Fengwei.lightbox = (function () {
     const opts = options || {};
 
     rootEl.classList.remove('is-open');
+    rootEl.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
     resetZoom();
     imgEl.src = TRANSPARENT_IMG;
     imgEl.alt = '';
+
+    const returnFocusEl = lastFocusedEl;
+    lastFocusedEl = null;
+    if (!opts.skipRestoreFocus && returnFocusEl && document.contains(returnFocusEl)) {
+      returnFocusEl.focus({ preventScroll: true });
+    }
 
     if (opts.fromPopstate) {
       pushedHistory = false;
@@ -451,9 +503,15 @@ window.Fengwei.lightbox = (function () {
 
     document.addEventListener('keydown', function (e) {
       if (!isOpen()) return;
-      if (e.key === 'Escape') close();
-      else if (e.key === 'ArrowLeft') stepMedia(-1);
-      else if (e.key === 'ArrowRight') stepMedia(1);
+      if (e.key === 'Tab') {
+        handleFocusTrap(e);
+      } else if (e.key === 'Escape') {
+        close();
+      } else if (e.key === 'ArrowLeft') {
+        stepMedia(-1);
+      } else if (e.key === 'ArrowRight') {
+        stepMedia(1);
+      }
     });
   }
 
