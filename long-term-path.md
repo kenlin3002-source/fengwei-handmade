@@ -57,7 +57,7 @@
   - 挑完後可一鍵**下載訂製圖卡（HTML5 Canvas 生成 PNG，零外部套件）**與**複製格式化詢價文字**，方便直接傳給 IG／LINE。
 
 ### 階段 3（中程）：管理後台與動態資料層（`v2.0.0`）
-- **背景與目標**：待前台穩定且選布／當季商品數量成長後，從純靜態 `js/data/*.js` 切換為動態資料庫，建立 `admin.html` 讓媽媽或開發者能用手機／電腦直接上下架當季新品、上傳布花照片、切換庫存狀態，不再手動改程式碼。
+- **背景與目標**：待前台穩定且選布／當季商品數量成長後，從靜態 `src/data/*.js` 切換為動態資料庫，建立管理後台讓媽媽或開發者能用手機／電腦直接上下架當季新品、上傳布花照片、切換庫存狀態，不再手動改程式碼。
 - **資料層預留原則**：前台元件統一透過 `DataService`（例如 `getAllWorks()` / `getFabrics()` / `getProducts()`）存取資料，未來從本地靜態陣列切換為非同步 API（`fetch`）時可無痛銜接。
 - **候選後台技術方案**：
   - **方案 A（優先推薦）：Supabase ＋ 獨立 `admin.html`**
@@ -99,5 +99,5 @@
    - 首頁 `#works` 下方導流至 `products.html`、`#custom` 下方導流至 `fabrics.html`、`#about` 下方導流至 `photography.html`／`stories.html`，不單靠導覽列分流。
 4. **結構化 3 欄 Footer（學習商業架構，不硬抄企業法條）**：
    - 分為「**探索作品**」、「**訂製與服務**」、「**關於鳳尾**」三欄，現階段只放真實有用的連結與保養／訂製指引；等未來真正導入會員登入或線上金流收個資時，再補上隱私政策與服務條款。
-5. **工程實作策略（Zero-Build 共用元件）**：
-   - 進入多頁階段時，將 Header、漢堡抽屜與 Footer 抽離為共用 JS 渲染模組（如 `js/components/layout.js`），未來每新增一個分頁只需改一處設定，全站導覽列與頁尾自動同步。
+5. **工程實作策略（Astro 共用版型元件，已於 2026-12-15 建置完成）**：
+   - 已透過 `src/layouts/BaseLayout.astro`、`src/components/SiteHeader.astro` 與 `src/components/SiteFooter.astro` 抽離全站共用導覽列與頁尾；未來每新增一個分頁（`src/pages/*.astro`）只需套用 `<BaseLayout>`，全站頭尾與 `<head>` 自動同步，並支援後續無縫部署至 Cloudflare Pages。

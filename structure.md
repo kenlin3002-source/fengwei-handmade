@@ -83,7 +83,7 @@ Fengwei/
 
 ## 3. 作品集（`#works`）與燈箱（`#workLightbox`）結構規範
 
-### 3.1 容量上限與響應式網格（`js/data/siteConfig.js`）
+### 3.1 容量上限與響應式網格（`src/data/siteConfig.js`）
 桌機 **3 欄**（`> 960px`）、平板／手機 **2 欄**（`≤ 960px`），上限皆採 **6 的倍數** 以確保跨裝置無落單空格：
 
 | 區塊 | 設定鍵 | 上限（卡片數） | 桌機 (3 欄) | 手機 (2 欄) |
@@ -93,7 +93,7 @@ Fengwei/
 
 > 目前各分類仍在持續補圖階段，**暫不導入「顯示更多（Load More）」折疊機制**，也不於分類列下方另加「熱門 `#標籤` 快捷列」。
 
-### 3.2 精選池與均衡避重隨機策展（`js/components/gallery.js`）
+### 3.2 精選池與均衡避重隨機策展（`src/scripts/gallery.js`）
 1. **精選池（Featured Pool）**：在 `works.js` 標記 `featured: true` 即可入池；主圖長邊必須 `≥ 900px`（由 `validate_works.py` 把關）。
 2. **分類均衡抽樣（Round-Robin Quota）**：將精選池依四大分類分組、各自洗牌後輪流各抽 1 件至滿 12 件，確保四大分類均衡露面（只要各類 ≥ 3 件即為 3:3:3:3）。
 3. **換批避重機制**：點擊「換一批精選（`#shuffleFeaturedBtn`）」時，各分類優先抽出上一輪未出現的作品。
@@ -107,7 +107,7 @@ Fengwei/
 - **標籤收斂與空狀態原則**：`#標籤` 應維持**零單一標籤**（每顆標籤至少涵蓋 ≥ 2 件作品），歸納於既有高頻主題／品項／工藝標籤下。若篩選結果為 0 筆（例如失效的 `?tag=` 連結），渲染 `.works-empty` 提示卡與「回到精選作品」按鈕。
 - **鍵盤焦點維持（A11y）**：切換分類、點擊「換一批精選」或清除標籤重繪 DOM 後，須自動將焦點還原至對應控制按鈕，避免焦點掉回 `body`。
 
-### 3.4 第二階燈箱規範（`js/components/lightbox.js`）
+### 3.4 第二階燈箱規範（`src/scripts/lightbox.js`）
 1. **固定畫框尺寸（0px 跳動）**：
    - 桌機 `.lightbox-dialog` 固定高度 `min(560px, 86vh)`；手機（`≤ 960px`）`.lightbox-media` 固定高度 `clamp(275px, 44vh, 360px)`，橫圖／正方圖／直圖切換不跳動。
    - 媒體區採暖米灰畫廊底色（`#F3EDE4`）；手機版 `#lbZoom` 位移至 `right: 56px` 避免與右上 `#lbClose` 重疊。
@@ -125,7 +125,7 @@ Fengwei/
 
 ## 4. 未來功能區結構預留（擴充時直接補寫於此）
 
-- **`#custom` 數位「小物選布區」**：未來新增 `js/data/fabrics.js` 與選布互動器時，於此記錄布料 schema（`id` / `status: available|low|soldout`）與客製詢價規則。
+- **`#custom` 數位「小物選布區」**：未來新增 `src/data/fabrics.js` 與 `src/pages/fabrics.astro` 時，於此記錄布料 schema（`id` / `status: available|low|soldout`）與客製詢價規則。
 - **媽媽的攝影小札（光影日常）**：未來新增獨立攝影專區時，於此記錄相簿排版上限與圖片規格。
 - **`#workshop` 研習花絮區**：未來整合忠孝國中研習成果照片時，於此記錄卡片上限與圖說結構。
 

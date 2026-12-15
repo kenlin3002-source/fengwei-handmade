@@ -23,7 +23,7 @@
    - 使用繁體中文（台灣），**技術討論不設限，可中英混用**。
    - 以 **Senior Engineer** 的標準溝通：直接討論架構權衡（Trade-offs）、底層原理、效能、A11y（無障礙）、Edge Cases 與可維護性。
 2. **分工邊界**：
-   - **使用者**：透過 VS Code（Live Server + Source Control）微調文案、調整 `js/data/works.js` 單筆資料。
+   - **使用者**：透過 VS Code（`npm run dev` + Source Control）微調文案、調整 `src/data/works.js` 單筆資料。
    - **AI**：負責結構重構、新功能開發、CSS/JS 元件設計、圖片管線腳本、除錯與自動化／瀏覽器驗證。
 3. **Git 與預覽紀律**：
    - **禁止未經授權自動 `git push`**：修改並驗證完成後，先在本機 `git commit`，待使用者明確指示推送時才執行 `git push`。
@@ -57,7 +57,7 @@
 ## 4. 視覺設計系統
 
 - **風格定位**：溫潤日系布作職人風（延續研習表單視覺語言），搭配亞麻底紋與縫線虛線分隔。
-- **Design Tokens（`css/tokens.css`）**：
+- **Design Tokens（`src/styles/tokens.css`）**：
   - 背景底色：`#FAF7F2`（暖米白亞麻）
   - 主文字色：`#3E362E`（深焙咖啡棕）
   - 主點綴色：`#73866E` / `#53654E`（莫蘭迪鼠尾草綠）
