@@ -69,7 +69,7 @@ const pillars = [
       </figure>
     </div>
 
-    <!-- 手作紙籤金句（桌機置於左側相框下方，手機置於三段理念下方以縮短相框與段落距離） -->
+    <!-- 手作紙籤金句（橫跨 #about 底部的置中襯線留白金句） -->
     <blockquote class="about-quote-tag">
       <p class="about-quote-text">
         「把每一塊讓人心動的布料，縫成每天都用得上的小確幸。」
@@ -83,11 +83,6 @@ const pillars = [
       <h2 class="section-title">從熱愛出發的針線時光</h2>
       <p class="section-lead">
         「鳳尾手作」沒有匆忙量產的節奏，只有對布料肌理、配色和諧與實用版型的細細琢磨。上千篇創作紀錄裡，裝著對布作長年的喜歡、偶爾嘗試編織小物的新鮮感，以及鏡頭裡細膩捕捉的日常風景。
-      </p>
-      <p class="about-cue">
-        <span class="about-cue-dot" aria-hidden="true"></span>
-        <span class="about-cue-desktop">游標移過或點擊段落，切換左側實拍風景</span>
-        <span class="about-cue-mobile">點擊下方任一段落，切換實拍風景</span>
       </p>
     </div>
 
@@ -134,7 +129,7 @@ const pillars = [
     grid-template-areas:
       'visual header'
       'visual story'
-      'quote story';
+      'quote quote';
     column-gap: clamp(34px, 5vw, 68px);
     row-gap: 20px;
     align-items: start;
@@ -277,68 +272,47 @@ const pillars = [
     background: var(--clay);
   }
 
-  /* ====== 手作紙籤金句（去僵硬白框） ====== */
+  /* ====== 底部橫跨置中襯線留白金句 ====== */
   .about-quote-tag {
     grid-area: quote;
     position: relative;
-    margin: 2px 4px 0;
-    padding: 4px 0 4px 18px;
-    border-left: 2px dashed var(--clay-border);
+    width: 100%;
+    max-width: 720px;
+    margin: clamp(30px, 4.5vw, 48px) auto 0;
+    padding: 26px 16px 0;
+    text-align: center;
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(14px);
     transition:
-      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) 180ms,
-      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 180ms;
+      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) 200ms,
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 200ms;
+  }
+
+  .about-quote-tag::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 56px;
+    border-top: 1.5px dashed var(--clay-border);
   }
 
   .about-quote-text {
-    margin: 0 0 6px;
+    margin: 0 0 8px;
     font-family: var(--font-serif);
-    font-size: 15px;
+    font-size: clamp(16.5px, 2vw, 20px);
     font-weight: 600;
     line-height: 1.85;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.06em;
     color: var(--sage-deep);
     text-wrap: balance;
   }
 
   .about-quote-by {
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    color: var(--text-muted);
-  }
-
-  /* ====== 互動微提示 ====== */
-  .about-cue {
-    margin: 14px 0 0;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
     font-size: 12.5px;
+    letter-spacing: 0.14em;
     color: var(--text-muted);
-    letter-spacing: 0.03em;
-  }
-
-  .about-cue-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--sage);
-    opacity: 0.72;
-  }
-
-  .about-cue-mobile {
-    display: none;
-  }
-
-  @media (hover: none), (pointer: coarse) {
-    .about-cue-desktop {
-      display: none;
-    }
-
-    .about-cue-mobile {
-      display: inline;
-    }
   }
 
   /* ====== 右側無框閱讀流 ====== */
@@ -498,14 +472,6 @@ const pillars = [
       row-gap: 18px;
     }
 
-    .about-cue-desktop {
-      display: none;
-    }
-
-    .about-cue-mobile {
-      display: inline;
-    }
-
     .about-visual-col {
       max-width: 540px;
       width: 100%;
@@ -517,7 +483,8 @@ const pillars = [
     }
 
     .about-quote-tag {
-      margin-top: 8px;
+      margin-top: 22px;
+      padding-top: 22px;
     }
   }
 
@@ -543,12 +510,12 @@ const pillars = [
     }
 
     .about-quote-tag {
-      margin: 14px 2px 0;
-      padding-left: 14px;
+      margin-top: 18px;
+      padding: 20px 8px 0;
     }
 
     .about-quote-text {
-      font-size: 14px;
+      font-size: 15.5px;
     }
 
     .journal-item {
