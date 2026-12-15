@@ -3,9 +3,7 @@
    未來若要新增 LINE 連結、修改標語或調整課程項目，改這裡即可！
    ========================================================= */
 
-window.Fengwei = window.Fengwei || {};
-
-window.Fengwei.siteConfig = {
+export const siteConfig = {
   brandName: '鳳尾手作',
   brandEn: 'Fengwei Handmade',
   founder: '婉碧老師',

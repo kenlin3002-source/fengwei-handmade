@@ -8,37 +8,50 @@
 
 ## 1. 全站檔案與模組導航
 
-採 **Zero-Build 純靜態模組化架構**（IIFE + `window.Fengwei` 命名空間，依序以 `<script defer>` 載入，不需建置工具）：
+採 **Astro 靜態優先架構**（共用版型元件 ＋ ES Modules，編譯輸出 100% 純靜態檔案，同時相容 GitHub Pages 與未來 Cloudflare Pages）：
 
 ```text
 Fengwei/
-├── index.html                    # 單頁主結構（Header、Hero、About、Works、Custom、Workshop、Contact、Footer、Lightbox）
-├── css/
-│   ├── tokens.css                # 色彩、字型、間距、圓角、陰影 Design Tokens
-│   ├── base.css                  # Reset、容器、按鈕、分隔線、.reveal 進場動畫
-│   └── sections.css              # 全站各區塊版面、Grid、燈箱與 RWD 斷點（960px / 760px / 480px / max-height: 540px）
-├── js/
+├── astro.config.mjs              # Astro 設定（支援 SITE_URL / BASE_PATH 切換 GitHub Pages 與 Cloudflare）
+├── package.json                  # scripts: dev / build / preview
+├── src/
+│   ├── layouts/
+│   │   └── BaseLayout.astro      # 全站共用 <head>（SEO/OG/字體/CSS）、三色織帶、Header、Footer
+│   ├── components/
+│   │   ├── SiteHeader.astro      # 共用頂部導覽列與手機抽屜選單
+│   │   ├── SiteFooter.astro      # 共用頁尾（版權年份下限 2027）
+│   │   └── Lightbox.astro        # 共用作品大圖燈箱
+│   ├── pages/
+│   │   └── index.astro           # 首頁（Hero、About、Works、Custom、Workshop、Contact）
+│   ├── styles/
+│   │   ├── tokens.css            # 色彩、字型、間距、圓角、陰影 Design Tokens
+│   │   ├── base.css              # Reset、容器、按鈕、分隔線、.reveal 進場動畫
+│   │   └── sections.css          # 全站各區塊版面、Grid、燈箱與 RWD 斷點
 │   ├── data/
 │   │   ├── siteConfig.js         # 品牌設定、外部連結、分類定義 (categories)、featuredLimit (12)、categoryLimit (18)
-│   │   └── works.js              # 作品資料庫（主圖 image、多圖 images、精選 featured、選填 thumbPosition、tags）
-│   ├── components/
-│   │   ├── navigation.js         # Sticky Header、手機選單、IntersectionObserver 淡入
-│   │   ├── gallery.js            # 精選均衡避重抽樣、分類上限、多圖 Hover 預覽、#標籤篩選、URL Deep Linking
-│   │   └── lightbox.js           # 固定畫框燈箱、跨作品切換、多圖縮圖列、1.85× 細節放大、手機跟手滑動、圖片預載
-│   └── main.js                   # 入口初始化與版權年份下限（Math.max(2027, currentYear)）
-├── assets/
-│   ├── brand/                    # 去背原創 Logo、人像小圖示、OG 圖卡、Favicon（禁止以 AI 圖替換）
-│   └── images/
-│       ├── hero/                 # 主視覺與品牌氛圍圖（長邊 1600px, JPEG q86）
-│       └── works/                # 作品展示圖（長邊 1200px, JPEG q86，全小寫檔名）
+│   │   └── works.js              # 作品資料庫（image / images、featured、選填 thumbPosition、tags）
+│   ├── scripts/
+│   │   ├── navigation.js         # Sticky Header、手機選單、IntersectionObserver 淡入、版權年份
+│   │   ├── gallery.js            # 精選均衡避重抽樣、分類上限、多圖 Hover、#標籤篩選、空狀態、焦點恢復
+│   │   ├── lightbox.js           # 固定畫框燈箱、跨作品切換、縮圖列、1.85× 放大、手機滑動、Focus Trap
+│   │   └── main.js               # 首頁作品集與燈箱初始化入口
+│   └── utils/
+│       └── url.js                # withBase() 路徑工具（自動處理 / 與 /fengwei-handmade/）
+├── public/
+│   └── assets/
+│       ├── brand/                # 去背原創 Logo、人像小圖示、OG 圖卡、Favicon（禁止以 AI 圖替換）
+│       └── images/
+│           ├── hero/             # 主視覺與品牌氛圍圖（長邊 1600px, JPEG q86）
+│           └── works/            # 作品展示圖（長邊 1200px, JPEG q86，全小寫檔名）
 ├── photo/                        # 原始高畫質素材庫（.gitignore 排除，不上傳 GitHub）
 │   ├── _brand/ | bags/ | pouches/ | tissue/ | seasonal/
 │   └── inbox/                    # 未上架／退回暫存區（optimize_assets.py 自動略過）
 ├── scripts/
-│   ├── optimize_assets.py        # Windows WIC 增量壓縮＋EXIF 轉正＋Logo 去背（--force 可全量重壓）
-│   └── validate_works.py         # Zero-Dependency 資料與圖檔完整性健檢腳本
+│   ├── optimize_assets.py        # Windows WIC 增量壓縮＋同名衝突防呆＋EXIF 轉正＋Logo 去背
+│   └── validate_works.py         # Zero-Dependency 資料、文案必填、圖檔大小寫與解析度健檢腳本
 ├── .github/workflows/
-│   └── validate.yml              # Push / PR 自動執行 validate_works.py
+│   ├── validate.yml              # Push / PR 自動執行 validate_works.py + Astro build 驗證
+│   └── deploy.yml                # Push main 自動編譯 Astro 並部署至 GitHub Pages
 ├── structure.md                  # 本文件（網站建築藍圖與寫死結構規則）
 ├── project.md                    # 品牌靈魂與技術憲法（紅線、Design Tokens、ADR、已知地雷）
 ├── todo.md                       # 網狀施工待辦（已拍板可開工清單，完成畫掉保留）
@@ -122,15 +135,16 @@ Fengwei/
 
 1. 將原圖放入 `photo/<分類>/`（未上架或暫退圖放 `photo/inbox/`）。
 2. 檔名一律**全小寫、無空白與中文**（避免 GitHub Pages Linux 大小寫破圖）。
-3. 執行壓縮腳本（預設增量壓縮，跳過未變動原圖；全量重壓加 `--force`）：
+3. 執行壓縮腳本（預設增量壓縮，跳過未變動原圖；全量重壓加 `--force`；自動偵測同名衝突）：
    ```powershell
    python scripts/optimize_assets.py
    ```
-4. 更新 `js/data/works.js`（新增物件或併入既有系列卡 `images`）。
-5. 執行資料與圖檔完整性健檢（GitHub Actions `.github/workflows/validate.yml` 亦會在 push / PR 自動執行）：
+4. 更新 `src/data/works.js`（新增物件或併入既有系列卡 `images`）。
+5. 執行資料健檢與 Astro 編譯驗證（GitHub Actions `.github/workflows/validate.yml` 亦會在 push / PR 自動執行）：
    ```powershell
    python scripts/validate_works.py
+   npm run build
    ```
-   檢查項目：ID 唯一性、分類合法性、圖檔存在且大小寫完全一致、各分類 `≤ 18`、精選主圖 `≥ 900px`、是否出現單一標籤。
+   檢查項目：ID 唯一性、分類合法性、`shortDesc` / `detailDesc` 必填、圖檔存在且大小寫完全一致、各分類 `≤ 18`、精選主圖 `≥ 900px`、單一標籤提示與靜態站編譯無誤。
 
 > 各階段施工與結構演進紀錄統一維護於 [`changelog.md`](changelog.md)。

@@ -2,14 +2,12 @@
    鳳尾手作｜作品集資料庫 (Works Catalog)
    新增作品方式：
    1. 將新照片放入 photo/<分類>/ 資料夾（尚未上架可先放 photo/inbox/）
-   2. 執行 python scripts/optimize_assets.py 自動壓縮至 assets/images/works/
+   2. 執行 python scripts/optimize_assets.py 自動壓縮至 public/assets/images/works/
    3. 在下方陣列新增一筆作品物件（支援單張 image 或多張 images 陣列；
       加上 featured: true 會出現在首頁「精選作品」中）
    ========================================================= */
 
-window.Fengwei = window.Fengwei || {};
-
-window.Fengwei.works = [
+export const works = [
   {
     id: 'flower-tote',
     title: '花朵日常提袋',

@@ -3,23 +3,26 @@
    支援「品項分類」與「#標籤」雙向篩選、URL Deep Linking、安全 DOM 渲染
    ========================================================= */
 
-window.Fengwei = window.Fengwei || {};
+import { siteConfig } from '../data/siteConfig.js';
+import { works as defaultWorks } from '../data/works.js';
+import { withBase } from '../utils/url.js';
 
-window.Fengwei.gallery = (function () {
+export const gallery = (function () {
   let activeCategory = 'featured';
   let activeTag = '';
   let worksData = null;
   let currentFeaturedSample = null;
+  let lightboxRef = null;
   let filterBarEl, featuredToolbarEl, tagBarEl, gridEl;
 
   /**
    * 資料讀取層（Data Accessor）：
-   * 目前讀取 window.Fengwei.works 靜態資料；
+   * 目前讀取 src/data/works.js 靜態資料；
    * 未來若切換為外部 API (fetch)，只需替換此層並呼叫 setWorks() 即可。
    */
   function getAllWorks() {
     if (Array.isArray(worksData)) return worksData;
-    return (window.Fengwei && window.Fengwei.works) || [];
+    return defaultWorks || [];
   }
 
   function setWorks(list) {
@@ -29,31 +32,37 @@ window.Fengwei.gallery = (function () {
   }
 
   function getCategoryLabel(categoryId) {
-    const cfg = window.Fengwei && window.Fengwei.siteConfig;
-    if (cfg && typeof cfg.getCategoryLabel === 'function') {
-      return cfg.getCategoryLabel(categoryId);
+    if (siteConfig && typeof siteConfig.getCategoryLabel === 'function') {
+      return siteConfig.getCategoryLabel(categoryId);
     }
     return '';
   }
 
+  function resolveImageUrl(path) {
+    if (!path) return '';
+    if (/^(https?:|data:|\/)/i.test(path)) return path;
+    return withBase(path);
+  }
+
   function getWorkImages(item) {
-    if (item && Array.isArray(item.images) && item.images.length > 0) {
-      return item.images;
-    }
-    return item && item.image ? [item.image] : [];
+    const raw =
+      item && Array.isArray(item.images) && item.images.length > 0
+        ? item.images
+        : item && item.image
+          ? [item.image]
+          : [];
+    return raw.map(resolveImageUrl);
   }
 
   function getFeaturedLimit() {
-    const cfg = window.Fengwei && window.Fengwei.siteConfig;
-    return (cfg && typeof cfg.featuredLimit === 'number' && cfg.featuredLimit > 0)
-      ? cfg.featuredLimit
+    return siteConfig && typeof siteConfig.featuredLimit === 'number' && siteConfig.featuredLimit > 0
+      ? siteConfig.featuredLimit
       : 12;
   }
 
   function getCategoryLimit() {
-    const cfg = window.Fengwei && window.Fengwei.siteConfig;
-    return (cfg && typeof cfg.categoryLimit === 'number' && cfg.categoryLimit > 0)
-      ? cfg.categoryLimit
+    return siteConfig && typeof siteConfig.categoryLimit === 'number' && siteConfig.categoryLimit > 0
+      ? siteConfig.categoryLimit
       : 18;
   }
 
@@ -89,7 +98,7 @@ window.Fengwei.gallery = (function () {
       return shuffleArray(pool);
     }
 
-    const categories = (window.Fengwei.siteConfig && window.Fengwei.siteConfig.categories) || [];
+    const categories = (siteConfig && siteConfig.categories) || [];
     const catOrder = categories
       .map(function (c) {
         return c.id;
@@ -167,7 +176,7 @@ window.Fengwei.gallery = (function () {
   }
 
   function isValidCategory(categoryId) {
-    const categories = (window.Fengwei.siteConfig && window.Fengwei.siteConfig.categories) || [];
+    const categories = (siteConfig && siteConfig.categories) || [];
     return categories.some(function (cat) {
       return cat.id === categoryId;
     });
@@ -258,7 +267,7 @@ window.Fengwei.gallery = (function () {
   }
 
   function renderFilters() {
-    const categories = (window.Fengwei.siteConfig && window.Fengwei.siteConfig.categories) || [];
+    const categories = (siteConfig && siteConfig.categories) || [];
     filterBarEl.textContent = '';
 
     categories.forEach(function (cat) {
@@ -495,8 +504,8 @@ window.Fengwei.gallery = (function () {
       triggerBtn.setAttribute('aria-label', '查看作品：' + item.title);
       triggerBtn.textContent = item.title;
       triggerBtn.addEventListener('click', function () {
-        if (window.Fengwei.lightbox && window.Fengwei.lightbox.open) {
-          window.Fengwei.lightbox.open(list, idx);
+        if (lightboxRef && lightboxRef.open) {
+          lightboxRef.open(list, idx);
         }
       });
       titleEl.appendChild(triggerBtn);
@@ -598,7 +607,7 @@ window.Fengwei.gallery = (function () {
       renderAll();
     }
 
-    const lb = window.Fengwei && window.Fengwei.lightbox;
+    const lb = lightboxRef;
     if (!lb) return;
 
     if (urlWorkId) {
@@ -620,7 +629,9 @@ window.Fengwei.gallery = (function () {
     }
   }
 
-  function init() {
+  function init(options) {
+    const opts = options || {};
+    lightboxRef = opts.lightbox || null;
     filterBarEl = document.getElementById('galleryFilters');
     featuredToolbarEl = document.getElementById('featuredToolbar');
     tagBarEl = document.getElementById('activeTagBar');

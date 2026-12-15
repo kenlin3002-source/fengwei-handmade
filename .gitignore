@@ -1,5 +1,10 @@
-# 原始未壓縮圖檔保留於本機 photo/，僅推送優化後的 assets/ 上線以保持網站與倉庫輕量
+# 原始未壓縮圖檔保留於本機 photo/，僅推送優化後的 public/assets/ 上線以保持網站與倉庫輕量
 photo/
+
+# Node.js 與 Astro 建置產物
+node_modules/
+dist/
+.astro/
 
 # 系統與編輯器暫存檔
 .DS_Store

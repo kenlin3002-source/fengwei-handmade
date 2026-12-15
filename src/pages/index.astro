@@ -1,111 +1,11 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>鳳尾手作 Fengwei Handmade｜因為喜歡而開始，因為開始而喜歡</title>
-  <meta name="description" content="鳳尾手作（婉碧老師）— 以溫潤日系印花布料車縫日常包袋、面紙套與生活小物，提供客製選布訂製、Pinkoi 設計館選購與團體手作研習教學邀約。">
-  <link rel="canonical" href="https://kenlin3002-source.github.io/fengwei-handmade/">
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Lightbox from '../components/Lightbox.astro';
+import { siteConfig } from '../data/siteConfig.js';
+import { withBase } from '../utils/url.js';
+---
 
-  <!-- Open Graph 社群分享預覽（LINE / Facebook） -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="鳳尾手作 Fengwei Handmade">
-  <meta property="og:locale" content="zh_TW">
-  <meta property="og:url" content="https://kenlin3002-source.github.io/fengwei-handmade/">
-  <meta property="og:title" content="鳳尾手作 Fengwei Handmade｜日系布作 × 生活雜貨">
-  <meta property="og:description" content="因為喜歡而開始～ 因為開始而喜歡～ 用一針一線的布作溫度，縫進日常的柔軟陪伴。">
-  <meta property="og:image" content="https://kenlin3002-source.github.io/fengwei-handmade/assets/brand/logo-card.png">
-  <meta property="og:image:alt" content="鳳尾手作 Fengwei Handmade 品牌名片圖卡">
-
-  <!-- Twitter / X 社群分享卡片 -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="鳳尾手作 Fengwei Handmade｜日系布作 × 生活雜貨">
-  <meta name="twitter:description" content="因為喜歡而開始～ 因為開始而喜歡～ 用一針一線的布作溫度，縫進日常的柔軟陪伴。">
-  <meta name="twitter:image" content="https://kenlin3002-source.github.io/fengwei-handmade/assets/brand/logo-card.png">
-
-  <!-- 品牌分頁圖示 -->
-  <link rel="icon" type="image/png" href="assets/brand/favicon.png">
-  <link rel="apple-touch-icon" href="assets/brand/logo-card.png">
-
-  <!-- 日系襯線與黑體字型 -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
-
-  <!-- 模組化樣式表 -->
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/sections.css">
-</head>
-<body>
-  <div class="fabric-ribbon" aria-hidden="true"></div>
-
-  <!-- ====== 頂部導覽列 ====== -->
-  <header id="siteHeader" class="site-header">
-    <div class="container nav-inner">
-      <a href="#top" class="nav-brand" aria-label="回到鳳尾手作首頁">
-        <img src="assets/brand/logo-portrait.png" alt="鳳尾手作人像標誌" class="nav-brand-avatar">
-        <span class="nav-brand-text">
-          <span class="nav-brand-name">鳳尾手作</span>
-          <span class="nav-brand-sub">FENGWEI HANDMADE</span>
-        </span>
-      </a>
-
-      <nav aria-label="主要導覽">
-        <ul class="nav-links">
-          <li><a href="#about">品牌理念</a></li>
-          <li><a href="#works">精選作品</a></li>
-          <li><a href="#custom">客製選布</a></li>
-          <li><a href="#workshop">手作教學</a></li>
-          <li><a href="#contact">聯絡與賣場</a></li>
-        </ul>
-      </nav>
-
-      <a
-        href="https://www.pinkoi.com/store/joe68823"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn btn-sage nav-cta nav-desktop-cta"
-      >
-        Pinkoi 設計館
-      </a>
-
-      <button
-        id="navToggle"
-        type="button"
-        class="nav-toggle"
-        aria-label="開啟導覽選單"
-        aria-expanded="false"
-        aria-controls="mobileMenu"
-      >
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <line x1="4" y1="7" x2="20" y2="7"></line>
-          <line x1="4" y1="12" x2="20" y2="12"></line>
-          <line x1="4" y1="17" x2="20" y2="17"></line>
-        </svg>
-      </button>
-    </div>
-
-    <!-- 手機版折疊選單 -->
-    <div id="mobileMenu" class="mobile-menu">
-      <ul class="mobile-menu-list">
-        <li><a href="#about">品牌理念</a></li>
-        <li><a href="#works">精選作品</a></li>
-        <li><a href="#custom">客製選布</a></li>
-        <li><a href="#workshop">手作教學</a></li>
-        <li><a href="#contact">聯絡與賣場</a></li>
-      </ul>
-      <div class="mobile-menu-actions">
-        <a href="https://www.instagram.com/fengwei36/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-          Instagram
-        </a>
-        <a href="https://www.pinkoi.com/store/joe68823" target="_blank" rel="noopener noreferrer" class="btn btn-sage">
-          Pinkoi 設計館
-        </a>
-      </div>
-    </div>
-  </header>
-
+<BaseLayout isHome={true}>
   <main id="top">
     <!-- ====== Hero 品牌主視覺 ====== -->
     <section class="hero">
@@ -113,23 +13,23 @@
         <div class="hero-copy">
           <div class="hero-logo-wrap">
             <img
-              src="assets/brand/logo-transparent.png"
+              src={withBase('assets/brand/logo-transparent.png')}
               alt="鳳尾・手作 品牌原創標誌"
               class="hero-logo"
-            >
+            />
           </div>
 
           <span class="eyebrow">日系布作 · 生活雜貨 · 攝影日常</span>
 
           <h1 class="hero-slogan">
-            因為喜歡而開始～<br>
+            因為喜歡而開始～<br />
             <span class="accent-line">因為開始而喜歡～</span>
           </h1>
 
           <p class="hero-desc hero-poem">
-            以雙手慢慢完成的布作品牌<br>
-            將生活中的風景，一針一線縫進作品<br>
-            每一件都獨一無二<br>
+            以雙手慢慢完成的布作品牌<br />
+            將生活中的風景，一針一線縫進作品<br />
+            每一件都獨一無二<br />
             願它成為你日常裡溫柔的陪伴
           </p>
 
@@ -142,7 +42,7 @@
               </svg>
             </a>
             <a
-              href="https://www.pinkoi.com/store/joe68823"
+              href={siteConfig.links.pinkoi}
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn-outline"
@@ -170,15 +70,15 @@
         <div class="hero-visual">
           <div class="hero-main-frame">
             <img
-              src="assets/images/hero/outside.jpg"
+              src={withBase('assets/images/hero/outside.jpg')}
               alt="陽光下的鳳尾手作日系布作展售桌面與木作手寫招牌"
-            >
+            />
           </div>
           <div class="hero-float-card">
             <img
-              src="assets/images/hero/brow.jpg"
+              src={withBase('assets/images/hero/brow.jpg')}
               alt="鳳尾手作日常自然光影與四月流蘇花攝影"
-            >
+            />
             <div class="hero-float-caption">布作 × 攝影的溫柔日常</div>
           </div>
         </div>
@@ -191,18 +91,18 @@
         <div class="about-collage reveal">
           <div class="about-photo-tall">
             <img
-              src="assets/images/hero/outside2.jpg"
+              src={withBase('assets/images/hero/outside2.jpg')}
               alt="鳳尾手作布包與桌上面紙套陳列風景"
               loading="lazy"
-            >
+            />
           </div>
           <div class="about-photo-stack">
             <div class="about-photo-square">
               <img
-                src="assets/images/works/tissuebag2.jpg"
+                src={withBase('assets/images/works/tissuebag2.jpg')}
                 alt="手工對花包布釦與工整車線微距特寫"
                 loading="lazy"
-              >
+              />
             </div>
             <div class="about-quote-box">
               「把每一塊讓人心動的布料，縫成每天都用得上的小確幸。」
@@ -314,7 +214,7 @@
 
             <div class="hero-actions" style="margin-bottom:0">
               <a
-                href="https://www.instagram.com/fengwei36/"
+                href={siteConfig.links.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn btn-primary"
@@ -322,7 +222,7 @@
                 前往 IG 挑布私訊
               </a>
               <a
-                href="https://www.pinkoi.com/store/joe68823"
+                href={siteConfig.links.pinkoi}
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn btn-outline"
@@ -334,10 +234,10 @@
 
           <div class="custom-photo-frame">
             <img
-              src="assets/images/works/squarebag1.jpg"
+              src={withBase('assets/images/works/squarebag1.jpg')}
               alt="日系黑白山茶花布料手作壓釦小方包實拍"
               loading="lazy"
-            >
+            />
             <div class="custom-photo-label">
               每一塊布花裁切位置皆略有不同，都是獨一無二的手作風景
             </div>
@@ -408,7 +308,7 @@
             <p>歡迎透過 Instagram 私訊告知預計日期、參與人數與想了解的課程方向，婉碧老師將為您規劃合適的體驗方案。</p>
           </div>
           <a
-            href="https://www.instagram.com/fengwei36/"
+            href={siteConfig.links.instagram}
             target="_blank"
             rel="noopener noreferrer"
             class="btn btn-banner-light"
@@ -432,7 +332,7 @@
 
         <div class="channels-grid reveal">
           <a
-            href="https://www.instagram.com/fengwei36/"
+            href={siteConfig.links.instagram}
             target="_blank"
             rel="noopener noreferrer"
             class="channel-card"
@@ -448,10 +348,10 @@
                 </span>
                 <div>
                   <h3 class="channel-name">Instagram</h3>
-                  <span class="channel-handle">@fengwei36</span>
+                  <span class="channel-handle">{siteConfig.links.instagramHandle}</span>
                 </div>
               </div>
-              <hr class="stitch-divider">
+              <hr class="stitch-divider" />
               <p class="channel-desc">
                 追蹤最新布作上架、小物選布區與四季生活攝影；客製訂製或研習邀約歡迎直接私訊。
               </p>
@@ -466,7 +366,7 @@
           </a>
 
           <a
-            href="https://www.pinkoi.com/store/joe68823"
+            href={siteConfig.links.pinkoi}
             target="_blank"
             rel="noopener noreferrer"
             class="channel-card is-pinkoi-card"
@@ -482,10 +382,10 @@
                 </span>
                 <div>
                   <h3 class="channel-name">Pinkoi 設計館</h3>
-                  <span class="channel-handle">pinkoi.com/store/joe68823</span>
+                  <span class="channel-handle">{siteConfig.links.pinkoiStore}</span>
                 </div>
               </div>
-              <hr class="stitch-divider">
+              <hr class="stitch-divider" />
               <p class="channel-desc">
                 線上瀏覽現貨布袋、面紙套與生活小物，享有完善線上結帳與安心寄送服務。
               </p>
@@ -503,78 +403,10 @@
     </section>
   </main>
 
-  <!-- ====== 頁尾 Footer ====== -->
-  <footer class="site-footer">
-    <div class="container">
-      <img src="assets/brand/logo-transparent.png" alt="鳳尾・手作" class="footer-logo">
-      <p class="footer-slogan">因為喜歡而開始～ 因為開始而喜歡～</p>
-      <p class="footer-copy">
-        © <span id="copyrightYear">2027</span> 鳳尾手作 Fengwei Handmade · All rights reserved.
-      </p>
-    </div>
-  </footer>
+  <Lightbox />
 
-  <!-- ====== 作品大圖燈箱 Lightbox ====== -->
-  <div id="workLightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="作品詳細檢視">
-    <div class="lightbox-dialog">
-      <button id="lbClose" type="button" class="lightbox-close" aria-label="關閉檢視">×</button>
-
-      <div id="lbMedia" class="lightbox-media">
-        <div class="lightbox-stage">
-          <img id="lbImage" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="">
-          <span id="lbPhotoCounter" class="lightbox-photo-counter" aria-live="polite"></span>
-          <button id="lbZoom" type="button" class="lightbox-zoom-btn" aria-label="放大檢視細節" aria-pressed="false" title="點擊放大檢視細節">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="7"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              <line x1="11" y1="8" x2="11" y2="14"></line>
-              <line x1="8" y1="11" x2="14" y2="11"></line>
-            </svg>
-          </button>
-          <button id="lbPrev" type="button" class="lightbox-nav lightbox-prev" aria-label="上一張">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="15 18 9 12 15 6"></polyline>
-            </svg>
-          </button>
-          <button id="lbNext" type="button" class="lightbox-nav lightbox-next" aria-label="下一張">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-          </button>
-        </div>
-        <div id="lbDots" class="lightbox-thumbs" aria-label="作品照片縮圖切換"></div>
-      </div>
-
-      <div class="lightbox-info">
-        <div>
-          <span id="lbCategory" class="eyebrow" style="margin-bottom:8px"></span>
-          <h3 id="lbTitle" class="lightbox-title"></h3>
-          <p id="lbDesc" class="lightbox-desc"></p>
-          <div id="lbTags" class="lightbox-tags"></div>
-        </div>
-
-        <div class="lightbox-footer">
-          <span id="lbCounter" class="lightbox-counter"></span>
-          <a
-            id="lbIgLink"
-            href="https://www.instagram.com/fengwei36/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-primary"
-          >
-            到 IG 詢問同款或客製選布
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 模組化腳本（依相依順序載入，本機雙擊與 GitHub Pages 皆可直接運行） -->
-  <script defer src="js/data/siteConfig.js"></script>
-  <script defer src="js/data/works.js"></script>
-  <script defer src="js/components/lightbox.js"></script>
-  <script defer src="js/components/gallery.js"></script>
-  <script defer src="js/components/navigation.js"></script>
-  <script defer src="js/main.js"></script>
-</body>
-</html>
+  <script>
+    import { initHomeGallery } from '../scripts/main.js';
+    initHomeGallery();
+  </script>
+</BaseLayout>

@@ -1,11 +1,12 @@
 /* =========================================================
    鳳尾手作｜作品大圖燈箱元件 (Lightbox Component)
-   支援點擊背景、關閉鈕、鍵盤 Esc / ← / → 與 URL Deep Linking
+   支援點擊背景、關閉鈕、鍵盤 Esc / ← / → / Tab Focus Trap 與 URL Deep Linking
    ========================================================= */
 
-window.Fengwei = window.Fengwei || {};
+import { siteConfig } from '../data/siteConfig.js';
+import { withBase } from '../utils/url.js';
 
-window.Fengwei.lightbox = (function () {
+export const lightbox = (function () {
   const TRANSPARENT_IMG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E";
 
   let currentList = [];
@@ -17,6 +18,7 @@ window.Fengwei.lightbox = (function () {
   let isSwipingHorizontal = false;
   let isZoomed = false;
   let lastFocusedEl = null;
+  let onTagClickHandler = null;
   const preloadedUrls = new Set();
 
   let rootEl,
@@ -59,17 +61,25 @@ window.Fengwei.lightbox = (function () {
     closeBtn = document.getElementById('lbClose');
   }
 
+  function resolveImageUrl(path) {
+    if (!path) return '';
+    if (/^(https?:|data:|\/)/i.test(path)) return path;
+    return withBase(path);
+  }
+
   function getWorkImages(item) {
-    if (item && Array.isArray(item.images) && item.images.length > 0) {
-      return item.images;
-    }
-    return item && item.image ? [item.image] : [];
+    const raw =
+      item && Array.isArray(item.images) && item.images.length > 0
+        ? item.images
+        : item && item.image
+          ? [item.image]
+          : [];
+    return raw.map(resolveImageUrl);
   }
 
   function getCategoryLabel(categoryId) {
-    const cfg = window.Fengwei && window.Fengwei.siteConfig;
-    if (cfg && typeof cfg.getCategoryLabel === 'function') {
-      return cfg.getCategoryLabel(categoryId);
+    if (siteConfig && typeof siteConfig.getCategoryLabel === 'function') {
+      return siteConfig.getCategoryLabel(categoryId);
     }
     return '';
   }
@@ -251,15 +261,15 @@ window.Fengwei.lightbox = (function () {
       btn.title = '查看所有 #' + tag + ' 作品';
       btn.addEventListener('click', function () {
         close({ skipHistoryBack: true, skipRestoreFocus: true });
-        if (window.Fengwei && window.Fengwei.gallery && window.Fengwei.gallery.filterByTag) {
-          window.Fengwei.gallery.filterByTag(tag);
+        if (typeof onTagClickHandler === 'function') {
+          onTagClickHandler(tag);
         }
       });
       tagsEl.appendChild(btn);
     });
 
-    if (igLinkEl && window.Fengwei.siteConfig) {
-      igLinkEl.href = window.Fengwei.siteConfig.links.instagram;
+    if (igLinkEl && siteConfig) {
+      igLinkEl.href = siteConfig.links.instagram;
     }
 
     const showMediaNav = images.length > 1 || currentList.length > 1;
@@ -412,7 +422,9 @@ window.Fengwei.lightbox = (function () {
     stepWork(delta, delta < 0);
   }
 
-  function init() {
+  function init(options) {
+    const opts = options || {};
+    onTagClickHandler = typeof opts.onTagClick === 'function' ? opts.onTagClick : null;
     cacheDom();
     if (!rootEl) return;
 

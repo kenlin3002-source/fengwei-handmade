@@ -320,9 +320,9 @@ def main() -> None:
 
     env = os.environ.copy()
     env["FW_PHOTO_DIR"] = str(photo_dir)
-    env["FW_HERO_DIR"] = str(root / "assets" / "images" / "hero")
-    env["FW_WORKS_DIR"] = str(root / "assets" / "images" / "works")
-    env["FW_BRAND_DIR"] = str(root / "assets" / "brand")
+    env["FW_HERO_DIR"] = str(root / "public" / "assets" / "images" / "hero")
+    env["FW_WORKS_DIR"] = str(root / "public" / "assets" / "images" / "works")
+    env["FW_BRAND_DIR"] = str(root / "public" / "assets" / "brand")
     env["FW_FORCE"] = "1" if "--force" in sys.argv[1:] else "0"
 
     result = subprocess.run(

@@ -1,0 +1,14 @@
+---
+import { siteConfig } from '../data/siteConfig.js';
+import { withBase } from '../utils/url.js';
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <img src={withBase('assets/brand/logo-transparent.png')} alt="鳳尾・手作" class="footer-logo" />
+    <p class="footer-slogan">{siteConfig.slogan}</p>
+    <p class="footer-copy">
+      © <span id="copyrightYear">2027</span> {siteConfig.brandName} {siteConfig.brandEn} · All rights reserved.
+    </p>
+  </div>
+</footer>

@@ -1,0 +1,76 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/sections.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { withBase } from '../utils/url.js';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  isHome?: boolean;
+}
+
+const {
+  title = '鳳尾手作 Fengwei Handmade｜因為喜歡而開始，因為開始而喜歡',
+  description = '鳳尾手作（婉碧老師）— 以溫潤日系印花布料車縫日常包袋、面紙套與生活小物，提供客製選布訂製、Pinkoi 設計館選購與團體手作研習教學邀約。',
+  ogTitle = '鳳尾手作 Fengwei Handmade｜日系布作 × 生活雜貨',
+  ogDescription = '因為喜歡而開始～ 因為開始而喜歡～ 用一針一線的布作溫度，縫進日常的柔軟陪伴。',
+  isHome = false,
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://kenlin3002-source.github.io').toString();
+const ogImageUrl = new URL(withBase('assets/brand/logo-card.png'), Astro.site || 'https://kenlin3002-source.github.io').toString();
+---
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonicalUrl} />
+
+  <!-- Open Graph 社群分享預覽（LINE / Facebook） -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="鳳尾手作 Fengwei Handmade" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:title" content={ogTitle} />
+  <meta property="og:description" content={ogDescription} />
+  <meta property="og:image" content={ogImageUrl} />
+  <meta property="og:image:alt" content="鳳尾手作 Fengwei Handmade 品牌名片圖卡" />
+
+  <!-- Twitter / X 社群分享卡片 -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={ogTitle} />
+  <meta name="twitter:description" content={ogDescription} />
+  <meta name="twitter:image" content={ogImageUrl} />
+
+  <!-- 品牌分頁圖示 -->
+  <link rel="icon" type="image/png" href={withBase('assets/brand/favicon.png')} />
+  <link rel="apple-touch-icon" href={withBase('assets/brand/logo-card.png')} />
+
+  <!-- 日系襯線與黑體字型 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="fabric-ribbon" aria-hidden="true"></div>
+  <SiteHeader isHome={isHome} />
+
+  <slot />
+
+  <SiteFooter />
+
+  <script>
+    import { initNavigation } from '../scripts/navigation.js';
+    initNavigation();
+  </script>
+</body>
+</html>

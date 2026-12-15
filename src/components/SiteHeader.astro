@@ -1,0 +1,80 @@
+---
+import { siteConfig } from '../data/siteConfig.js';
+import { withBase } from '../utils/url.js';
+
+interface Props {
+  isHome?: boolean;
+}
+
+const { isHome = false } = Astro.props;
+const sectionHref = (hash: string) => (isHome ? `#${hash}` : `${withBase('')}#${hash}`);
+
+const navItems = [
+  { label: '品牌理念', href: sectionHref('about') },
+  { label: '精選作品', href: sectionHref('works') },
+  { label: '客製選布', href: sectionHref('custom') },
+  { label: '手作教學', href: sectionHref('workshop') },
+  { label: '聯絡與賣場', href: sectionHref('contact') },
+];
+---
+
+<header id="siteHeader" class="site-header">
+  <div class="container nav-inner">
+    <a href={isHome ? '#top' : withBase('')} class="nav-brand" aria-label="回到鳳尾手作首頁">
+      <img src={withBase('assets/brand/logo-portrait.png')} alt="鳳尾手作人像標誌" class="nav-brand-avatar" />
+      <span class="nav-brand-text">
+        <span class="nav-brand-name">{siteConfig.brandName}</span>
+        <span class="nav-brand-sub">FENGWEI HANDMADE</span>
+      </span>
+    </a>
+
+    <nav aria-label="主要導覽">
+      <ul class="nav-links">
+        {navItems.map((item) => (
+          <li><a href={item.href}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <a
+      href={siteConfig.links.pinkoi}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn btn-sage nav-cta nav-desktop-cta"
+    >
+      Pinkoi 設計館
+    </a>
+
+    <button
+      id="navToggle"
+      type="button"
+      class="nav-toggle"
+      aria-label="開啟導覽選單"
+      aria-expanded="false"
+      aria-controls="mobileMenu"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="4" y1="7" x2="20" y2="7"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="17" x2="20" y2="17"></line>
+      </svg>
+    </button>
+  </div>
+
+  <!-- 手機版折疊選單 -->
+  <div id="mobileMenu" class="mobile-menu">
+    <ul class="mobile-menu-list">
+      {navItems.map((item) => (
+        <li><a href={item.href}>{item.label}</a></li>
+      ))}
+    </ul>
+    <div class="mobile-menu-actions">
+      <a href={siteConfig.links.instagram} target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+        Instagram
+      </a>
+      <a href={siteConfig.links.pinkoi} target="_blank" rel="noopener noreferrer" class="btn btn-sage">
+        Pinkoi 設計館
+      </a>
+    </div>
+  </div>
+</header>

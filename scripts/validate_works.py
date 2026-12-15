@@ -70,10 +70,10 @@ def parse_site_config(path: Path) -> tuple[set[str], int, int]:
 
 def parse_works(path: Path) -> list[dict]:
     text = path.read_text(encoding="utf-8")
-    # 擷取 window.Fengwei.works = [ ... ]; 內每個物件區塊
-    arr_match = re.search(r"window\.Fengwei\.works\s*=\s*\[(.*)\];", text, re.S)
+    # 擷取 export const works = [ ... ];（亦相容舊版 window.Fengwei.works）內每個物件區塊
+    arr_match = re.search(r"(?:export\s+const\s+works|window\.Fengwei\.works)\s*=\s*\[(.*)\];", text, re.S)
     if not arr_match:
-        raise ValueError("無法在 js/data/works.js 中解析 window.Fengwei.works 陣列")
+        raise ValueError("無法在 src/data/works.js 中解析 works 陣列")
     body = arr_match.group(1)
 
     blocks = re.findall(r"\{[^{}]*\}", body, re.S)
@@ -114,9 +114,9 @@ def parse_works(path: Path) -> list[dict]:
 
 def main() -> int:
     root = Path(__file__).resolve().parent.parent
-    config_path = root / "js" / "data" / "siteConfig.js"
-    works_path = root / "js" / "data" / "works.js"
-    works_img_dir = root / "assets" / "images" / "works"
+    config_path = root / "src" / "data" / "siteConfig.js"
+    works_path = root / "src" / "data" / "works.js"
+    works_img_dir = root / "public" / "assets" / "images" / "works"
 
     errors: list[str] = []
     warnings: list[str] = []

@@ -68,16 +68,19 @@
 
 ## 5. 系統架構原則
 
-- 採用 **Zero-Build 純靜態模組化架構**，以 `<script defer>` 依序載入並掛載於 `window.Fengwei` 命名空間，確保在 `file://`、VS Code Live Server 與 GitHub Pages 皆可零設定運行。
+- 採用 **Astro 靜態優先架構**（共用 `BaseLayout.astro` 版型元件 ＋ ES Modules），本機透過 `npm run dev` 即時預覽，編譯後輸出 100% 純靜態檔案，同時相容 GitHub Pages（子路徑 `/fengwei-handmade`）與未來 Cloudflare Pages（根路徑 `/`）。
 - 完整的全站目錄結構、各功能區寫死規則、資料 Schema 與圖片／健檢 SOP，統一維護於 [`structure.md`](structure.md)（不在此重複維護）。
 
 ---
 
 ## 6. Architecture Decision Records (ADR) 與已知地雷
 
-### ADR-01：Zero-Build + `window.Fengwei` 命名空間（不使用 ES Modules / Bundler）
-- **原因**：本機無 Node.js 環境，且需讓使用者在無建置工具的情況下直接雙擊 `index.html`（`file://` 協定下 ES Modules `<script type="module">` 會觸發 CORS 阻擋）或用 Live Server 開啟。
-- **規範**：新增 JS 模組時維持 IIFE + `window.Fengwei.<module>` 模式，並在 `index.html` 注意 `<script defer>` 載入順序（`data` → `components` → `main`）。
+### ADR-01：採用 Astro 靜態網站架構（2026-12-15 升級，取代原 Zero-Build）
+- **背景**：網站即將擴充至 7～8 個功能分頁（選布工坊、當季產品、攝影集、職人誌、管理後台），且規劃未來遷移至 Cloudflare Pages。原 Zero-Build 純 HTML 在多頁階段會面臨 `<head>`、導覽列、頁尾與共用元件同步維護成本。
+- **規範**：
+  - 共用外框統一收斂於 `src/layouts/BaseLayout.astro`、`src/components/SiteHeader.astro` 與 `src/components/SiteFooter.astro`。
+  - 所有靜態資源與站內連結一律透過 `src/utils/url.js` 的 `withBase()` 處理，確保在 `/`（本機／Cloudflare）與 `/fengwei-handmade/`（GitHub Pages）皆不破圖。
+  - 原純靜態基準版本永久保留於 git tag `v1.0.0-static`。
 
 ### ADR-02：圖片處理使用 Windows WIC（`PresentationCore`）而非 Pillow
 - **原因**：本機 Python 3.15.2 未安裝 `Pillow`，且實際素材曾出現副檔名為 `.jpg` 但實際編碼為 `WebP (RIFF/VP8)` 的檔案。

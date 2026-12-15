@@ -2,7 +2,7 @@
 
 > 「因為喜歡而開始～ 因為開始而喜歡～」
 
-以溫潤日系布作質感（暖米白亞麻 × 深焙咖啡棕 × 莫蘭迪鼠尾草綠 × 暖陶土紅）打造的長期品牌形象網站。採 **Zero-Build 純靜態模組化架構**，本機雙擊 `index.html` 或使用 VS Code Live Server 即可預覽，透過 **GitHub Pages** 部署上線。
+以溫潤日系布作質感（暖米白亞麻 × 深焙咖啡棕 × 莫蘭迪鼠尾草綠 × 暖陶土紅）打造的長期品牌形象網站。採 **Astro 靜態優先架構**，編譯輸出 100% 純靜態檔案，透過 GitHub Actions 自動部署至 **GitHub Pages**（亦相容 **Cloudflare Pages**）。
 
 - **正式官網**：https://kenlin3002-source.github.io/fengwei-handmade/
 - **Instagram**：[@fengwei36](https://www.instagram.com/fengwei36/)
@@ -10,20 +10,31 @@
 
 ---
 
+## 本機開發與預覽
+
+```powershell
+npm install       # 首次下載專案時安裝相依套件
+npm run dev       # 啟動本機即時預覽伺服器（http://localhost:4321）
+npm run build     # 編譯靜態網站至 dist/
+```
+
+---
+
 ## 日常維護：新增作品速查
 
 1. 將新照片放入對應分類原圖資料夾 `photo/<bags|pouches|tissue|seasonal>/`（未整理或暫退圖放 `photo/inbox/`，檔名一律**全小寫、無空白與中文**）。
-2. 執行增量壓縮腳本（自動轉正 EXIF 並輸出至 `assets/images/works/`）：
+2. 執行增量壓縮腳本（自動轉正 EXIF、偵測同名衝突並輸出至 `public/assets/images/works/`）：
    ```powershell
    python scripts/optimize_assets.py
    ```
-3. 在 `js/data/works.js` 新增作品物件（或併入既有系列卡的 `images` 陣列）。
-4. 執行資料與圖檔完整性健檢（GitHub Actions 亦會在 push / PR 自動執行）：
+3. 在 `src/data/works.js` 新增作品物件（或併入既有系列卡的 `images` 陣列）。
+4. 執行資料健檢與編譯驗證（GitHub Actions 亦會在 push / PR 自動執行）：
    ```powershell
    python scripts/validate_works.py
+   npm run build
    ```
 
-> 完整的資料夾結構、資料欄位 Schema、容量上限與圖片規範，請統一查閱 [`structure.md`](structure.md)（不在此重複維護，避免文件漂移）。
+> 完整的資料夾結構、資料欄位 Schema、容量上限與圖片規範，請統一查閱 [`structure.md`](structure.md)。
 
 ---
 

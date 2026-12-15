@@ -5,9 +5,13 @@
 
 ---
 
-## 2026-12-15 — A11y 焦點與空狀態修補、OG 絕對路徑補齊與五檔文件分工去重
+## 2026-12-15 — 升級 Astro 多頁共用架構、A11y 修補、OG 絕對路徑與五檔文件去重
 
-1. **作品集與燈箱無障礙（A11y）與互動修補（commit `d0e97aa`）**：
+1. **升級 Astro 靜態優先架構（分支 `feat/migrate-astro`，原純靜態基準封存於 tag `v1.0.0-static`）**：
+   - 導入 Astro 5，抽離共用版型 `BaseLayout.astro`、`SiteHeader.astro`、`SiteFooter.astro` 與 `Lightbox.astro`，所有靜態資源透過 `withBase()` 同時相容本機（`/`）、GitHub Pages（`/fengwei-handmade/`）與未來 Cloudflare Pages（`/`）。
+   - 將樣式、資料、腳本與圖片完整遷移至 `src/` 與 `public/assets/`；更新 `optimize_assets.py`（加入同名衝突防呆）與 `validate_works.py`（補檢 `shortDesc` / `detailDesc`）。
+   - 新增 `.github/workflows/deploy.yml`（自動編譯並部署至 GitHub Pages）與升級 `validate.yml`（資料健檢＋Astro build 雙重驗證）。
+2. **作品集與燈箱無障礙（A11y）與互動修補（commit `d0e97aa`）**：
    - `gallery.js` 補齊分類按鈕、「換一批精選」與清除 `#標籤` 重繪後的鍵盤焦點還原；新增失效 `?tag=` 或零結果時的 `.works-empty` 空狀態提示卡與「回到精選作品」按鈕。
    - 修正關閉燈箱觸發 `popstate` 時無謂重繪網格導致原卡片焦點遺失的問題（分類與標籤未變時保留既有 DOM）。
    - `lightbox.js` 補齊開啟移入焦點（`#lbClose`）、`Tab` / `Shift+Tab` Focus Trap、關閉還原焦點回原卡片與 `aria-hidden` 狀態同步。
