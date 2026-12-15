@@ -26,13 +26,14 @@ PS_OPTIMIZE_SCRIPT = r"""
 Add-Type -AssemblyName PresentationCore
 Add-Type -AssemblyName System.Drawing
 
-$photoDir = $env:FW_PHOTO_DIR
-$heroDir  = $env:FW_HERO_DIR
-$worksDir = $env:FW_WORKS_DIR
-$brandDir = $env:FW_BRAND_DIR
-$forceAll = ($env:FW_FORCE -eq '1')
+$photoDir   = $env:FW_PHOTO_DIR
+$heroDir    = $env:FW_HERO_DIR
+$worksDir   = $env:FW_WORKS_DIR
+$fabricsDir = $env:FW_FABRICS_DIR
+$brandDir   = $env:FW_BRAND_DIR
+$forceAll   = ($env:FW_FORCE -eq '1')
 
-New-Item -ItemType Directory -Force -Path $heroDir, $worksDir, $brandDir | Out-Null
+New-Item -ItemType Directory -Force -Path $heroDir, $worksDir, $fabricsDir, $brandDir | Out-Null
 
 function Test-NeedsUpdate {
     param([string]$SrcPath, [string]$DstPath)
@@ -263,7 +264,7 @@ foreach ($f in $files) {
     if ($f.Extension -notmatch '^\.(jpg|jpeg|png|webp)$') { continue }
     $relPath = $f.FullName.Substring($photoDir.Length).TrimStart('\', '/')
     $topFolder = ($relPath -split '[\\/]')[0].ToLower()
-    if (($topFolder -eq '_brand') -or ($heroSet -contains $f.Name.ToLower())) { continue }
+    if (($topFolder -eq '_brand') -or ($topFolder -eq 'fabrics') -or ($heroSet -contains $f.Name.ToLower())) { continue }
     $cleanName = [System.IO.Path]::GetFileNameWithoutExtension($f.Name).ToLower() + '.jpg'
     if ($seenWorkNames.ContainsKey($cleanName)) {
         $conflicts.Add("同名衝突 [$cleanName]: $($seenWorkNames[$cleanName]) 與 $relPath")
@@ -299,6 +300,14 @@ foreach ($f in $files) {
             } else {
                 $skipped++
             }
+        } elseif ($topFolder -eq 'fabrics') {
+            $dstPath = Join-Path $fabricsDir $cleanName
+            if (Test-NeedsUpdate -SrcPath $f.FullName -DstPath $dstPath) {
+                Save-OptimizedJpeg -SrcPath $f.FullName -DstPath $dstPath -MaxDim 1400 -Quality 86
+                $processed++
+            } else {
+                $skipped++
+            }
         } else {
             $dstPath = Join-Path $worksDir $cleanName
             if (Test-NeedsUpdate -SrcPath $f.FullName -DstPath $dstPath) {
@@ -325,6 +334,7 @@ def main() -> None:
     env["FW_PHOTO_DIR"] = str(photo_dir)
     env["FW_HERO_DIR"] = str(root / "public" / "assets" / "images" / "hero")
     env["FW_WORKS_DIR"] = str(root / "public" / "assets" / "images" / "works")
+    env["FW_FABRICS_DIR"] = str(root / "public" / "assets" / "images" / "fabrics")
     env["FW_BRAND_DIR"] = str(root / "public" / "assets" / "brand")
     env["FW_FORCE"] = "1" if "--force" in sys.argv[1:] else "0"
 

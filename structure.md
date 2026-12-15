@@ -20,8 +20,8 @@ Fengwei/
 │   ├── components/
 │   │   ├── SiteHeader.astro      # 共用頂部導覽列與手機抽屜選單
 │   │   ├── SiteFooter.astro      # 共用頁尾（版權年份下限 2027）
-│   │   ├── AboutSection.astro    # 首頁品牌理念區（日系手札圖文聯動切換＋縫線展開進場）
-│   │   ├── CustomSection.astro   # 首頁客製選布區（零照片橫向互動手縫線進度軸＋手機直向手風琴）
+│   │   ├── AboutSection.astro    # 首頁品牌理念區（方案 A1：捲動逐句點亮宣言＋不對稱雙景與日系直書）
+│   │   ├── CustomSection.astro   # 首頁客製選布區（方案 C1：Apple 式原布微距展示幕＋圓形布料色票切換）
 │   │   └── Lightbox.astro        # 共用作品大圖燈箱
 │   ├── pages/
 │   │   └── index.astro           # 首頁（Hero、About、Works、Custom、Workshop、Contact）
@@ -44,9 +44,10 @@ Fengwei/
 │       ├── brand/                # 去背原創 Logo、人像小圖示、OG 圖卡、Favicon（禁止以 AI 圖替換）
 │       └── images/
 │           ├── hero/             # 主視覺與品牌氛圍圖（長邊 1600px, JPEG q86）
+│           ├── fabrics/          # 客製選布原布近拍素材（長邊 1400px, JPEG q86，全小寫檔名）
 │           └── works/            # 作品展示圖（長邊 1200px, JPEG q86，全小寫檔名）
 ├── photo/                        # 原始高畫質素材庫（.gitignore 排除，不上傳 GitHub）
-│   ├── _brand/ | bags/ | pouches/ | tissue/ | seasonal/
+│   ├── _brand/ | fabrics/ | bags/ | pouches/ | tissue/ | seasonal/
 │   └── inbox/                    # 未上架／退回暫存區（optimize_assets.py 自動略過）
 ├── scripts/
 │   ├── optimize_assets.py        # Windows WIC 增量壓縮＋同名衝突防呆＋EXIF 轉正＋Logo 去背
@@ -70,9 +71,9 @@ Fengwei/
 |---|---|---|
 | `#siteHeader` | 頂部導覽列 | Sticky 導覽列；`≤ 760px` 切換為漢堡抽屜選單 `#mobileMenu`。 |
 | `.hero` | 品牌主視覺 | 左文案（原創手繪 Logo、Slogan、媽媽親筆四行詩句不可改斷行節奏）＋ 右側雜誌拼貼圖框。 |
-| `#about` | 品牌理念 | 獨立元件 `AboutSection.astro`；右側無框閱讀流 3 段理念與左側手札相框圖文聯動（支援滑鼠／點擊／鍵盤 Focus），底部橫跨置中襯線留白金句；捲動進場嚴守 `threshold: 0` 與 `prefers-reduced-motion`。 |
+| `#about` | 品牌理念 | 獨立元件 `AboutSection.astro`（方案 A1）；上半部捲動逐句點亮大字宣言，下半部不對稱雙景跨頁（戶外擺攤＋101 布旗）搭配日系直書短句與底部置中金句；嚴守 `threshold: 0` 與 `prefers-reduced-motion`。 |
 | `#works` | 精選布作作品一覽 | **詳見第 3 節**。⚠️ `#galleryGrid` **禁止**加 `.reveal`（避免容器過高導致 IntersectionObserver 永遠不觸發）。 |
-| `#custom` | 客製選布服務 | 獨立元件 `CustomSection.astro`；全寬零照片「互動手縫線進度軸」（SVG 縫線進度條＋暖紙感步驟焦點面板＋巨大襯線浮水印數字切換＋手機 `≤ 768px` 直向手風琴），底部預留「線上選布工坊（即將上線）」接口按鈕。 |
+| `#custom` | 客製選布服務 | 獨立元件 `CustomSection.astro`（方案 C1）；Apple 式互動原布微距展示幕（桌機游標微距賞紋＋6 顆圓形真實布料色票切換＋極簡一行三步節奏），底部預留「線上選布工坊（即將上線）」接口按鈕。 |
 | `#workshop` | 手作教學與研習邀約 | 三大特色卡＋邀約橫幅；未來可擴充研習花絮照。 |
 | `#contact` | 聯絡與賣場 | Instagram (`@fengwei36`) 與 Pinkoi 設計館雙主軸卡片。 |
 | `footer` | 頁尾 | 版權年份下限寫死為 **`2027`** 起跳（`Math.max(2027, new Date().getFullYear())`）。 |
