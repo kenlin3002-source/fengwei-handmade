@@ -1,6 +1,8 @@
 # 鳳尾手作（Fengwei Handmade）— 專案技術與品牌手冊 (`project.md`)
 
-> 本文件為專案的 **Single Source of Truth（唯一真實來源）**，供開發者與 AI 協作時快速載入脈絡，涵蓋品牌規範、系統架構、ADR（架構決策紀錄）、已知地雷、優化待辦與長期路線圖。
+> 本文件專責記錄**品牌核心紅線、Design Tokens、技術決策（ADR）與已知地雷**。  
+> - 全站檔案樹與寫死結構規則請見 [`structure.md`](structure.md)  
+> - 已拍板施工清單請見 [`todo.md`](todo.md) ｜ 遠期藍圖請見 [`long-term-path.md`](long-term-path.md) ｜ 施工紀錄請見 [`changelog.md`](changelog.md) ｜ 文件分工規範請見 [`GEMINI.md`](GEMINI.md)
 
 ---
 
@@ -11,7 +13,7 @@
 - **本機專案路徑**：`D:\vibecoding\Fengwei`
 - **GitHub Repository**：`https://github.com/kenlin3002-source/fengwei-handmade`（`main` 分支，Public）
 - **正式上線網址（GitHub Pages）**：`https://kenlin3002-source.github.io/fengwei-handmade/`
-- **關聯專案**：`D:\vibecoding\HANDCLASS`（2026/12/14 臺北市立忠孝國中英語科增能研習之課前選樣 Web App，GAS + Google Sheets）。研習結束後可將活動花絮與作品照片整合至本網站 `#workshop` 區塊。
+- **關聯專案**：`D:\vibecoding\HANDCLASS`（2026/12/14 臺北市立忠孝國中英語科增能研習之課前選樣 Web App，GAS + Google Sheets）。
 
 ---
 
@@ -64,49 +66,10 @@
 
 ---
 
-## 5. 系統架構與檔案職責
+## 5. 系統架構原則
 
-採用 **Zero-Build 純靜態模組化架構**，以 `<script defer>` 依序載入並掛載於 `window.Fengwei` 命名空間，確保在 `file://`、VS Code Live Server 與 GitHub Pages 皆可零設定運行：
-
-```text
-Fengwei/
-├── index.html                  # 主頁結構（Hero、理念、精選作品、客製選布、研習、聯絡、Footer、LightBox）
-├── css/
-│   ├── tokens.css              # Design Tokens（色票、間距、字級、圓角）
-│   ├── base.css                # CSS Reset、基礎排版、按鈕與共用元件
-│   └── sections.css            # 各區塊版面、Grid、LightBox、RWD 斷點
-├── js/
-│   ├── data/
-│   │   ├── siteConfig.js       # 品牌設定、外部連結、分類定義 (categories)、featuredLimit (12) 與 categoryLimit (18)
-│   │   └── works.js            # 作品資料庫（image / images、featured、選填 thumbPosition、收斂後零單一標籤）
-│   ├── components/
-│   │   ├── gallery.js          # 精選均衡避重抽樣、分類上限、多圖 Hover 預覽、#標籤篩選與 URL Deep Linking
-│   │   ├── lightbox.js         # 固定畫框燈箱、多圖縮圖列、跨作品銜接、1.85× 細節放大、手機跟手滑動與背景預載
-│   │   └── navigation.js       # Sticky Header、手機抽屜選單、IntersectionObserver 淡入
-│   └── main.js                 # 入口初始化與版權年份下限邏輯
-├── assets/
-│   ├── brand/                  # logo-transparent.png, logo-portrait.png, logo-card.png, favicon.png
-│   ├── images/hero/            # 主視覺圖（最大邊 1600px, JPEG q86）
-│   └── images/works/           # 作品圖（最大邊 1200px, JPEG q86）
-├── photo/                      # 原始未壓縮照片庫（.gitignore 排除，不上傳 GitHub）
-│   ├── _brand/                 # Logo 與主視覺原圖
-│   ├── bags/                   # 包袋提袋原圖
-│   ├── pouches/                # 日常布小物原圖
-│   ├── tissue/                 # 面紙套系列原圖
-│   ├── seasonal/               # 季節特色原圖
-│   └── inbox/                  # 尚未整理／暫退收件匣（optimize_assets.py 自動略過）
-├── scripts/
-│   ├── optimize_assets.py      # 遞迴增量壓縮（mtime 比對，--force 可全量重壓）與 EXIF 自動轉正腳本
-│   └── validate_works.py       # Zero-Dependency 作品資料、圖檔大小寫、解析度與單一標籤健檢腳本
-├── .github/workflows/
-│   └── validate.yml            # GitHub Actions 自動執行 validate_works.py
-├── project.md                  # 本技術與品牌總手冊（大方向與長期規劃）
-├── structure.md                # 全站架構導航與寫死結構規則手冊（跨對話接續規範）
-├── changelog.md                # 階段性開發變更紀錄（由使用者指示於階段收尾時追加）
-├── GEMINI.md                   # 專案工作區 AI 協作與手冊分工規則
-├── .gitignore
-└── README.md
-```
+- 採用 **Zero-Build 純靜態模組化架構**，以 `<script defer>` 依序載入並掛載於 `window.Fengwei` 命名空間，確保在 `file://`、VS Code Live Server 與 GitHub Pages 皆可零設定運行。
+- 完整的全站目錄結構、各功能區寫死規則、資料 Schema 與圖片／健檢 SOP，統一維護於 [`structure.md`](structure.md)（不在此重複維護）。
 
 ---
 
@@ -128,55 +91,3 @@ Fengwei/
    - Windows 檔案系統不區分大小寫，本機測試 `FlowerBag.jpg` 與 `flowerbag.jpg` 皆可讀取；但 GitHub Pages 運行於 Linux，**嚴格區分大小寫**。所有圖片檔名與 `works.js` 路徑必須**全小寫且完全一致**。
 3. **PowerShell 5.1 語法限制**：
    - 本機終端機為 Windows PowerShell 5.1，不支援 `&&` / `||` 串接指令，應使用 `;` 並檢查 `$LASTEXITCODE`。
-
----
-
-## 7. 技術債與架構優化清單
-
-| 優先級 | 狀態 | 項目 | 說明與實作方式 |
-|---|---|---|---|
-| **P0** | ✅ 已實作 | **消除 `categoryLabel` 資料冗餘** | `siteConfig.js` 提供 `getCategoryLabel()`（`Map` 快取查詢），`works.js` 僅維護 `category` ID，由 `gallery.js` 與 `lightbox.js` 動態取得顯示名稱。 |
-| **P0** | ✅ 已實作 | **修復卡片 DOM 巢狀互動結構（A11y）與 XSS 防護** | `gallery.js` 全面改用 `createElement` + `textContent` 安全渲染；卡片點擊使用 `<h3 class="work-title"><button class="work-card-trigger">` 搭配 CSS stretched-link（`::after`），與 `z-index: 2` 的 `#tag` 按鈕完全分離。 |
-| **P1** | ✅ 已實作 | **URL Query State 同步（Deep Linking）** | 整合 `URLSearchParams`（`?cat=`、`?tag=`、`?work=`）與 `popstate` 監聽，支援直接分享篩選／作品連結，並支援手機按返回鍵關閉燈箱。 |
-| **P1** | ✅ 已實作 | **GitHub Actions 靜態資料驗證 CI** | 建立 `scripts/validate_works.py` 與 `.github/workflows/validate.yml`，於每次 push / PR 自動檢查 `id` 唯一性、分類合法性、圖檔大小寫完全比對、分類上限 `≤ 18`、精選圖 `≥ 900px` 與單一標籤提示。 |
-| **P2** | ✅ 增量已實作 | **`optimize_assets.py` 增量壓縮與 WebP 支援** | 已實作 `LastWriteTimeUtc` 增量壓縮跳過未變動原圖（支援 `--force` 全量重壓）；未來可視需要再評估同步輸出 `.webp`。 |
-| **P2** | ✅ 已實作 | **燈箱預設空 `src` 處理** | `#lbImage` 預設與關閉時改用 `1×1` 透明 SVG Data URI，避免空 `src=""` 觸發多餘請求。 |
-
----
-
-## 8. 未來擴充方向（Roadmap - 暫緩實作）
-
-- **現階段目標**：先將純靜態前台（作品展示、布料選擇區等核心體驗）打磨至 **80%～90%** 完成度，維持 Zero-Build 純靜態架構，**目前不引入任何後端或外部資料庫**。
-- **遠期可能性**：待前台穩定且未來作品／布料數量大幅增加後，可能會評估導入外部資料源與後台管理機制，用來動態管理商品圖文、多張細節對照圖與布料庫存狀態。候選方案為：
-  - **方案 A**：Google Sheets + Google Apps Script（延續零成本表單與試算表生態）
-  - **方案 B**：Supabase + 獨立 `admin.html` 管理頁（支援結構化關聯資料、圖片 Storage 與即時更新）
-- **設計原則（Decoupling Data & View）**：撰寫前台資料讀取邏輯（如 `works.js` 與未來的布料資料層）時，保持「**資料結構與 DOM 渲染分離**」的模組化設計（例如 `gallery.js` 透過 `getAllWorks()` / `setWorks()` 抽象資料存取層），確保未來從本地靜態資料切換為非同步 API（`fetch`）讀取外部資料庫時，能以最小改動無痛銜接。
-
----
-
-## 9. 長期升級路線圖（功能階段規劃）
-
-### Phase 1 — 作品擴充與相簿體驗升級（12 月中～1 月初）
-- **✅ 「精選布作作品一覽」全區架構定案（2026-12-11 完成）**：完成精選 12 件均衡避重隨機策展、分類上限 18 件、零單一標籤收斂、多圖 Hover 預覽、`thumbPosition` 焦點支援、固定畫框暖色燈箱（含縮圖列／細節放大／跨作品導覽／手機跟手滑動）、增量壓縮與 CI 健檢；後續只需陸續補充各分類作品內容即可。
-- **✅ 單件作品多角度輪播（2026-12-10 已實作）**：已擴充 `works.js` schema 支援 `images: [...]` 陣列（同時向後相容單張 `image`），同一件作品的細節照或同主題系列可合併為單張代表卡並在燈箱內切換檢視。
-- **12/14 研習成果**：活動結束後將忠孝國中研習現場照與成果作品補充至 `#workshop` 區塊。
-- *(已評估暫緩)* **熱門 `#標籤` 快捷列**：因頂部已有分類篩選列，避免過度複雜化，改以「全站零單一標籤收斂」取代。
-
-### Phase 2 — 品牌差異化核心功能（1 月寒假）
-- **數位「小物選布區」布花圖鑑（`js/data/fabrics.js`）**：
-  - 建立布料資料庫（花色圖、材質、庫存狀態：`available` / `low` / `soldout`）。
-  - 客製互動器：讓訪客勾選「想要的包款 ＋ 喜愛的布花」，一鍵產生並複製格式化詢價訊息，直接貼上 IG 私訊婉碧老師，大幅降低來回溝通成本。
-- **媽媽的攝影小札（光影日常）**：獨立輕量專區展示媽媽的日常自然攝影與創作隨筆，完整體現「布作 × 攝影」品牌靈魂。
-
-### Phase 3 — 互動與自動化串接（1 月底～2 月）
-- **客製詢問／研習邀約表單**：延續 `HANDCLASS` 零維護費架構，前端靜態表單透過 `fetch` 串接 Google Apps Script Web App，自動寫入 Google 試算表並觸發 Email 通知。
-- **研習選樣模板化**：將 `HANDCLASS` 抽離為可快速複製設定的通用研習選樣模板。
-
-### Phase 4 — 品牌門面進階打磨（選配）
-- 綁定專屬網域（Custom Domain）至 GitHub Pages、新增 LINE 官方連結（於 `siteConfig.js` 擴充）、製作實體市集／研習立牌用 QR Code 小卡。
-
----
-
-## 10. 結構演進與變更紀錄（Changelog）
-
-為避免本總手冊隨時間過度膨脹，所有階段性開發與結構變更紀錄已獨立收錄於 [`changelog.md`](changelog.md)。

@@ -1,7 +1,7 @@
 # 鳳尾手作｜全站架構導航與結構規則手冊 (`structure.md`)
 
-> 本文件專寫全站各功能區的**「寫死結構規則、檔案導航、資料 Schema、互動規範與變更時間紀錄」**，供不同對話窗與日後擴充無縫接續、不誤改既定規則或踩到地雷。
-> - **大方向、品牌紅線與長期路線圖**請見 [`project.md`](project.md)。
+> 本文件專寫全站各功能區的**「寫死結構規則、唯一檔案導航、資料 Schema、互動規範與圖片／健檢 SOP」**，供不同對話窗與日後擴充無縫接續、不誤改既定規則或踩到地雷。
+> - **品牌靈魂與技術憲法**請見 [`project.md`](project.md)；**網狀施工待辦**請見 [`todo.md`](todo.md)；**遠期藍圖**請見 [`long-term-path.md`](long-term-path.md)；**施工紀錄**請見 [`changelog.md`](changelog.md)。
 > - **更新原則**：僅在修改「寫死的結構規則」或使用者明確指示時更新本檔；日常換圖、改字、微調顏色不需異動（見 [`GEMINI.md`](GEMINI.md)）。
 
 ---
@@ -39,10 +39,12 @@ Fengwei/
 │   └── validate_works.py         # Zero-Dependency 資料與圖檔完整性健檢腳本
 ├── .github/workflows/
 │   └── validate.yml              # Push / PR 自動執行 validate_works.py
-├── structure.md                  # 本文件（全站結構導航與硬規則）
-├── project.md                    # 品牌與長期規劃總手冊
-├── changelog.md                  # 階段性開發變更紀錄
-└── GEMINI.md                     # 工作區 AI 協作規則
+├── structure.md                  # 本文件（網站建築藍圖與寫死結構規則）
+├── project.md                    # 品牌靈魂與技術憲法（紅線、Design Tokens、ADR、已知地雷）
+├── todo.md                       # 網狀施工待辦（已拍板可開工清單，完成畫掉保留）
+├── long-term-path.md             # 遠期藍圖與方向討論區（未定案構想與長期路線）
+├── changelog.md                  # 施工紀錄（階段性開發變更紀錄）
+└── GEMINI.md                     # 工作區 AI 協作與五檔手冊分工規則
 ```
 
 ---
@@ -60,8 +62,9 @@ Fengwei/
 | `#contact` | 聯絡與賣場 | Instagram (`@fengwei36`) 與 Pinkoi 設計館雙主軸卡片。 |
 | `footer` | 頁尾 | 版權年份下限寫死為 **`2027`** 起跳（`Math.max(2027, new Date().getFullYear())`）。 |
 
-- **Scroll Reveal 全站防呆**：`navigation.js` 的 `IntersectionObserver` 維持 `{ threshold: 0, rootMargin: '0px 0px -10px 0px' }`，確保矮螢幕與手機橫向正常顯示。
-- **Deep Linking 狀態同步**：支援 `?cat=`、`?tag=`、`?work=` 與瀏覽器 `popstate` 返回鍵（舊版 `?cat=all` 自動相容映射至 `featured`）。
+- **Scroll Reveal 全站防呆**：`navigation.js` 的 `IntersectionObserver` 維持 `{ threshold: 0, rootMargin: '0px 0px -10px 0px' }`，確保矮螢幕與手機橫向正常顯示；`@media (prefers-reduced-motion: reduce)` 同步關閉平滑捲動與進場動畫。
+- **Deep Linking 狀態同步**：支援 `?cat=`、`?tag=`、`?work=` 與瀏覽器 `popstate` 返回鍵（舊版 `?cat=all` 自動相容映射至 `featured`）；`popstate` 若分類與標籤未變（僅關閉燈箱），不重繪 `#galleryGrid` 以避免焦點遺失。
+- **SEO 與社群分享 Meta**：`index.html` 維持完整絕對網址的 `canonical`、`og:url`、`og:image` 與 `twitter:card`。
 
 ---
 
@@ -88,7 +91,8 @@ Fengwei/
   - 必填：`id`（唯一）、`title`、`category`、`image`、`shortDesc`、`detailDesc`、`tags`
   - 選填：`featured`（`boolean`）、`images`（多圖陣列，首張即主圖）、`thumbPosition`（CSS `object-position`，如 `'center 25%'`，用於微調非正方圖在 `1:1` 縮圖的裁切焦點）
 - **多圖系列卡 Hover 預覽**：具多圖的卡片會加上 `.has-multi` 並渲染 `.work-thumb-secondary`；僅在桌機（`@media (hover: hover) and (pointer: fine)`）懸停時淡入顯示第 2 張花色，觸控裝置維持單圖不干擾捲動。
-- **標籤收斂原則**：`#標籤` 應維持**零單一標籤**（每顆標籤至少涵蓋 ≥ 2 件作品），歸納於既有高頻主題／品項／工藝標籤下。
+- **標籤收斂與空狀態原則**：`#標籤` 應維持**零單一標籤**（每顆標籤至少涵蓋 ≥ 2 件作品），歸納於既有高頻主題／品項／工藝標籤下。若篩選結果為 0 筆（例如失效的 `?tag=` 連結），渲染 `.works-empty` 提示卡與「回到精選作品」按鈕。
+- **鍵盤焦點維持（A11y）**：切換分類、點擊「換一批精選」或清除標籤重繪 DOM 後，須自動將焦點還原至對應控制按鈕，避免焦點掉回 `body`。
 
 ### 3.4 第二階燈箱規範（`js/components/lightbox.js`）
 1. **固定畫框尺寸（0px 跳動）**：
@@ -100,6 +104,9 @@ Fengwei/
 3. **細節放大、背景預載與手機滑動手感**：
    - 點擊主圖或 `#lbZoom` 切換 `1.85×` 放大檢視（桌機滑鼠移動跟隨焦點，切圖／關閉自動還原）。
    - 開啟與切圖時自動預載相鄰照片；手機左右滑動具跟手微位移與淡出回饋（放大狀態下停用滑動切換）。
+4. **無障礙焦點管理（A11y）**：
+   - 開啟時將 `aria-hidden` 設為 `"false"` 並移入焦點至 `#lbClose`；`Tab` / `Shift+Tab` 啟用 Focus Trap 鎖定於燈箱內循環。
+   - 關閉時設回 `aria-hidden="true"`，並將焦點還原回原本觸發的作品卡片按鈕（點燈箱內 `#標籤` 導向篩選時除外）。
 
 ---
 
@@ -126,8 +133,4 @@ Fengwei/
    ```
    檢查項目：ID 唯一性、分類合法性、圖檔存在且大小寫完全一致、各分類 `≤ 18`、精選主圖 `≥ 900px`、是否出現單一標籤。
 
----
-
-## 6. 結構規則變更紀錄（Changelog）
-
-- **2026-12-11**：將 `GALLERY_STRUCTURE.md` 升級為全站共用的 `structure.md`；定案精選 12 件分類均衡避重隨機抽樣、分類上限 18 件、`thumbPosition` 欄位、多圖 Hover 預覽、零單一標籤規範、燈箱固定畫框＋暖米灰底色＋縮圖列＋1.85× 細節放大＋手機跟手滑動、增量壓縮與 `validate_works.py` CI 健檢。
+> 各階段施工與結構演進紀錄統一維護於 [`changelog.md`](changelog.md)。

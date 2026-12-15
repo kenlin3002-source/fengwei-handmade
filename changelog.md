@@ -1,8 +1,22 @@
 # 鳳尾手作（Fengwei Handmade）— 開發變更紀錄 (`changelog.md`)
 
 > 本文件專門記錄網站各階段的**結構演進、功能上線與重要修正紀錄**（最新日期在最上方）。  
-> - 大方向與長期規劃請見 [`project.md`](project.md)  
-> - 全站寫死結構規則與導航請見 [`structure.md`](structure.md)
+> - 品牌憲法請見 [`project.md`](project.md) ｜ 寫死結構規則請見 [`structure.md`](structure.md) ｜ 已拍板待辦請見 [`todo.md`](todo.md) ｜ 遠期藍圖請見 [`long-term-path.md`](long-term-path.md)
+
+---
+
+## 2026-12-15 — A11y 焦點與空狀態修補、OG 絕對路徑補齊與五檔文件分工去重
+
+1. **作品集與燈箱無障礙（A11y）與互動修補（commit `d0e97aa`）**：
+   - `gallery.js` 補齊分類按鈕、「換一批精選」與清除 `#標籤` 重繪後的鍵盤焦點還原；新增失效 `?tag=` 或零結果時的 `.works-empty` 空狀態提示卡與「回到精選作品」按鈕。
+   - 修正關閉燈箱觸發 `popstate` 時無謂重繪網格導致原卡片焦點遺失的問題（分類與標籤未變時保留既有 DOM）。
+   - `lightbox.js` 補齊開啟移入焦點（`#lbClose`）、`Tab` / `Shift+Tab` Focus Trap、關閉還原焦點回原卡片與 `aria-hidden` 狀態同步。
+   - `base.css` 與 `sections.css` 移除未使用的 `.nav-links a.is-active` 死程式碼，並讓 `scroll-behavior` 與標籤捲動遵循 `prefers-reduced-motion`。
+2. **社群分享 Meta 與 SEO 補齊**：
+   - `index.html` 將 `og:image` 改為完整 GitHub Pages 絕對網址，並補齊 `canonical`、`og:url`、`og:site_name`、`og:locale`、`og:image:alt` 與 `twitter:card` 系列標籤。
+3. **五檔手冊正式分工與全面去重瘦身**：
+   - 確立五檔分工（`project.md` / `structure.md` / `todo.md` / `long-term-path.md` / `changelog.md`）與 `GEMINI.md` 寫入規則。
+   - 消除跨檔重複內容：檔案樹統一僅維護於 `structure.md`、五檔分工表僅維護於 `GEMINI.md`、施工紀錄僅維護於 `changelog.md`、`project.md` 移除重複檔案樹與已完工舊技術債表，並全面更新過時的 `README.md`。
 
 ---
 
