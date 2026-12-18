@@ -38,12 +38,12 @@ npm run build     # 編譯靜態網站至 dist/
 
 ---
 
-## 專案文件導覽（五檔分工）
+## 專案文件導覽（4 常駐核心檔＋分支接力檔）
 
 | 檔案 | 職責定位 |
 |---|---|
 | [`project.md`](project.md) | 品牌靈魂與技術憲法（品牌紅線、Design Tokens、ADR 與已知地雷） |
 | [`structure.md`](structure.md) | 網站建築藍圖（唯一檔案樹、寫死結構規則、資料 Schema 與 SOP） |
-| [`todo.md`](todo.md) | 網狀施工待辦（已拍板定案的分支施工清單，完成畫線保留紀錄） |
 | [`long-term-path.md`](long-term-path.md) | 遠期藍圖與方向討論區（未定案構想、商業標竿與長期架構演進） |
-| [`changelog.md`](changelog.md) | 施工紀錄（各階段功能上線與重要修正紀錄，最新置頂） |
+| [`log.md`](log.md) | 施工待辦與開發紀錄（上半部已拍板待辦完成畫線、下半部施工紀錄最新置頂） |
+| [`GEMINI.md`](GEMINI.md) | 文件憲法與協作規則（含長期分支臨時接力檔 `HANDOFF.md` 讀寫與歸檔 SOP） |

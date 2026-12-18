@@ -2,7 +2,7 @@
 
 > 本文件專責記錄**品牌核心紅線、Design Tokens、技術決策（ADR）與已知地雷**。  
 > - 全站檔案樹與寫死結構規則請見 [`structure.md`](structure.md)  
-> - 已拍板施工清單請見 [`todo.md`](todo.md) ｜ 遠期藍圖請見 [`long-term-path.md`](long-term-path.md) ｜ 施工紀錄請見 [`changelog.md`](changelog.md) ｜ 文件分工規範請見 [`GEMINI.md`](GEMINI.md)
+> - 施工待辦與開發紀錄請見 [`log.md`](log.md) ｜ 遠期藍圖請見 [`long-term-path.md`](long-term-path.md) ｜ 文件架構與協作規範請見 [`GEMINI.md`](GEMINI.md)
 
 ---
 

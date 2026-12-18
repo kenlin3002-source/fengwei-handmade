@@ -1,0 +1,138 @@
+# 鳳尾手作（Fengwei Handmade）— 施工待辦與開發紀錄 (`log.md`)
+
+> **定位**：合併原 `todo.md` 與 `changelog.md` 的唯一執行紀錄檔（上半部為「**已拍板施工待辦**」、下半部為「**階段施工紀錄**」）。
+> - **嚴格拍板原則**：上半部待辦**只收錄使用者明確拍板定案的事項**；完成時以 `- [x] ~~項目名稱~~` 畫刪除線保留軌跡，**絕不刪除**。
+> - **紀錄順序**：下半部施工紀錄採**最新日期置頂**；階段收尾或長期分支合併時統一整理追加。
+> - 品牌憲法請見 [`project.md`](project.md) ｜ 寫死結構請見 [`structure.md`](structure.md) ｜ 遠期構想請見 [`long-term-path.md`](long-term-path.md) ｜ 協作規範請見 [`GEMINI.md`](GEMINI.md)。
+
+---
+
+# Part 1｜網狀施工待辦（已拍板可開工清單）
+
+## 長期主幹總覽（從近到遠）
+
+```text
+鳳尾手作（Fengwei Handmade）
+├── 1. 首頁（src/pages/index.astro）── 持續完整升級至 v1.0.0 封版
+│   ├── 精選布作作品一覽（結構／燈箱已定案，持續補照）
+│   ├── 首頁轉換細節與視覺修飾（複製詢價句／OG 卡／去簡報感／分頁入口）
+│   └── 研習與日常文案補完
+├── 2. 獨立核心分頁（基於 Astro 共用版型）
+│   ├── 選布工坊（src/pages/fabrics.astro）── 支援獨立客訂選布（細節待補）
+│   ├── 當季與完整產品頁（src/pages/products.astro）（細節待補）
+│   └── 跨頁搭配與清單匯出 ── 當季產品＋選布挑好可下載（細節待補）
+└── 3. 管理後台（admin）
+    └── 主要服務選布與當季產品（核心分頁完成後展開，細節待補）
+```
+
+## 分支 1：首頁（`src/pages/index.astro`）
+
+### 1.1 精選布作作品一覽（`#works`）
+- **結構與策展**
+  - [x] ~~精選上限 12 件（分類均衡避重隨機抽樣）與分類上限 18 件~~
+  - [x] ~~多圖系列卡合併、桌機 Hover 預覽第 2 張、`thumbPosition` 焦點微調~~
+  - [x] ~~全站零單一標籤收斂（18 顆高頻標籤）與 URL Deep Linking（`?cat=` / `?tag=` / `?work=`）~~
+  - [x] ~~圖片增量壓縮腳本（`optimize_assets.py`）與 GitHub Actions 資料健檢（`validate_works.py`）~~
+  - [x] ~~A11y 焦點與互動修補（分類／換批焦點恢復、無效 `#標籤` 空狀態提示、燈箱 Focus Trap 與關閉還原焦點、`prefers-reduced-motion` 捲動遵循）~~
+- **燈箱（`#workLightbox`）**
+  - [x] ~~固定畫框 0px 跳動、暖米灰底色、多圖縮圖列、首尾張跨作品銜接~~
+  - [x] ~~1.85× 細節放大、背景圖片預載、手機跟手滑動回饋~~
+  - [ ] 新增「一鍵複製詢價句」副按鈕（點擊自動複製作品詢問句，降低私訊門檻）
+- **完成照片（持續補圖）**
+  - [x] ~~汰換低解析度舊圖並退回 `photo/inbox/`~~
+  - [ ] 持續從 `photo/inbox/` 補充高畫質新照至 `pouches`（日常布小物）
+  - [ ] 持續補充高畫質新照至 `tissue`（面紙套）
+
+### 1.2 首頁轉換細節與視覺修飾（封版前收尾）
+- **分享與導流**
+  - [x] ~~補齊 Open Graph Meta Tags（`og:title`、`og:description`、`og:image`），確保 LINE／IG 轉傳呈現完整圖文卡片~~
+  - [ ] 在導覽列（`nav`）與作品集下方預留通往獨立分頁的質感入口按鈕
+- **去簡報感視覺微調**
+  - [x] ~~優化「從熱愛出發的針線時光」等區塊排版（打破方正條列感、增加雜誌錯落呼吸感與輕量微動態，嚴守 Scroll Reveal 高度防呆）~~
+
+### 1.3 研習與日常內容補完（`#workshop` / 文案）
+- [ ] 整理 12/14 臺北市立忠孝國中研習活動花絮與成果作品照，補入 `#workshop`
+- [ ] 日常潤飾各區品牌文案（不碰程式碼結構）
+
+## 分支 2：獨立核心分頁（選布＋當季產品）
+
+### 2.1 選布工坊（`src/pages/fabrics.astro`）
+> 已拍板製作；須保留獨立選布體驗以支援媽媽的客訂需求（細節待動工前討論補齊）。
+- [ ] 動工前討論並定案選布頁互動規格、篩選條件與資料 Schema（`src/data/fabrics.js`）
+
+### 2.2 當季與完整產品頁（`src/pages/products.astro`）
+> 已拍板製作；收錄當季產品與完整常駐作品（細節待動工前討論補齊）。
+- [ ] 動工前討論並定案當季／完整產品頁版面與資料結構
+
+### 2.3 跨頁搭配與清單匯出
+> 已拍板方向：在當季產品挑好品項後可配合選布頁挑布，挑完可產出清單下載（細節待動工前討論補齊）。
+- [ ] 動工前討論並定案跨頁選物串接方式與下載格式
+
+## 分支 3：管理後台（`admin.html`）
+> 已拍板於「選布頁」與「當季產品頁」完成後啟動，主要服務這兩頁的日常維護（技術選型與細節待動工前討論補齊）。
+- [ ] 前兩頁穩定後，討論並拍板後台技術方案與資料層切換規格
+
+---
+
+# Part 2｜施工紀錄（最新日期置頂）
+
+## 2026-12-19 — 文件系統重構為「4 常駐核心檔＋分支接力檔 `HANDOFF.md`」
+
+1. **執行層文件合一（5 檔 → 4 檔）**：
+   - 將原 `todo.md` 與 `changelog.md` 合併為單一 [`log.md`](log.md)（上半部保留網狀施工待辦與刪除線軌跡、下半部維持最新日期置頂的施工紀錄），降低同步漏寫成本。
+2. **確立分支接力檔 `HANDOFF.md` 與分層讀取協定**：
+   - 重寫 [`GEMINI.md`](GEMINI.md)，依軟體工程 SSOT 與生命週期分離原則制定「4 常駐核心檔＋長期分支臨時 `HANDOFF.md`」協作憲法、分層讀取協定與合併前拆解歸檔 SOP，同步更新 `project.md`、`structure.md`、`long-term-path.md` 與 `README.md` 連結。
+
+---
+
+## 2026-12-15 — 首頁 `#about` / `#custom` 獨立 Astro 元件化、Astro 多頁架構升級與 A11y 修補
+
+1. **首頁 `#about` 與 `#custom` 抽離為獨立 Astro 元件（合併自 `about_custom_sections_refactor`，commit `dab6582`）**：
+   - 抽離 `src/components/AboutSection.astro` 與 `src/components/CustomSection.astro`（Scoped `<style>` 與獨立 `<script>`），新增品牌氛圍照 `public/assets/images/hero/photography-101.jpg` 並擴充 `scripts/optimize_assets.py` 自動將 `_brand/` 素材壓縮至 `hero/`。
+2. **升級 Astro 靜態優先架構（分支 `feat/migrate-astro`，原純靜態基準封存於 tag `v1.0.0-static`）**：
+   - 導入 Astro 5，抽離共用版型 `BaseLayout.astro`、`SiteHeader.astro`、`SiteFooter.astro` 與 `Lightbox.astro`，所有靜態資源透過 `withBase()` 同時相容本機（`/`）、GitHub Pages（`/fengwei-handmade/`）與未來 Cloudflare Pages（`/`）。
+   - 將樣式、資料、腳本與圖片完整遷移至 `src/` 與 `public/assets/`；更新 `optimize_assets.py`（加入同名衝突防呆）與 `validate_works.py`（補檢 `shortDesc` / `detailDesc`）。
+   - 新增 `.github/workflows/deploy.yml`（自動編譯並部署至 GitHub Pages）與升級 `validate.yml`（資料健檢＋Astro build 雙重驗證）。
+3. **作品集與燈箱無障礙（A11y）與互動修補（commit `d0e97aa`）**：
+   - `gallery.js` 補齊分類按鈕、「換一批精選」與清除 `#標籤` 重繪後的鍵盤焦點還原；新增失效 `?tag=` 或零結果時的 `.works-empty` 空狀態提示卡與「回到精選作品」按鈕。
+   - 修正關閉燈箱觸發 `popstate` 時無謂重繪網格導致原卡片焦點遺失的問題（分類與標籤未變時保留既有 DOM）。
+   - `lightbox.js` 補齊開啟移入焦點（`#lbClose`）、`Tab` / `Shift+Tab` Focus Trap、關閉還原焦點回原卡片與 `aria-hidden` 狀態同步。
+   - `base.css` 與 `sections.css` 移除未使用的 `.nav-links a.is-active` 死程式碼，並讓 `scroll-behavior` 與標籤捲動遵循 `prefers-reduced-motion`。
+4. **社群分享 Meta、SEO 補齊與文件去重瘦身**：
+   - 補齊完整絕對網址之 `canonical`、`og:url`、`og:image`、`og:site_name`、`og:locale`、`og:image:alt` 與 `twitter:card` 系列標籤。
+   - 消除跨檔重複內容並更新 `README.md`。
+
+---
+
+## 2026-12-11 — 「精選布作作品一覽」架構定案、燈箱全面升級、標籤收斂與手冊分工
+
+1. **作品區策展與第一階架構定案**：
+   - `siteConfig.js` 設定 `featuredLimit: 12`（桌機 3×4、手機 2×6 皆齊整）與 `categoryLimit: 18`（各分類持續補圖，暫不加「顯示更多」）。
+   - `gallery.js` 實作精選池分類均衡隨機抽樣（Round-Robin）＋ 換批避重機制（「換一批精選」優先抽出上一輪未出現作品），支援 `thumbPosition` 縮圖焦點微調與桌機多圖卡 Hover 預覽第 2 張。
+2. **第二階燈箱質感與互動全面升級**：
+   - 修正 `lightbox.js` 多圖系列卡受困無法按左／右切回上下件作品的 Bug，改為首尾張自動銜接上下件作品。
+   - 桌機鎖定 `min(560px, 86vh)`、手機鎖定 `clamp(275px, 44vh, 360px)` 消除跨比例切換跳動（0px jump）；改採暖米灰畫廊底色（`#F3EDE4`）、底部多圖縮圖列、1.85× 細節放大（`#lbZoom` 與點擊主圖，手機防重疊位移）、背景預載與手機跟手滑動微動畫。
+3. **素材畫質把關與全站標籤收斂**：
+   - 移除 3 張低解析度舊圖（`pancelbox.jpg`、`chrismastree.jpg`、`tissue-4-2.jpg`）並退回 `photo/inbox/`，全站 31 件作品／42 張展示圖均為高畫質。
+   - 全站 `#標籤` 由 37 個（含 20 個單一標籤）收斂為 **18 個高頻標籤（0 個單一標籤）**，每顆標籤皆可逛多件作品。
+4. **工程防呆與手冊分工定案**：
+   - `scripts/optimize_assets.py` 升級增量壓縮（支援 `--force`）；新增 `scripts/validate_works.py` 與 `.github/workflows/validate.yml` 自動健檢。
+   - 建立全站結構導航 [`structure.md`](structure.md) 與專案工作區規則 [`GEMINI.md`](GEMINI.md)。
+
+---
+
+## 2026-12-10 — 作品集策展架構升級、RWD 修復與季節特色擴充（commit `2fb6bd5`）
+
+1. **原始素材庫 (`photo/`) 分類管理與腳本升級**：
+   - 建立 `_brand/`、`bags/`、`pouches/`、`tissue/`、`seasonal/` 與未上架暫存區 `inbox/` 子資料夾。
+   - 升級 `scripts/optimize_assets.py` 為遞迴掃描各分類資料夾，並自動略過 `inbox/`。
+2. **「全部作品」改為「精選作品」策展上限機制**：
+   - `siteConfig.js` 將預設分類改為 `精選作品`（`featured`）並設定初始 `featuredLimit: 9`，`gallery.js` 亦保留舊版 `?cat=all` URL 相容映射。
+3. **多圖系列卡片與無拉條燈箱升級**：
+   - `works.js` 支援 `images: [...]` 多圖陣列，將「小魚牛奶盒面紙套」與其細節圖合併，並收斂多款聖誕樹為「聖誕掛飾・迷你聖誕樹」系列卡。
+   - `gallery.js` 卡片縮圖新增 `N 張照片` 提示標籤；`lightbox.js` 支援圖片內建圓點切換、計數器（`照片 X / Y`）、手機觸控左右滑動（Touch Swipe）及開啟/切換自動重設捲軸。
+   - `sections.css` 移除 `.lightbox-info` 內部垂直拉條並收斂手機版高度比例，僅於極限矮螢幕（`@media (max-height: 540px)`）啟用外層 `.lightbox` 捲動備援。
+4. **「關於鳳尾手作」跨裝置拼貼修復**：
+   - 修正 `.about-collage` 在窄螢幕因 `align-items: end` 造成的左側上方留白問題，手機版改採 `display: contents` 讓兩張照片等高並排、標語框滿版置底。
+5. **季節特色擴充**：
+   - 經 Instagram `@fengwei36` 挑選並匯入 10 張高畫質原圖至 `photo/seasonal/`，使「季節特色」擴充至 7 張代表卡（全站當時共 22 件作品、33 個資產檔案，桌機／手機全站結構驗證零錯誤）。

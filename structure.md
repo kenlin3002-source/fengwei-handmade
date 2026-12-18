@@ -1,7 +1,7 @@
 # 鳳尾手作｜全站架構導航與結構規則手冊 (`structure.md`)
 
 > 本文件專寫全站各功能區的**「寫死結構規則、唯一檔案導航、資料 Schema、互動規範與圖片／健檢 SOP」**，供不同對話窗與日後擴充無縫接續、不誤改既定規則或踩到地雷。
-> - **品牌靈魂與技術憲法**請見 [`project.md`](project.md)；**網狀施工待辦**請見 [`todo.md`](todo.md)；**遠期藍圖**請見 [`long-term-path.md`](long-term-path.md)；**施工紀錄**請見 [`changelog.md`](changelog.md)。
+> - **品牌靈魂與技術憲法**請見 [`project.md`](project.md)；**施工待辦與開發紀錄**請見 [`log.md`](log.md)；**遠期藍圖**請見 [`long-term-path.md`](long-term-path.md)。
 > - **更新原則**：僅在修改「寫死的結構規則」或使用者明確指示時更新本檔；日常換圖、改字、微調顏色不需異動（見 [`GEMINI.md`](GEMINI.md)）。
 
 ---
@@ -56,10 +56,9 @@ Fengwei/
 │   └── deploy.yml                # Push main 自動編譯 Astro 並部署至 GitHub Pages
 ├── structure.md                  # 本文件（網站建築藍圖與寫死結構規則）
 ├── project.md                    # 品牌靈魂與技術憲法（紅線、Design Tokens、ADR、已知地雷）
-├── todo.md                       # 網狀施工待辦（已拍板可開工清單，完成畫掉保留）
 ├── long-term-path.md             # 遠期藍圖與方向討論區（未定案構想與長期路線）
-├── changelog.md                  # 施工紀錄（階段性開發變更紀錄）
-└── GEMINI.md                     # 工作區 AI 協作與五檔手冊分工規則
+├── log.md                        # 施工待辦與開發紀錄（上半部待辦完成畫線、下半部最新紀錄置頂）
+└── GEMINI.md                     # 工作區 AI 協作與 4+1 文件架構規範（含長期分支 HANDOFF.md SOP）
 ```
 
 ---
@@ -149,4 +148,4 @@ Fengwei/
    ```
    檢查項目：ID 唯一性、分類合法性、`shortDesc` / `detailDesc` 必填、圖檔存在且大小寫完全一致、各分類 `≤ 18`、精選主圖 `≥ 900px`、單一標籤提示與靜態站編譯無誤。
 
-> 各階段施工與結構演進紀錄統一維護於 [`changelog.md`](changelog.md)。
+> 各階段施工待辦與開發演進紀錄統一維護於 [`log.md`](log.md)。
