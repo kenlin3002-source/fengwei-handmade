@@ -13,7 +13,7 @@
 ```text
 鳳尾手作（Fengwei Handmade）
 ├── 1. 首頁（src/pages/index.astro）── 少文字、重設計與互動的「實體展品式首頁」（v1.0.0 封版前升級）
-│   ├── #about / #custom 去簡報感破框重構（已完成 A1 + C1，暫存於 editorial_redesign_a1_c1）
+│   ├── #about / #custom 去簡報感破框重構（已完成 A1 + C1，暫存於 editorial_redesign）
 │   ├── 精選布作作品一覽（結構／燈箱已定案，持續補照）
 │   ├── #workshop 團體手作教學升級（最後一塊待去簡報感與補研習照）
 │   └── 導覽列／漢堡選單與各區塊「跨分頁對接按鈕」融合
