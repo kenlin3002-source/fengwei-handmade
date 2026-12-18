@@ -4,6 +4,8 @@ description: 鳳尾手作專案五檔手冊分工與讀寫規範
 
 # 鳳尾手作（Fengwei）專案規則
 
+> **[本分支施工提醒｜合併回 `main` 前請移除此行]** 目前位於長期改造分支 `editorial_redesign`，開工前請**優先閱讀根目錄的 [`WORKTREE_HANDOFF.md`](WORKTREE_HANDOFF.md)** 以銜接本分支設計品味、進度與待做項目；每次收尾更新該檔即可，待整輪滿意合併回 `main` 時再依檔內 SOP 拆解歸檔至 `structure.md` / `todo.md` / `changelog.md` 並刪除此臨時檔。
+
 本專案採**五檔文件分工**，各司其職、避免重複維護：
 
 | 檔案 | 定位 | 寫入時機 |
