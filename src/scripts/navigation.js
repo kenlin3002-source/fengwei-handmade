@@ -310,14 +310,13 @@ function initDesktopMegaMenu() {
     });
   });
 
-  header.addEventListener('focusout', function () {
+  header.addEventListener('focusout', function (e) {
     if (!activeId) return;
-    window.setTimeout(function () {
-      if (activeId && !header.contains(document.activeElement)) {
-        clearTimers();
-        setActive('');
-      }
-    }, 0);
+    // 點擊面板內非聚焦文字／空白處時 relatedTarget 為 null，交由 click / scrim 處理，避免誤關
+    if (e.relatedTarget instanceof Node && !header.contains(e.relatedTarget)) {
+      clearTimers();
+      setActive('');
+    }
   });
 
   header.addEventListener('pointerenter', function (e) {
