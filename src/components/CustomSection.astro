@@ -104,6 +104,7 @@ const fabrics = [
               tabindex={idx === 0 ? 0 : -1}
               class:list={['swatch-btn', idx === 0 && 'is-active']}
               data-swatch-btn={idx}
+              data-swatch-id={fabric.id}
               data-swatch-name={fabric.name}
               data-swatch-mat={fabric.material}
             >
@@ -123,24 +124,17 @@ const fabrics = [
           <span>手工車縫寄達</span>
         </p>
 
-        <!-- 底部行動與未來選布工坊入口 -->
+        <!-- 底部行動與選布工坊主入口（商業漏斗主次校準） -->
         <div class="atelier-actions">
-          <a
-            href={siteConfig.links.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-primary"
-          >
-            前往 IG 挑布私訊
-          </a>
           <button
+            id="customWorkshopBtn"
             type="button"
-            class="btn btn-portal-soon"
+            class="btn btn-primary"
             aria-disabled="true"
-            data-future-route="/fabrics"
+            data-future-route={`/fabrics?pick=${fabrics[0].id}`}
             data-soon-label="線上選布工坊"
           >
-            線上選布工坊（即將上線）
+            進入線上選布工坊 <span class="btn-chev" aria-hidden="true">›</span>
           </button>
         </div>
 
@@ -154,6 +148,15 @@ const fabrics = [
           >
             訂製須知 <span class="chev" aria-hidden="true">›</span>
           </button>
+          <span class="atelier-guide-sep" aria-hidden="true">·</span>
+          <a
+            href={siteConfig.links.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="apple-link is-subtle"
+          >
+            IG 私訊訂製 <span class="chev" aria-hidden="true">↗</span>
+          </a>
         </div>
       </div>
     </div>
@@ -163,6 +166,25 @@ const fabrics = [
 <style>
   .custom-atelier {
     overflow-x: clip;
+  }
+
+  /* 極微晨光環境色層（3–4% 暖米白窗光，告別平面單調） */
+  .custom-atelier::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background: radial-gradient(
+      ellipse 72% 58% at 50% 42%,
+      rgba(255, 253, 247, 0.56) 0%,
+      rgba(255, 253, 247, 0) 72%
+    );
+  }
+
+  .custom-atelier > .container {
+    position: relative;
+    z-index: 1;
   }
 
   /* ====== 極簡標題 ====== */
@@ -439,7 +461,7 @@ const fabrics = [
     border-top: 1.5px dashed var(--stitch);
   }
 
-  /* ====== 底部雙按鈕 ====== */
+  /* ====== 底部主行動按鈕與極簡雙輔助連結 ====== */
   .atelier-actions {
     margin-top: 26px;
     display: flex;
@@ -449,25 +471,21 @@ const fabrics = [
     gap: 14px;
   }
 
-  .btn-portal-soon {
-    background: rgba(255, 253, 249, 0.68);
-    color: var(--text-sub);
-    border: 1.5px dashed var(--stitch);
-    box-shadow: none;
-    cursor: pointer;
-  }
-
-  .btn-portal-soon:hover,
-  .btn-portal-soon:active {
-    transform: none;
-    background: rgba(255, 253, 249, 0.92);
-    border-color: var(--clay-border);
-    color: var(--text-main);
-  }
-
   .atelier-guide-wrap {
     margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 14px;
     text-align: center;
+  }
+
+  .atelier-guide-sep {
+    color: var(--text-muted);
+    font-size: 13px;
+    opacity: 0.7;
+    user-select: none;
   }
 
   /* ====== 響應式斷點 ====== */
@@ -563,8 +581,10 @@ const fabrics = [
     const matEl = section.querySelector<HTMLElement>('[data-fabric-mat]');
     const plateEl = section.querySelector<HTMLElement>('.fabric-plate');
     const counterEl = section.querySelector<HTMLElement>('[data-fabric-counter]');
+    const workshopBtn = section.querySelector<HTMLButtonElement>('#customWorkshopBtn');
 
     const meta = buttons.map((btn) => ({
+      id: btn.dataset.swatchId || '',
       name: btn.dataset.swatchName || '',
       material: btn.dataset.swatchMat || '',
     }));
@@ -596,6 +616,11 @@ const fabrics = [
 
       if (counterEl) {
         counterEl.textContent = `${String(activeIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+      }
+
+      const currentMeta = meta[activeIdx];
+      if (workshopBtn && currentMeta && currentMeta.id) {
+        workshopBtn.setAttribute('data-future-route', `/fabrics?pick=${currentMeta.id}`);
       }
 
       if (nameEl && matEl) {
@@ -637,24 +662,57 @@ const fabrics = [
       });
     });
 
-    // 桌機微距賞紋：滑鼠跟隨焦點放大；手機支援左右滑動與點擊切換布花
+    // 桌機微距賞紋（0.14 Lerp 物理阻尼慣性，收斂即自動停機省電）；手機支援左右滑動與點擊切換布花
     if (stage) {
       let touchStartX = 0;
       let touchStartY = 0;
       let suppressNextClick = false;
+      let curX = 50;
+      let curY = 50;
+      let targetX = 50;
+      let targetY = 50;
+      let loupeRafId: number | null = null;
+      const LERP_FACTOR = 0.14;
+
+      function tickLoupe() {
+        curX += (targetX - curX) * LERP_FACTOR;
+        curY += (targetY - curY) * LERP_FACTOR;
+        stage.style.setProperty('--mx', `${curX.toFixed(2)}%`);
+        stage.style.setProperty('--my', `${curY.toFixed(2)}%`);
+
+        if (Math.hypot(targetX - curX, targetY - curY) > 0.06) {
+          loupeRafId = window.requestAnimationFrame(tickLoupe);
+        } else {
+          curX = targetX;
+          curY = targetY;
+          stage.style.setProperty('--mx', `${curX.toFixed(2)}%`);
+          stage.style.setProperty('--my', `${curY.toFixed(2)}%`);
+          loupeRafId = null;
+        }
+      }
+
+      function startLoupeLoop() {
+        if (loupeRafId === null) {
+          loupeRafId = window.requestAnimationFrame(tickLoupe);
+        }
+      }
 
       stage.addEventListener('pointermove', (e) => {
         if (reducedMotion || !supportsHover.matches || e.pointerType !== 'mouse') return;
         const rect = stage.getBoundingClientRect();
-        const xPct = Math.max(8, Math.min(92, ((e.clientX - rect.left) / rect.width) * 100));
-        const yPct = Math.max(8, Math.min(92, ((e.clientY - rect.top) / rect.height) * 100));
-        stage.style.setProperty('--mx', `${xPct.toFixed(1)}%`);
-        stage.style.setProperty('--my', `${yPct.toFixed(1)}%`);
+        targetX = Math.max(8, Math.min(92, ((e.clientX - rect.left) / rect.width) * 100));
+        targetY = Math.max(8, Math.min(92, ((e.clientY - rect.top) / rect.height) * 100));
         stage.classList.add('is-loupe');
+        startLoupeLoop();
       });
 
       stage.addEventListener('pointerleave', () => {
         stage.classList.remove('is-loupe');
+        targetX = 50;
+        targetY = 50;
+        if (!reducedMotion && supportsHover.matches) {
+          startLoupeLoop();
+        }
       });
 
       stage.addEventListener(

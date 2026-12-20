@@ -283,7 +283,7 @@ button {
   position: fixed;
   left: 50%;
   bottom: 24px;
-  z-index: 950;
+  z-index: 1100;
   transform: translate(-50%, 14px);
   padding: 10px 18px;
   border-radius: var(--radius-pill);

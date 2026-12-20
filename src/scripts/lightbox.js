@@ -19,7 +19,6 @@ export const lightbox = (function () {
   let isZoomed = false;
   let lastFocusedEl = null;
   let onTagClickHandler = null;
-  let copyFeedbackTimer = null;
   const preloadedUrls = new Set();
 
   let rootEl,
@@ -36,9 +35,6 @@ export const lightbox = (function () {
     descEl,
     tagsEl,
     counterEl,
-    igLinkEl,
-    copyBtn,
-    copyLabelEl,
     prevBtn,
     nextBtn,
     closeBtn;
@@ -58,9 +54,6 @@ export const lightbox = (function () {
     descEl = document.getElementById('lbDesc');
     tagsEl = document.getElementById('lbTags');
     counterEl = document.getElementById('lbCounter');
-    igLinkEl = document.getElementById('lbIgLink');
-    copyBtn = document.getElementById('lbCopyBtn');
-    copyLabelEl = document.getElementById('lbCopyLabel');
     prevBtn = document.getElementById('lbPrev');
     nextBtn = document.getElementById('lbNext');
     closeBtn = document.getElementById('lbClose');
@@ -195,64 +188,11 @@ export const lightbox = (function () {
     imgEl.style.transformOrigin = xPct.toFixed(1) + '% ' + yPct.toFixed(1) + '%';
   }
 
-  function resetCopyState() {
-    if (copyFeedbackTimer !== null) {
-      window.clearTimeout(copyFeedbackTimer);
-      copyFeedbackTimer = null;
-    }
-    if (copyBtn) copyBtn.classList.remove('is-copied');
-    if (copyLabelEl) copyLabelEl.textContent = '一鍵複製詢價句';
-  }
-
-  function buildInquiryText(item) {
-    const catLabel = getCategoryLabel(item.category);
-    const titlePart = item && item.title ? '「' + item.title + '」' : '這款作品';
-    const catPart = catLabel ? '（' + catLabel + '）' : '';
-    return '您好！我在鳳尾手作官網看到' + titlePart + catPart + '，想詢問是否有現貨或可客製選布？';
-  }
-
-  function copyInquiryPhrase() {
-    const item = currentList[currentIndex];
-    if (!item) return;
-    const text = buildInquiryText(item);
-
-    function showSuccess() {
-      resetCopyState();
-      if (copyBtn) copyBtn.classList.add('is-copied');
-      if (copyLabelEl) copyLabelEl.textContent = '已複製詢價句 ✓';
-      copyFeedbackTimer = window.setTimeout(resetCopyState, 2200);
-    }
-
-    function fallbackCopy() {
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        showSuccess();
-      } catch (_) {
-        if (copyLabelEl) copyLabelEl.textContent = '請手動截圖私訊 IG';
-      }
-    }
-
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-      navigator.clipboard.writeText(text).then(showSuccess).catch(fallbackCopy);
-    } else {
-      fallbackCopy();
-    }
-  }
-
   function renderCurrent() {
     const item = currentList[currentIndex];
     if (!item) return;
 
     resetZoom();
-    resetCopyState();
 
     const images = getWorkImages(item);
     if (currentImageIndex >= images.length) currentImageIndex = 0;
@@ -325,10 +265,6 @@ export const lightbox = (function () {
       });
       tagsEl.appendChild(btn);
     });
-
-    if (igLinkEl && siteConfig) {
-      igLinkEl.href = siteConfig.links.instagram;
-    }
 
     const showMediaNav = images.length > 1 || currentList.length > 1;
     prevBtn.style.display = showMediaNav ? 'flex' : 'none';
@@ -411,7 +347,6 @@ export const lightbox = (function () {
     rootEl.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
     resetZoom();
-    resetCopyState();
     imgEl.src = TRANSPARENT_IMG;
     imgEl.alt = '';
 
@@ -503,13 +438,6 @@ export const lightbox = (function () {
       zoomBtn.addEventListener('click', function (e) {
         e.stopPropagation();
         toggleZoom();
-      });
-    }
-
-    if (copyBtn) {
-      copyBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        copyInquiryPhrase();
       });
     }
 

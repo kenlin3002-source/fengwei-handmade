@@ -2,6 +2,36 @@
    鳳尾手作｜導覽列、手機選單與捲動浮現動畫 (Navigation)
    ========================================================= */
 
+function initScrollProgress() {
+  const bar = document.getElementById('scrollProgress');
+  if (!bar) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    bar.style.setProperty('--scroll-p', '0');
+    return;
+  }
+
+  let ticking = false;
+
+  function update() {
+    ticking = false;
+    const doc = document.documentElement;
+    const maxScroll = Math.max(0, doc.scrollHeight - window.innerHeight);
+    const ratio = maxScroll > 0 ? Math.max(0, Math.min(1, window.scrollY / maxScroll)) : 0;
+    bar.style.setProperty('--scroll-p', ratio.toFixed(4));
+  }
+
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  update();
+}
+
 function initStickyHeader() {
   const header = document.getElementById('siteHeader');
   if (!header) return;
@@ -319,6 +349,21 @@ function initDesktopMegaMenu() {
     }
   });
 
+  const brandEl = header.querySelector('.nav-brand');
+  const utilitiesEl = header.querySelector('.nav-utilities');
+  [brandEl, utilitiesEl].forEach(function (el) {
+    if (!el) return;
+    el.addEventListener('pointerenter', function (e) {
+      if (e.pointerType === 'mouse' && activeId) {
+        scheduleClose();
+      }
+    });
+  });
+
+  flyout.addEventListener('pointerenter', function (e) {
+    if (e.pointerType === 'mouse' && activeId) clearTimers();
+  });
+
   header.addEventListener('pointerenter', function (e) {
     if (e.pointerType === 'mouse' && activeId) clearTimers();
   });
@@ -408,6 +453,7 @@ function initSoonPortals() {
 
 export function initNavigation() {
   initStickyHeader();
+  initScrollProgress();
   initDesktopMegaMenu();
   initMobileMenu();
   initScrollReveal();

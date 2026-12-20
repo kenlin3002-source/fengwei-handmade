@@ -13,7 +13,7 @@ export const gallery = (function () {
   let worksData = null;
   let currentFeaturedSample = null;
   let lightboxRef = null;
-  let filterBarEl, filterTrackEl, filterIndicatorEl, featuredToolbarEl, tagBarEl, gridEl;
+  let filterBarEl, filterTrackEl, filterIndicatorEl, featuredToolbarEl, tagBarEl, gridEl, portalBtnEl;
   let indicatorReady = false;
 
   /**
@@ -575,10 +575,20 @@ export const gallery = (function () {
     }
   }
 
+  function syncPortalRoute() {
+    if (!portalBtnEl) return;
+    if (!activeTag && activeCategory && activeCategory !== 'featured') {
+      portalBtnEl.setAttribute('data-future-route', '/products?cat=' + activeCategory);
+    } else {
+      portalBtnEl.setAttribute('data-future-route', '/products');
+    }
+  }
+
   function renderAll(focusTarget, fromUserClick) {
     renderFilters(Boolean(fromUserClick));
     renderFeaturedToolbar();
     renderGrid();
+    syncPortalRoute();
     restoreFocus(focusTarget);
   }
 
@@ -658,6 +668,7 @@ export const gallery = (function () {
     featuredToolbarEl = document.getElementById('featuredToolbar');
     tagBarEl = document.getElementById('activeTagBar');
     gridEl = document.getElementById('galleryGrid');
+    portalBtnEl = document.getElementById('worksPortalBtn');
     if (!filterBarEl || !gridEl) return;
 
     applyStateFromUrl();

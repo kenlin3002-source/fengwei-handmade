@@ -37,16 +37,25 @@ import { withBase } from '../utils/url.js';
           </p>
 
           <div class="hero-actions hero-anim hero-anim--4">
-            <a href="#works" class="btn btn-primary">
-              欣賞手作作品
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </a>
-            <a href="#custom" class="btn btn-outline">
-              探索客製選布
-            </a>
+            <button
+              type="button"
+              class="btn btn-primary"
+              aria-disabled="true"
+              data-future-route="/products"
+              data-soon-label="當季與常駐商品"
+            >
+              逛當季商品
+              <span class="btn-chev" aria-hidden="true">›</span>
+            </button>
+            <button
+              type="button"
+              class="btn btn-outline"
+              aria-disabled="true"
+              data-future-route="/fabrics"
+              data-soon-label="線上選布工坊"
+            >
+              進入選布工坊
+            </button>
           </div>
 
           <nav class="hero-index hero-anim hero-anim--5" aria-label="首頁主題索引">
@@ -55,8 +64,8 @@ import { withBase } from '../utils/url.js';
               <span class="hero-index-sub">包袋・面紙套・生活小物</span>
             </a>
             <a href="#custom" class="hero-index-item">
-              <span class="hero-index-title">客製選布 <span class="hero-index-chev" aria-hidden="true">›</span></span>
-              <span class="hero-index-sub">日系布花微距挑選</span>
+              <span class="hero-index-title">原布微距 <span class="hero-index-chev" aria-hidden="true">›</span></span>
+              <span class="hero-index-sub">日系布花微距賞紋</span>
             </a>
             <a href="#workshop" class="hero-index-item">
               <span class="hero-index-title">手作教學 <span class="hero-index-chev" aria-hidden="true">›</span></span>
@@ -93,7 +102,7 @@ import { withBase } from '../utils/url.js';
     <!-- ====== 精選作品集 Works Gallery ====== -->
     <section id="works" class="section">
       <div class="container">
-        <div class="section-header is-centered reveal">
+        <div class="section-header works-head reveal">
           <span class="eyebrow is-clay">SELECTED WORKS</span>
           <h2 class="section-title">精選布作作品一覽</h2>
           <p class="section-lead">
@@ -101,11 +110,11 @@ import { withBase } from '../utils/url.js';
           </p>
         </div>
 
-        <!-- 分類篩選列（由 gallery.js 動態渲染） -->
-        <div id="galleryFilters" class="filter-bar reveal" role="group" aria-label="作品分類篩選"></div>
-
-        <!-- 精選輪播提示與換一批按鈕（由 gallery.js 動態渲染） -->
-        <div id="featuredToolbar" class="featured-toolbar" aria-live="polite"></div>
+        <!-- 左分類器＋右換一批同排控制列（寬螢幕不擠壓、讓作品提早露面） -->
+        <div class="works-controls-row reveal">
+          <div id="galleryFilters" class="filter-bar" role="group" aria-label="作品分類篩選"></div>
+          <div id="featuredToolbar" class="featured-toolbar" aria-live="polite"></div>
+        </div>
 
         <!-- 選中 #標籤 時的篩選提示列 -->
         <div id="activeTagBar" class="active-tag-bar" aria-live="polite"></div>
@@ -113,16 +122,18 @@ import { withBase } from '../utils/url.js';
         <!-- 作品卡片網格（由 gallery.js 動態渲染；嚴禁加 .reveal） -->
         <div id="galleryGrid" class="works-grid"></div>
 
-        <!-- 克制策展出口（預留 /products） -->
+        <!-- Apple 式策展收尾導流帶（預留 /products） -->
         <div class="works-portal reveal">
+          <p class="works-portal-note">這裡展示精選 12 件 · 當季現貨與詳細規格收錄於商品目錄</p>
           <button
+            id="worksPortalBtn"
             type="button"
-            class="apple-link works-portal-link"
+            class="btn btn-outline works-portal-btn"
             aria-disabled="true"
             data-future-route="/products"
-            data-soon-label="完整作品與當季商品"
+            data-soon-label="當季與常駐商品"
           >
-            瀏覽完整作品 <span class="chev" aria-hidden="true">›</span>
+            前往當季商品 <span class="btn-chev" aria-hidden="true">›</span>
           </button>
         </div>
       </div>
@@ -144,17 +155,6 @@ import { withBase } from '../utils/url.js';
             <p class="contact-lead">
               最新布花、日常手作紀錄都在 Instagram；喜歡的作品歡迎到 Pinkoi 逛逛，或私訊聊聊客製與課程。
             </p>
-            <div class="contact-guide-link">
-              <button
-                type="button"
-                class="apple-link"
-                aria-disabled="true"
-                data-future-route="/fabrics#guide"
-                data-soon-label="訂製須知與 Q&A"
-              >
-                訂製須知與 Q&amp;A <span class="chev" aria-hidden="true">›</span>
-              </button>
-            </div>
           </div>
 
           <div class="contact-tracks" aria-label="官方社群與賣場管道">
