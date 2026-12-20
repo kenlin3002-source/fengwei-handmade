@@ -11,8 +11,12 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--nav-height) + 16px);
-  scrollbar-width: thin;
-  scrollbar-color: rgba(147, 133, 119, 0.36) transparent;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
 }
 
 body {
