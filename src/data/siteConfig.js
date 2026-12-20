@@ -14,6 +14,14 @@ export const siteConfig = {
     pinkoi: 'https://www.pinkoi.com/store/joe68823',
     pinkoiStore: 'pinkoi.com/store/joe68823',
   },
+  // 季節檔期微通知帶（預設關閉不顯示；日後改由管理後台動態控管）
+  announcement: {
+    enabled: false,
+    text: '',
+    ctaLabel: '',
+    href: '',
+    external: false,
+  },
   featuredLimit: 12,
   categoryLimit: 18,
   categories: [

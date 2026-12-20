@@ -1,14 +1,146 @@
 ---
 import { siteConfig } from '../data/siteConfig.js';
 import { withBase } from '../utils/url.js';
+
+interface Props {
+  isHome?: boolean;
+}
+
+const { isHome = false } = Astro.props;
+const sectionHref = (hash: string) => (isHome ? `#${hash}` : `${withBase('')}#${hash}`);
 ---
 
 <footer class="site-footer">
   <div class="container">
-    <img src={withBase('assets/brand/logo-transparent.png')} alt="鳳尾・手作" class="footer-logo" />
-    <p class="footer-slogan">{siteConfig.slogan}</p>
-    <p class="footer-copy">
-      © <span id="copyrightYear">2027</span> {siteConfig.brandName} {siteConfig.brandEn} · All rights reserved.
-    </p>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href={isHome ? '#top' : withBase('')} class="footer-logo-link" aria-label="回到鳳尾手作首頁">
+          <img src={withBase('assets/brand/logo-transparent.png')} alt="鳳尾・手作" class="footer-logo" />
+        </a>
+        <p class="footer-slogan">{siteConfig.slogan}</p>
+      </div>
+
+      <nav class="footer-col" aria-label="探索作品">
+        <h3 class="footer-heading">探索作品</h3>
+        <ul class="footer-links">
+          <li><a href={sectionHref('works')} class="footer-link">精選布作作品</a></li>
+          <li>
+            <button
+              type="button"
+              class="footer-link is-soon"
+              aria-disabled="true"
+              data-future-route="/products"
+              data-soon-label="當季與完整產品"
+            >
+              當季與完整產品
+            </button>
+          </li>
+          <li>
+            <button
+              type="button"
+              class="footer-link is-soon"
+              aria-disabled="true"
+              data-future-route="/fabrics"
+              data-soon-label="線上選布工坊"
+            >
+              線上選布工坊
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="體驗與服務">
+        <h3 class="footer-heading">體驗與服務</h3>
+        <ul class="footer-links">
+          <li>
+            <button
+              type="button"
+              class="footer-link is-soon"
+              aria-disabled="true"
+              data-future-route="/workshop"
+              data-soon-label="手作教學與研習"
+            >
+              團體手作研習
+            </button>
+          </li>
+          <li>
+            <button
+              type="button"
+              class="footer-link is-soon"
+              aria-disabled="true"
+              data-future-route="/fabrics#guide"
+              data-soon-label="訂製須知與 Q&A"
+            >
+              訂製須知與 Q&amp;A
+            </button>
+          </li>
+          <li>
+            <button
+              type="button"
+              class="footer-link is-soon"
+              aria-disabled="true"
+              data-future-route="/care"
+              data-soon-label="布作洗滌保養"
+            >
+              布作洗滌保養
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="關於鳳尾">
+        <h3 class="footer-heading">關於鳳尾</h3>
+        <ul class="footer-links">
+          <li>
+            <button
+              type="button"
+              class="footer-link is-soon"
+              aria-disabled="true"
+              data-future-route="/about"
+              data-soon-label="關於鳳尾手作"
+            >
+              關於鳳尾手作
+            </button>
+          </li>
+          <li>
+            <button
+              type="button"
+              class="footer-link is-soon"
+              aria-disabled="true"
+              data-future-route="/photography"
+              data-soon-label="光影攝影集"
+            >
+              光影攝影日常
+            </button>
+          </li>
+          <li>
+            <a
+              href={siteConfig.links.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-link"
+            >
+              Instagram <span class="footer-ext" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href={siteConfig.links.pinkoi}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-link"
+            >
+              Pinkoi 設計館 <span class="footer-ext" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">
+        © <span id="copyrightYear">2027</span> {siteConfig.brandName} {siteConfig.brandEn} · All rights reserved.
+      </p>
+    </div>
   </div>
 </footer>

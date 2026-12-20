@@ -1,677 +1,710 @@
 ---
 import { withBase } from '../utils/url.js';
-
-const pillars = [
-  {
-    num: '01',
-    title: '耐看又好用的日系布作',
-    text: '從托特包、斜背包、飲料提袋，到面紙套、壓釦小方包與拉鍊零錢包，每件版型都經過反覆試用，兼顧輕巧手感與收納順手度。',
-    image: withBase('assets/images/hero/outside2.jpg'),
-    alt: '鳳尾手作布包與桌上面紙套陳列風景',
-    caption: '日系布作陳列桌角與手寫木牌，每件版型都經過反覆試用',
-    pos: 'center 74%',
-  },
-  {
-    num: '02',
-    title: '藏在細節裡的對花巧思',
-    text: '講究裁片構圖、工整壓線與鋪棉挺度，連一顆小小的手工包布釦與古銅壓釦位置都不馬虎，讓拿到實品的瞬間就能感受到手作誠意。',
-    image: withBase('assets/images/works/tissuebag2.jpg'),
-    alt: '手工對花包布釦與工整車線微距特寫',
-    caption: '細心對齊花色的手工包布釦與工整車線微距',
-    pos: 'center 48%',
-  },
-  {
-    num: '03',
-    title: '布藝、光影與季節溫度',
-    text: '除了日常布作主力，也喜愛以相機留住花草與作品在自然光下的模樣，偶爾在冬日或節慶點綴應景小物與編織作品，讓生活多一點季節感。',
-    image: withBase('assets/images/hero/photography-101.jpg'),
-    alt: '自然光下的手作三角布旗、老屋瓦簷與台北 101 日常攝影',
-    caption: '手作布旗、老屋瓦簷與 101，鏡頭裡的台北日常光影',
-    pos: 'center 76%',
-  },
-];
 ---
 
-<section id="about" class="section section-tinted about-editorial" data-about-section>
-  <div class="container about-layout">
-    <!-- 左側（手機為中段）：日系手札相框＋手作紙籤金句 -->
-    <div class="about-visual-col">
-      <figure class="about-stage">
-        <div class="about-viewport">
-          {pillars.map((item, idx) => (
-            <img
-              src={item.image}
-              alt={item.alt}
-              loading={idx === 0 ? 'eager' : 'lazy'}
-              class:list={['about-slide', idx === 0 && 'is-active']}
-              style={`object-position: ${item.pos};`}
-              data-about-slide={idx}
-            />
-          ))}
-        </div>
+<section id="about" class="section section-tinted about-editorial" data-about-a1>
+  <div class="container">
+    <!-- 上半部：Apple 風格捲動逐句點亮宣言 -->
+    <header class="manifesto-wrap">
+      <p class="manifesto-kicker">ABOUT FENGWEI</p>
+      <h2 class="manifesto-title" data-manifesto>
+        <span class="manifesto-line" data-manifesto-line="0">把日常裡的光影與花布，</span>
+        <span class="manifesto-line" data-manifesto-line="1">慢慢縫進每一天。</span>
+      </h2>
+      <p class="manifesto-sub">從熱愛出發的針線時光</p>
+    </header>
 
-        <figcaption class="about-stage-bar">
-          <span class="about-stage-caption" data-about-caption aria-live="polite">
-            {pillars[0].caption}
-          </span>
-          <span class="about-stage-meta">
-            <span class="about-stage-index" data-about-index>01 / 03</span>
-            <span class="about-stage-dots" aria-hidden="true">
-              {pillars.map((_, idx) => (
-                <span
-                  class:list={['about-stage-dot', idx === 0 && 'is-active']}
-                  data-about-dot={idx}
-                ></span>
-              ))}
-            </span>
-          </span>
-        </figcaption>
-      </figure>
-    </div>
-
-    <!-- 手作紙籤金句（橫跨 #about 底部的置中襯線留白金句） -->
-    <blockquote class="about-quote-tag">
-      <p class="about-quote-text">
-        「把每一塊讓人心動的布料，縫成每天都用得上的小確幸。」
-      </p>
-      <footer class="about-quote-by">— 鳳尾手作・針線手札</footer>
-    </blockquote>
-
-    <!-- 右上（手機為頂段）：標題與引言 -->
-    <div class="about-header-col">
-      <span class="eyebrow">ABOUT FENGWEI</span>
-      <h2 class="section-title">從熱愛出發的針線時光</h2>
-      <p class="section-lead">
-        「鳳尾手作」沒有匆忙量產的節奏，只有對布料肌理、配色和諧與實用版型的細細琢磨。上千篇創作紀錄裡，裝著對布作長年的喜歡、偶爾嘗試編織小物的新鮮感，以及鏡頭裡細膩捕捉的日常風景。
-      </p>
-    </div>
-
-    <!-- 右下（手機為底段）：無框閱讀流＋手縫虛線分隔 -->
-    <div class="about-story-col">
-      <ol class="journal-list">
-        {pillars.map((item, idx) => (
-          <li
-            class:list={['journal-item', idx === 0 && 'is-active']}
-            style={`--stagger: ${idx};`}
-            data-about-item={idx}
-          >
-            <span class="journal-stitch" aria-hidden="true"></span>
-            <span class="journal-num" aria-hidden="true">{item.num}</span>
-            <div class="journal-body">
-              <h3 class="journal-title">
-                <button
-                  type="button"
-                  class="journal-trigger"
-                  aria-pressed={idx === 0 ? 'true' : 'false'}
-                  data-about-trigger={idx}
-                >
-                  {item.title}
-                </button>
-              </h3>
-              <p class="journal-text">{item.text}</p>
+    <!-- 下半部：不對稱雙景雜誌跨頁＋日系直書短句＋照片下方章節微入口（方案 A1） -->
+    <div class="spread-grid">
+      <!-- 景一：戶外擺攤（主畫面，寬幅大比例） -->
+      <div class="spread-parallax" data-parallax-item="up">
+        <figure class="spread-scene spread-scene--primary">
+          <div class="spread-media">
+            <div class="spread-frame spread-frame--primary">
+              <div class="spread-img-scale" data-scale-item>
+                <img
+                  src={withBase('assets/images/hero/outside2.jpg')}
+                  alt="鳳尾手作戶外擺攤桌面、布包與手寫木牌"
+                  loading="lazy"
+                />
+              </div>
             </div>
-          </li>
-        ))}
-      </ol>
-      <span class="journal-stitch journal-stitch-end" aria-hidden="true"></span>
+            <div class="spread-caption-bar">
+              <button
+                type="button"
+                class="spread-story-link"
+                aria-disabled="true"
+                data-future-route="/about"
+                data-soon-label="關於鳳尾手作"
+              >
+                <span>品牌故事</span>
+                <svg class="icon-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3.5 8h9"></path>
+                  <path d="M8.75 4.25L12.5 8l-3.75 3.75"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <figcaption class="tategaki-note tategaki-note--primary">
+            <span class="tategaki-thread" aria-hidden="true"></span>
+            <span class="tategaki-text">一針一線，慢慢完成</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- 景二：台北 101 與手作三角布旗（右下錯落留白） -->
+      <div class="spread-parallax spread-parallax--secondary" data-parallax-item="down">
+        <figure class="spread-scene spread-scene--secondary">
+          <figcaption class="tategaki-note tategaki-note--secondary">
+            <span class="tategaki-thread" aria-hidden="true"></span>
+            <span class="tategaki-text">街角光影，留進日常</span>
+          </figcaption>
+          <div class="spread-media">
+            <div class="spread-frame spread-frame--secondary">
+              <div class="spread-img-scale" data-scale-item>
+                <img
+                  src={withBase('assets/images/hero/photography-101.jpg')}
+                  alt="自然光下的手作三角布旗、老屋瓦簷與台北 101 日常攝影"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+            <div class="spread-caption-bar spread-caption-bar--end">
+              <button
+                type="button"
+                class="spread-story-link"
+                aria-disabled="true"
+                data-future-route="/photography"
+                data-soon-label="光影攝影集"
+              >
+                <span>光影日常</span>
+                <svg class="icon-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3.5 8h9"></path>
+                  <path d="M8.75 4.25L12.5 8l-3.75 3.75"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </figure>
+      </div>
     </div>
+
+    <!-- 底部極簡置中留白金句 -->
+    <blockquote class="about-epigraph">
+      <p class="about-epigraph-text">「把每一塊讓人心動的布料，縫成每天都用得上的小確幸。」</p>
+    </blockquote>
   </div>
 </section>
 
 <style>
   .about-editorial {
     overflow-x: clip;
+    padding-top: clamp(84px, 11vw, 144px);
+    padding-bottom: clamp(80px, 10vw, 132px);
   }
 
-  .about-layout {
-    display: grid;
-    grid-template-columns: 0.88fr 1.12fr;
-    grid-template-areas:
-      'visual header'
-      'visual story'
-      'quote quote';
-    column-gap: clamp(34px, 5vw, 68px);
-    row-gap: 20px;
-    align-items: start;
+  /* 突破標準 1120px 容器：讓雜誌雙景跨頁拉出更舒展的尺度反差 */
+  .about-editorial > .container {
+    max-width: min(1240px, 100%);
   }
 
-  .about-visual-col {
-    grid-area: visual;
-    opacity: 0;
-    transform: translateY(16px);
-    transition:
-      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .about-header-col {
-    grid-area: header;
-    opacity: 0;
-    transform: translateY(14px);
-    transition:
-      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) 40ms,
-      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 40ms;
-  }
-
-  .about-story-col {
-    grid-area: story;
-  }
-
-  .about-editorial.is-entered .about-visual-col,
-  .about-editorial.is-entered .about-header-col,
-  .about-editorial.is-entered .about-quote-tag {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* ====== 左側手札相框 ====== */
-  .about-stage {
-    margin: 0;
-    padding: 10px 10px 14px;
-    background: var(--bg-card);
-    border: 1px solid var(--border-warm);
-    border-radius: 20px;
-    box-shadow: var(--shadow-soft);
-  }
-
-  .about-viewport {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    border-radius: 12px;
-    overflow: hidden;
-    background: var(--bg-subtle);
-  }
-
-  .about-slide {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0;
-    transform: scale(1.06);
-    z-index: 1;
-    pointer-events: none;
-    transition:
-      opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: opacity, transform;
-  }
-
-  .about-slide.is-active {
-    opacity: 1;
-    transform: scale(1);
-    z-index: 2;
-    animation: aboutKenBurns 11s ease-out forwards;
-  }
-
-  @keyframes aboutKenBurns {
-    from {
-      transform: scale(1);
-    }
-    to {
-      transform: scale(1.045);
-    }
-  }
-
-  .about-stage-bar {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 14px;
-    padding: 12px 6px 0;
-  }
-
-  .about-stage-caption {
-    font-size: 13px;
-    line-height: 1.55;
-    color: var(--text-sub);
-    min-height: 2.6em;
-    transition: opacity 0.24s ease;
-  }
-
-  .about-stage-caption.is-fading {
-    opacity: 0;
-  }
-
-  .about-stage-meta {
-    flex-shrink: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 5px;
-    padding-top: 2px;
-  }
-
-  .about-stage-index {
-    font-family: var(--font-serif);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    color: var(--clay-deep);
-    white-space: nowrap;
-  }
-
-  .about-stage-dots {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-  }
-
-  .about-stage-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 99px;
-    background: var(--stitch);
-    transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
-  }
-
-  .about-stage-dot.is-active {
-    width: 18px;
-    background: var(--clay);
-  }
-
-  /* ====== 底部橫跨置中襯線留白金句 ====== */
-  .about-quote-tag {
-    grid-area: quote;
-    position: relative;
-    width: 100%;
-    max-width: 720px;
-    margin: clamp(30px, 4.5vw, 48px) auto 0;
-    padding: 26px 16px 0;
+  /* ====== 上半部：Apple 捲動點亮宣言 ====== */
+  .manifesto-wrap {
+    max-width: 820px;
+    margin: 0 auto clamp(56px, 8vw, 96px);
     text-align: center;
-    opacity: 0;
-    transform: translateY(14px);
-    transition:
-      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) 200ms,
-      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 200ms;
   }
 
-  .about-quote-tag::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 56px;
-    border-top: 1.5px dashed var(--clay-border);
-  }
-
-  .about-quote-text {
-    margin: 0 0 8px;
-    font-family: var(--font-serif);
-    font-size: clamp(16.5px, 2vw, 20px);
-    font-weight: 600;
-    line-height: 1.85;
-    letter-spacing: 0.06em;
-    color: var(--sage-deep);
-    text-wrap: balance;
-  }
-
-  .about-quote-by {
-    font-size: 12.5px;
-    letter-spacing: 0.14em;
-    color: var(--text-muted);
-  }
-
-  /* ====== 右側無框閱讀流 ====== */
-  .journal-list {
-    margin: 4px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .journal-item {
-    position: relative;
-    display: grid;
-    grid-template-columns: 48px 1fr;
-    gap: 10px;
-    align-items: start;
-    padding: 22px 8px 22px 20px;
-    cursor: pointer;
-    opacity: 0;
-    transform: translateY(14px);
-    transition:
-      opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) calc(90ms + var(--stagger, 0) * 90ms),
-      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) calc(90ms + var(--stagger, 0) * 90ms);
-  }
-
-  .about-editorial.is-entered .journal-item {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* 縫線展開分隔線 */
-  .journal-stitch {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    border-top: 1px dashed var(--stitch);
-    transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) calc(60ms + var(--stagger, 0) * 90ms);
-  }
-
-  .journal-stitch-end {
-    position: relative;
-    display: block;
-    --stagger: 3;
-  }
-
-  .about-editorial.is-entered .journal-stitch {
-    transform: scaleX(1);
-  }
-
-  /* 左側聚焦縫線指示條 */
-  .journal-item::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 20px;
-    bottom: 20px;
-    width: 2.5px;
-    border-radius: 99px;
-    background: linear-gradient(180deg, var(--clay) 0%, var(--sage) 100%);
-    transform: scaleY(0);
-    transform-origin: top center;
-    opacity: 0;
-    transition:
-      transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 0.28s ease;
-  }
-
-  .journal-item.is-active::before {
-    transform: scaleY(1);
-    opacity: 1;
-  }
-
-  /* 襯線淡色數字 */
-  .journal-num {
-    font-family: var(--font-serif);
-    font-size: clamp(23px, 2.4vw, 28px);
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: 0.04em;
-    color: rgba(115, 134, 110, 0.38);
-    transition: color 0.3s ease;
-    user-select: none;
-  }
-
-  .journal-item.is-active .journal-num,
-  .journal-item:hover .journal-num {
-    color: var(--clay);
-  }
-
-  .journal-body {
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .journal-item.is-active .journal-body {
-    transform: translateX(3px);
-  }
-
-  .journal-title {
-    margin: 0 0 7px;
-    font-family: var(--font-serif);
-    font-size: 17.5px;
+  .manifesto-kicker {
+    margin: 0 0 20px;
+    font-size: 11.5px;
     font-weight: 700;
-    line-height: 1.4;
+    letter-spacing: 0.24em;
+    color: var(--sage-deep);
+    text-transform: uppercase;
+  }
+
+  .manifesto-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(27px, 4.3vw, 48px);
+    font-weight: 700;
+    line-height: 1.56;
+    letter-spacing: 0.06em;
     color: var(--text-main);
   }
 
-  .journal-trigger {
-    all: unset;
-    font: inherit;
-    color: inherit;
-    cursor: pointer;
-    display: inline-block;
-    transition: color 0.25s ease;
+  .manifesto-line {
+    display: block;
+    padding: 0.04em 0;
+    transform: translateY(calc((1 - var(--sweep, 0)) * 8px));
+    background-image: linear-gradient(
+      90deg,
+      var(--text-main) 0%,
+      var(--text-main) 44%,
+      rgba(62, 54, 46, 0.22) 56%,
+      rgba(62, 54, 46, 0.22) 100%
+    );
+    background-size: 240% 100%;
+    background-repeat: no-repeat;
+    background-position-x: calc(100% - var(--sweep, 0) * 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
   }
 
-  .journal-trigger::after {
+  @supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+    .manifesto-line {
+      background: none;
+      color: var(--text-main);
+      -webkit-text-fill-color: currentColor;
+      opacity: calc(0.24 + var(--sweep, 0) * 0.76);
+    }
+  }
+
+  .manifesto-sub {
+    margin: 22px 0 0;
+    font-family: var(--font-serif);
+    font-size: 14px;
+    letter-spacing: 0.16em;
+    color: var(--text-muted);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.7s ease 140ms, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 140ms;
+  }
+
+  .about-editorial.is-entered .manifesto-sub {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ====== 下半部：不對稱雙景雜誌跨頁 ====== */
+  .spread-grid {
+    display: grid;
+    grid-template-columns: 1.24fr 0.92fr;
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+  }
+
+  /* 外層純責捲動視差（零 transition 延遲，跟手不拖影） */
+  .spread-parallax {
+    transform: translateY(var(--py, 0px));
+  }
+
+  .spread-parallax--secondary {
+    margin-top: clamp(76px, 11vw, 152px);
+  }
+
+  /* 內層純責單次進場浮現，避免與捲動視差互相干擾 */
+  .spread-scene {
+    margin: 0;
+    display: grid;
+    align-items: start;
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .about-editorial.is-entered .spread-scene {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .spread-scene--primary {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: clamp(14px, 2vw, 24px);
+  }
+
+  .spread-scene--secondary {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(14px, 2vw, 24px);
+    transition-delay: 120ms;
+  }
+
+  .spread-frame {
+    border-radius: var(--radius-stage);
+    overflow: hidden;
+    background: var(--bg-subtle);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .spread-frame--primary {
+    aspect-ratio: 4 / 5;
+  }
+
+  .spread-frame--secondary {
+    aspect-ratio: 4 / 5;
+  }
+
+  .spread-img-scale {
+    width: 100%;
+    height: 100%;
+    transform: scale(var(--img-scale, 1.07));
+  }
+
+  .spread-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .spread-frame--primary img {
+    object-position: center 75%;
+  }
+
+  .spread-frame--secondary img {
+    object-position: center 72%;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .spread-frame:hover img {
+      transform: scale(1.03);
+    }
+  }
+
+  .spread-media {
+    min-width: 0;
+  }
+
+  .spread-caption-bar {
+    margin-top: 14px;
+    padding: 0 4px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .spread-caption-bar--end {
+    justify-content: flex-end;
+  }
+
+  .spread-story-link {
+    appearance: none;
+    background: none;
+    border: 0;
+    padding: 3px 0 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-serif);
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--text-sub);
+    cursor: pointer;
+    position: relative;
+    transition: color 0.22s ease;
+  }
+
+  .spread-story-link::after {
     content: '';
     position: absolute;
-    inset: 0;
-    z-index: 1;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.35;
+    transform-origin: left;
+    transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .journal-trigger:focus-visible {
+  .spread-story-link:hover {
+    color: var(--text-main);
+  }
+
+  .spread-story-link:hover::after {
+    opacity: 0.9;
+  }
+
+  .spread-story-link:hover .icon-arrow {
+    transform: translateX(4px);
+  }
+
+  .spread-story-link:focus-visible {
     outline: 2px solid var(--sage);
     outline-offset: 4px;
     border-radius: 4px;
   }
 
-  .journal-item.is-active .journal-trigger {
-    color: var(--sage-deep);
+  /* 日系直書短句（Tategaki） */
+  .tategaki-note {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding-top: 12px;
   }
 
-  .journal-text {
-    margin: 0;
-    font-size: 14.5px;
-    line-height: 1.82;
+  .tategaki-note--secondary {
+    align-self: end;
+    padding-top: 0;
+    padding-bottom: 48px;
+  }
+
+  .tategaki-thread {
+    width: 1px;
+    height: 44px;
+    border-left: 1px dashed var(--clay-border);
+    transform-origin: top;
+    transform: scaleY(0);
+    opacity: 0.2;
+    transition:
+      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 240ms,
+      opacity 0.65s ease 240ms;
+  }
+
+  .tategaki-note--secondary .tategaki-thread {
+    transition-delay: 360ms;
+  }
+
+  .about-editorial.is-entered .tategaki-thread {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+
+  .tategaki-text {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font-family: var(--font-serif);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.32em;
     color: var(--text-sub);
-    transition: color 0.25s ease;
+    line-height: 1.4;
+    white-space: nowrap;
   }
 
-  .journal-item.is-active .journal-text {
-    color: var(--text-main);
+  /* ====== 底部置中留白金句 ====== */
+  .about-epigraph {
+    position: relative;
+    max-width: 680px;
+    margin: clamp(54px, 7vw, 88px) auto 0;
+    padding: 28px 16px 0;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 180ms,
+      transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 180ms;
+  }
+
+  .about-epigraph::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 52px;
+    border-top: 1.5px dashed var(--clay-border);
+  }
+
+  .about-editorial.is-entered .about-epigraph {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .about-epigraph-text {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(16px, 1.9vw, 19.5px);
+    font-weight: 600;
+    line-height: 1.9;
+    letter-spacing: 0.06em;
+    color: var(--sage-deep);
+    text-wrap: balance;
   }
 
   /* ====== 響應式斷點 ====== */
-  @media (max-width: 960px) {
-    .about-layout {
+  @media (max-width: 820px) {
+    .spread-grid {
       grid-template-columns: 1fr;
-      grid-template-areas:
-        'header'
-        'visual'
-        'story'
-        'quote';
-      row-gap: 18px;
+      gap: 36px;
     }
 
-    .about-visual-col {
-      max-width: 540px;
-      width: 100%;
-      margin: 0 auto;
+    .spread-parallax--secondary {
+      margin-top: 0;
     }
 
-    .about-viewport {
+    .spread-frame--primary,
+    .spread-frame--secondary {
       aspect-ratio: 4 / 3;
+      border-radius: var(--radius-lg);
     }
 
-    .about-quote-tag {
-      margin-top: 22px;
-      padding-top: 22px;
+    .spread-frame--secondary img {
+      object-position: center 75%;
+    }
+
+    .tategaki-thread {
+      height: 28px;
+    }
+
+    .tategaki-text {
+      font-size: 13px;
+      letter-spacing: 0.26em;
     }
   }
 
   @media (max-width: 480px) {
-    .about-stage {
-      padding: 8px 8px 12px;
-      border-radius: 16px;
+    .about-editorial {
+      padding-top: 56px;
+      padding-bottom: 58px;
     }
 
-    .about-viewport {
-      aspect-ratio: 4 / 3;
-      border-radius: 10px;
+    .manifesto-wrap {
+      margin-bottom: 42px;
     }
 
-    .about-stage-bar {
-      padding: 10px 4px 0;
+    .manifesto-kicker {
+      margin-bottom: 14px;
+    }
+
+    .manifesto-title {
+      font-size: clamp(22px, 6.4vw, 28px);
+      line-height: 1.62;
+    }
+
+    .manifesto-sub {
+      margin-top: 14px;
+      font-size: 13px;
+    }
+
+    .spread-scene--primary {
       gap: 10px;
     }
 
-    .about-stage-caption {
+    .spread-scene--secondary {
+      gap: 10px;
+    }
+
+    .tategaki-note {
+      gap: 10px;
+      padding-top: 6px;
+    }
+
+    .tategaki-note--secondary {
+      padding-bottom: 42px;
+    }
+
+    .tategaki-thread {
+      height: 22px;
+    }
+
+    .tategaki-text {
       font-size: 12.5px;
-      min-height: 3.1em;
+      letter-spacing: 0.22em;
     }
 
-    .about-quote-tag {
-      margin-top: 18px;
-      padding: 20px 8px 0;
+    .about-epigraph {
+      margin-top: 42px;
+      padding: 22px 8px 0;
     }
 
-    .about-quote-text {
-      font-size: 15.5px;
-    }
-
-    .journal-item {
-      grid-template-columns: 38px 1fr;
-      gap: 8px;
-      padding: 18px 4px 18px 14px;
-    }
-
-    .journal-num {
-      font-size: 21px;
-    }
-
-    .journal-title {
-      font-size: 16px;
-    }
-
-    .journal-text {
-      font-size: 14px;
-      line-height: 1.75;
+    .about-epigraph-text {
+      font-size: 15px;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .about-visual-col,
-    .about-header-col,
-    .about-quote-tag,
-    .journal-item {
-      opacity: 1;
-      transform: none;
-      transition: none;
+    .manifesto-line {
+      background: none !important;
+      color: var(--text-main) !important;
+      -webkit-text-fill-color: var(--text-main) !important;
     }
 
-    .journal-stitch {
-      transform: scaleX(1);
-      transition: none;
+    .manifesto-line,
+    .manifesto-sub,
+    .spread-parallax,
+    .spread-scene,
+    .spread-img-scale,
+    .tategaki-thread,
+    .about-epigraph {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
     }
 
-    .about-slide {
-      transition: none;
-      transform: none;
-    }
-
-    .about-slide.is-active {
-      animation: none;
-      transform: none;
-    }
-
-    .journal-num,
-    .journal-trigger,
-    .journal-text,
-    .journal-body,
-    .journal-item::before,
-    .about-stage-dot,
-    .about-stage-caption {
+    .spread-frame img {
       transition: none;
     }
   }
 </style>
 
 <script>
-  function initAboutSection() {
-    const section = document.querySelector<HTMLElement>('[data-about-section]');
+  function initAboutA1() {
+    const section = document.querySelector<HTMLElement>('[data-about-a1]');
     if (!section) return;
 
-    const slides = Array.from(section.querySelectorAll<HTMLImageElement>('[data-about-slide]'));
-    const items = Array.from(section.querySelectorAll<HTMLElement>('[data-about-item]'));
-    const triggers = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-about-trigger]'));
-    const dots = Array.from(section.querySelectorAll<HTMLElement>('[data-about-dot]'));
-    const captionEl = section.querySelector<HTMLElement>('[data-about-caption]');
-    const indexEl = section.querySelector<HTMLElement>('[data-about-index]');
-
-    const captions = [
-      '日系布作陳列桌角與手寫木牌，每件版型都經過反覆試用',
-      '細心對齊花色的手工包布釦與工整車線微距',
-      '手作布旗、老屋瓦簷與 101，鏡頭裡的台北日常光影',
-    ];
-
+    const lines = Array.from(section.querySelectorAll<HTMLElement>('[data-manifesto-line]'));
+    const parallaxEls = Array.from(section.querySelectorAll<HTMLElement>('[data-parallax-item]'));
+    const scaleEls = Array.from(section.querySelectorAll<HTMLElement>('[data-scale-item]'));
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)');
 
-    let activeIdx = 0;
-    let captionTimer: number | null = null;
-
-    function setActive(nextIdx: number) {
-      if (nextIdx === activeIdx || nextIdx < 0 || nextIdx >= slides.length) return;
-      activeIdx = nextIdx;
-
-      slides.forEach((slide, i) => {
-        slide.classList.toggle('is-active', i === activeIdx);
-      });
-
-      items.forEach((item, i) => {
-        item.classList.toggle('is-active', i === activeIdx);
-      });
-
-      triggers.forEach((btn, i) => {
-        btn.setAttribute('aria-pressed', i === activeIdx ? 'true' : 'false');
-      });
-
-      dots.forEach((dot, i) => {
-        dot.classList.toggle('is-active', i === activeIdx);
-      });
-
-      if (indexEl) {
-        indexEl.textContent = `0${activeIdx + 1} / 0${slides.length}`;
-      }
-
-      if (captionEl) {
-        if (captionTimer !== null) {
-          window.clearTimeout(captionTimer);
-          captionTimer = null;
-        }
-        if (reducedMotion) {
-          captionEl.textContent = captions[activeIdx] || '';
-        } else {
-          captionEl.classList.add('is-fading');
-          captionTimer = window.setTimeout(() => {
-            captionEl.textContent = captions[activeIdx] || '';
-            captionEl.classList.remove('is-fading');
-            captionTimer = null;
-          }, 150);
-        }
-      }
-    }
-
-    items.forEach((item, idx) => {
-      item.addEventListener('click', () => setActive(idx));
-      item.addEventListener('mouseenter', () => {
-        if (supportsHover.matches) {
-          setActive(idx);
-        }
-      });
-    });
-
-    triggers.forEach((btn, idx) => {
-      btn.addEventListener('focus', () => setActive(idx));
-    });
-
-    // 進場展開動畫（嚴守 threshold: 0 防呆）
+    // 進場顯示（嚴守 threshold: 0 防呆）
     if (reducedMotion || !('IntersectionObserver' in window)) {
       section.classList.add('is-entered');
-    } else {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              section.classList.add('is-entered');
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0, rootMargin: '0px 0px -10px 0px' }
-      );
-      observer.observe(section);
+      lines.forEach((line) => line.style.setProperty('--sweep', '1'));
+      scaleEls.forEach((el) => el.style.setProperty('--img-scale', '1'));
+      return;
     }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            section.classList.add('is-entered');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0, rootMargin: '0px 0px -10px 0px' }
+    );
+    observer.observe(section);
+
+    // Apple 式捲動逐字漸層掃光點亮＋雙景緩縮對焦落定＋桌機視差（搭配 Lerp 液態阻尼，收斂即停 rAF 省電）
+    const LERP_FACTOR = 0.16;
+    const curSweep = lines.map(() => 0);
+    const targetSweep = lines.map(() => 0);
+    const curScale = scaleEls.map(() => 1.07);
+    const targetScale = scaleEls.map(() => 1.07);
+    const curPy = parallaxEls.map(() => 0);
+    const targetPy = parallaxEls.map(() => 0);
+    let lerpRafId: number | null = null;
+
+    function applyValues() {
+      lines.forEach((line, idx) => {
+        line.style.setProperty('--sweep', curSweep[idx].toFixed(4));
+      });
+      scaleEls.forEach((el, idx) => {
+        el.style.setProperty('--img-scale', curScale[idx].toFixed(4));
+      });
+      parallaxEls.forEach((el, idx) => {
+        el.style.setProperty('--py', `${curPy[idx].toFixed(2)}px`);
+      });
+    }
+
+    function computeTargets() {
+      const vh = window.innerHeight || 800;
+      const rect = section.getBoundingClientRect();
+
+      // 區塊遠離視口時略過運算
+      if (rect.bottom < -200 || rect.top > vh + 200) return false;
+
+      // 逐字漸層掃光點亮：第 1 行由左向右拂亮，第 2 行緊接亮起，中視口前確保 100% 清晰
+      lines.forEach((line, idx) => {
+        const lRect = line.getBoundingClientRect();
+        const startY = vh * (0.92 - idx * 0.07);
+        const endY = vh * (0.54 - idx * 0.07);
+        const raw = (startY - lRect.top) / Math.max(1, startY - endY);
+        targetSweep[idx] = Math.max(0, Math.min(1, raw));
+      });
+
+      // 雙景照片「緩縮對焦落定（1.07 → 1.00）」
+      scaleEls.forEach((el, idx) => {
+        const sRect = el.getBoundingClientRect();
+        const startY = vh * 0.98;
+        const endY = vh * 0.34;
+        const raw = (startY - sRect.top) / Math.max(1, startY - endY);
+        const clamped = Math.max(0, Math.min(1, raw));
+        const eased = 1 - Math.pow(1 - clamped, 2);
+        targetScale[idx] = 1.07 - eased * 0.07;
+      });
+
+      // 桌機限定輕微視差（手機維持 0px 穩定不抖動）
+      if (window.innerWidth > 820) {
+        const centerOffset = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
+        const shift = Math.max(-18, Math.min(18, centerOffset * 26));
+        parallaxEls.forEach((el, idx) => {
+          const dir = el.dataset.parallaxItem === 'up' ? -1 : 1;
+          targetPy[idx] = shift * dir;
+        });
+      } else {
+        parallaxEls.forEach((_, idx) => {
+          targetPy[idx] = 0;
+        });
+      }
+
+      return true;
+    }
+
+    function tickLerp() {
+      let moving = false;
+
+      for (let i = 0; i < curSweep.length; i++) {
+        const diff = targetSweep[i] - curSweep[i];
+        if (Math.abs(diff) > 0.0008) {
+          curSweep[i] += diff * LERP_FACTOR;
+          moving = true;
+        } else {
+          curSweep[i] = targetSweep[i];
+        }
+      }
+
+      for (let i = 0; i < curScale.length; i++) {
+        const diff = targetScale[i] - curScale[i];
+        if (Math.abs(diff) > 0.0005) {
+          curScale[i] += diff * LERP_FACTOR;
+          moving = true;
+        } else {
+          curScale[i] = targetScale[i];
+        }
+      }
+
+      for (let i = 0; i < curPy.length; i++) {
+        const diff = targetPy[i] - curPy[i];
+        if (Math.abs(diff) > 0.04) {
+          curPy[i] += diff * LERP_FACTOR;
+          moving = true;
+        } else {
+          curPy[i] = targetPy[i];
+        }
+      }
+
+      applyValues();
+
+      if (moving) {
+        lerpRafId = window.requestAnimationFrame(tickLerp);
+      } else {
+        lerpRafId = null;
+      }
+    }
+
+    function startLerp() {
+      if (lerpRafId === null) {
+        lerpRafId = window.requestAnimationFrame(tickLerp);
+      }
+    }
+
+    function onScroll() {
+      if (computeTargets()) {
+        startLerp();
+      }
+    }
+
+    function onResize() {
+      if (computeTargets()) {
+        if (window.innerWidth <= 820) {
+          for (let i = 0; i < curPy.length; i++) curPy[i] = 0;
+        }
+        startLerp();
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
+
+    // 初始畫面直接定位，避免首繪閃跳
+    computeTargets();
+    for (let i = 0; i < curSweep.length; i++) curSweep[i] = targetSweep[i];
+    for (let i = 0; i < curScale.length; i++) curScale[i] = targetScale[i];
+    for (let i = 0; i < curPy.length; i++) curPy[i] = targetPy[i];
+    applyValues();
   }
 
-  initAboutSection();
+  initAboutA1();
 </script>

@@ -8,3 +8,25 @@ export function withBase(path = '') {
   if (!cleanPath) return base ? `${base}/` : '/';
   return `${base}/${cleanPath}`;
 }
+
+/**
+ * 解析作品與素材圖片路徑（保留絕對網址、data URI 與已帶前導斜線的路徑）。
+ */
+export function resolveImageUrl(path) {
+  if (!path) return '';
+  if (/^(https?:|data:|\/)/i.test(path)) return path;
+  return withBase(path);
+}
+
+/**
+ * 取得作品完整圖片陣列（優先採用多圖陣列 images，其次退回單圖 image）。
+ */
+export function getWorkImages(item) {
+  const raw =
+    item && Array.isArray(item.images) && item.images.length > 0
+      ? item.images
+      : item && item.image
+        ? [item.image]
+        : [];
+  return raw.map(resolveImageUrl);
+}

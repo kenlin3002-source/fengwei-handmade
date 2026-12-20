@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AboutSection from '../components/AboutSection.astro';
 import CustomSection from '../components/CustomSection.astro';
+import WorkshopSection from '../components/WorkshopSection.astro';
 import Lightbox from '../components/Lightbox.astro';
 import { siteConfig } from '../data/siteConfig.js';
 import { withBase } from '../utils/url.js';
@@ -13,7 +14,7 @@ import { withBase } from '../utils/url.js';
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="hero-logo-wrap">
+          <div class="hero-logo-wrap hero-anim hero-anim--1">
             <img
               src={withBase('assets/brand/logo-transparent.png')}
               alt="鳳尾・手作 品牌原創標誌"
@@ -21,52 +22,75 @@ import { withBase } from '../utils/url.js';
             />
           </div>
 
-          <span class="eyebrow">日系布作 · 生活雜貨 · 攝影日常</span>
-
-          <h1 class="hero-slogan">
+          <h1 class="hero-slogan hero-anim hero-anim--2">
             因為喜歡而開始～<br />
             <span class="accent-line">因為開始而喜歡～</span>
           </h1>
 
-          <p class="hero-desc hero-poem">
+          <p class="hero-desc hero-poem hero-anim hero-anim--3">
             以雙手慢慢完成的布作品牌<br />
             將生活中的風景，一針一線縫進作品<br />
             每一件都獨一無二<br />
             願它成為你日常裡溫柔的陪伴
           </p>
 
-          <div class="hero-actions">
-            <a href="#works" class="btn btn-primary">
-              欣賞手作作品
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </a>
-            <a
-              href={siteConfig.links.pinkoi}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-outline"
+          <div class="hero-actions hero-anim hero-anim--4">
+            <button
+              type="button"
+              class="btn btn-primary"
+              aria-disabled="true"
+              data-future-route="/products"
+              data-soon-label="當季與常駐商品"
             >
-              前往 Pinkoi 設計館
-            </a>
+              <span>逛當季商品</span>
+              <svg class="icon-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3.5 8h9"></path>
+                <path d="M8.75 4.25L12.5 8l-3.75 3.75"></path>
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="btn btn-outline"
+              aria-disabled="true"
+              data-future-route="/fabrics"
+              data-soon-label="線上選布工坊"
+            >
+              進入選布工坊
+            </button>
           </div>
 
-          <div class="hero-metrics">
-            <div class="metric-item">
-              <span class="metric-num">1,160+</span>
-              <span class="metric-label">篇布作與生活光影紀錄</span>
-            </div>
-            <div class="metric-item">
-              <span class="metric-num">客製選布</span>
-              <span class="metric-label">專屬日系布花庫存訂製</span>
-            </div>
-            <div class="metric-item">
-              <span class="metric-num">研習教學</span>
-              <span class="metric-label">學校與社團零基礎體驗課</span>
-            </div>
-          </div>
+          <nav class="hero-index hero-anim hero-anim--5" aria-label="首頁主題索引">
+            <a href="#works" class="hero-index-item">
+              <span class="hero-index-title">
+                <span>精選作品</span>
+                <svg class="icon-arrow" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3.5 8h9"></path>
+                  <path d="M8.75 4.25L12.5 8l-3.75 3.75"></path>
+                </svg>
+              </span>
+              <span class="hero-index-sub">包袋・面紙套・生活小物</span>
+            </a>
+            <a href="#custom" class="hero-index-item">
+              <span class="hero-index-title">
+                <span>原布微距</span>
+                <svg class="icon-arrow" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3.5 8h9"></path>
+                  <path d="M8.75 4.25L12.5 8l-3.75 3.75"></path>
+                </svg>
+              </span>
+              <span class="hero-index-sub">日系布花微距賞紋</span>
+            </a>
+            <a href="#workshop" class="hero-index-item">
+              <span class="hero-index-title">
+                <span>手作教學</span>
+                <svg class="icon-arrow" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3.5 8h9"></path>
+                  <path d="M8.75 4.25L12.5 8l-3.75 3.75"></path>
+                </svg>
+              </span>
+              <span class="hero-index-sub">學校・企業・社團研習</span>
+            </a>
+          </nav>
         </div>
 
         <div class="hero-visual">
@@ -74,6 +98,7 @@ import { withBase } from '../utils/url.js';
             <img
               src={withBase('assets/images/hero/outside.jpg')}
               alt="陽光下的鳳尾手作日系布作展售桌面與木作手寫招牌"
+              fetchpriority="high"
             />
           </div>
           <div class="hero-float-card">
@@ -85,6 +110,10 @@ import { withBase } from '../utils/url.js';
           </div>
         </div>
       </div>
+
+      <div class="hero-scroll-cue" aria-hidden="true">
+        <span class="hero-scroll-line"></span>
+      </div>
     </section>
 
     <!-- ====== 品牌理念 About ====== -->
@@ -93,183 +122,125 @@ import { withBase } from '../utils/url.js';
     <!-- ====== 精選作品集 Works Gallery ====== -->
     <section id="works" class="section">
       <div class="container">
-        <div class="section-header is-centered reveal">
+        <div class="section-header works-head reveal">
           <span class="eyebrow is-clay">SELECTED WORKS</span>
           <h2 class="section-title">精選布作作品一覽</h2>
           <p class="section-lead">
-            依品項挑選瀏覽，點擊任一張照片可放大欣賞布花細節與作品介紹。
+            日常裡的包袋、面紙套與季節布小物。
           </p>
         </div>
 
-        <!-- 分類篩選列（由 gallery.js 動態渲染） -->
-        <div id="galleryFilters" class="filter-bar reveal" role="group" aria-label="作品分類篩選"></div>
-
-        <!-- 精選輪播提示與換一批按鈕（由 gallery.js 動態渲染） -->
-        <div id="featuredToolbar" class="featured-toolbar" aria-live="polite"></div>
+        <!-- 置中分類器＋右側極簡換一批操作鍵 -->
+        <div class="works-controls-row reveal">
+          <div id="galleryFilters" class="filter-bar" role="group" aria-label="作品分類篩選"></div>
+          <div id="featuredToolbar" class="featured-toolbar"></div>
+        </div>
 
         <!-- 選中 #標籤 時的篩選提示列 -->
         <div id="activeTagBar" class="active-tag-bar" aria-live="polite"></div>
 
-        <!-- 作品卡片網格（由 gallery.js 動態渲染） -->
+        <!-- 作品卡片網格（由 gallery.js 動態渲染；嚴禁加 .reveal） -->
         <div id="galleryGrid" class="works-grid"></div>
+
+        <!-- Apple 式策展收尾導流帶（預留 /products） -->
+        <div class="works-portal reveal">
+          <button
+            id="worksPortalBtn"
+            type="button"
+            class="btn btn-outline works-portal-btn"
+            aria-disabled="true"
+            data-future-route="/products"
+            data-soon-label="當季與常駐商品"
+          >
+            <span>前往當季商品</span>
+            <svg class="icon-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3.5 8h9"></path>
+              <path d="M8.75 4.25L12.5 8l-3.75 3.75"></path>
+            </svg>
+          </button>
+        </div>
       </div>
     </section>
 
     <!-- ====== 客製選布服務 Custom Order ====== -->
     <CustomSection />
 
-    <!-- ====== 手作教學與研習邀約 Workshop ====== -->
-    <section id="workshop" class="section">
+    <!-- ====== 手作教學與團體研習 Workshop (W2-A) ====== -->
+    <WorkshopSection />
+
+    <!-- ====== 官方社群與賣場 Contact（無框開放式雙軌結尾） ====== -->
+    <section id="contact" class="section section-tinted contact-open">
       <div class="container">
-        <div class="section-header is-centered reveal">
-          <span class="eyebrow">WORKSHOP &amp; TEACHING</span>
-          <h2 class="section-title">團體手作教學與研習邀約</h2>
-          <p class="section-lead">
-            歡迎各級學校教師增能研習、機關社團與企業福委會邀約合作，用一場輕鬆療癒的布作體驗，讓每位參與者都能親手完成實用的專屬作品。
-          </p>
-        </div>
-
-        <div class="workshop-grid reveal">
-          <article class="workshop-card">
-            <div class="workshop-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path>
-                <line x1="16" y1="8" x2="2" y2="22"></line>
-                <line x1="17.5" y1="15" x2="9" y2="15"></line>
-              </svg>
-            </div>
-            <h3>零基礎也能輕鬆上手</h3>
-            <p>
-              從基本針法、對齊技巧到收尾裝飾循序引導，沒有縫紉經驗的學員也能在 2～3 小時內安心完成屬於自己的成品。
+        <div class="contact-open-grid reveal">
+          <div class="contact-intro">
+            <p class="contact-kicker">FOLLOW &amp; SHOP</p>
+            <h2 class="section-title">追蹤創作與選購方式</h2>
+            <p class="contact-lead">
+              最新布花與手作日常都在這裡，歡迎隨時來逛逛或私訊聊聊。
             </p>
-          </article>
-
-          <article class="workshop-card">
-            <div class="workshop-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-                <line x1="12" y1="22.08" x2="12" y2="12"></line>
-              </svg>
-            </div>
-            <h3>講師全套備料與課前選樣</h3>
-            <p>
-              依人數與課程時數提前裁切布料、鋪棉、皮革提把、壓釦與包布釦等配件，另可搭配線上選樣工具讓學員課前挑選款式。
-            </p>
-          </article>
-
-          <article class="workshop-card">
-            <div class="workshop-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="18" rx="2"></rect>
-                <line x1="16" y1="2" x2="16" y2="6"></line>
-                <line x1="8" y1="2" x2="8" y2="6"></line>
-                <line x1="3" y1="10" x2="21" y2="10"></line>
-              </svg>
-            </div>
-            <h3>多元實用體驗課品項</h3>
-            <p>
-              熱門體驗品項包含防刮鑰匙包、掛式面紙套、桌上面紙套、拉鍊零錢包與節慶香包等，可依預算與時間彈性客製課程內容。
-            </p>
-          </article>
-        </div>
-
-        <div class="workshop-cta-banner reveal">
-          <div>
-            <h3>想為學校或團隊安排一場溫柔的手作時光？</h3>
-            <p>歡迎透過 Instagram 私訊告知預計日期、參與人數與想了解的課程方向，婉碧老師將為您規劃合適的體驗方案。</p>
           </div>
-          <a
-            href={siteConfig.links.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-banner-light"
-          >
-            IG 私訊洽詢課程
-          </a>
-        </div>
-      </div>
-    </section>
 
-    <!-- ====== 官方社群與賣場 Contact ====== -->
-    <section id="contact" class="section section-tinted">
-      <div class="container">
-        <div class="section-header is-centered reveal">
-          <span class="eyebrow">FOLLOW &amp; SHOP</span>
-          <h2 class="section-title">追蹤最新創作與選購方式</h2>
-          <p class="section-lead">
-            最新布花上架、日常手作紀錄都在 Instagram；喜歡的作品歡迎到 Pinkoi 設計館選購，或直接私訊聊聊客製與課程邀約。
-          </p>
-        </div>
-
-        <div class="channels-grid reveal">
-          <a
-            href={siteConfig.links.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="channel-card"
-          >
-            <div>
-              <div class="channel-head">
-                <span class="channel-icon is-ig" aria-hidden="true">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <div class="contact-tracks" aria-label="官方社群與賣場管道">
+            <a
+              href={siteConfig.links.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-track"
+            >
+              <div class="contact-track-main">
+                <span class="contact-track-icon is-ig" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
                     <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
                     <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
                   </svg>
                 </span>
-                <div>
-                  <h3 class="channel-name">Instagram</h3>
-                  <span class="channel-handle">{siteConfig.links.instagramHandle}</span>
+                <div class="contact-track-copy">
+                  <div class="contact-track-head">
+                    <span class="contact-track-name">Instagram</span>
+                    <span class="contact-track-handle">{siteConfig.links.instagramHandle}</span>
+                  </div>
+                  <span class="contact-track-desc">新品布花・客製私訊・日常攝影</span>
                 </div>
               </div>
-              <hr class="stitch-divider" />
-              <p class="channel-desc">
-                追蹤最新布作上架、小物選布區與四季生活攝影；客製訂製或研習邀約歡迎直接私訊。
-              </p>
-            </div>
-            <span class="channel-link-arrow">
-              前往 Instagram
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
-            </span>
-          </a>
+              <span class="contact-track-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4.5 11.5l7-7"></path>
+                  <path d="M5.75 4.5h5.75v5.75"></path>
+                </svg>
+              </span>
+            </a>
 
-          <a
-            href={siteConfig.links.pinkoi}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="channel-card is-pinkoi-card"
-          >
-            <div>
-              <div class="channel-head">
-                <span class="channel-icon is-pinkoi" aria-hidden="true">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <a
+              href={siteConfig.links.pinkoi}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-track is-pinkoi"
+            >
+              <div class="contact-track-main">
+                <span class="contact-track-icon is-pinkoi" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
                     <line x1="3" y1="6" x2="21" y2="6"></line>
                     <path d="M16 10a4 4 0 0 1-8 0"></path>
                   </svg>
                 </span>
-                <div>
-                  <h3 class="channel-name">Pinkoi 設計館</h3>
-                  <span class="channel-handle">{siteConfig.links.pinkoiStore}</span>
+                <div class="contact-track-copy">
+                  <div class="contact-track-head">
+                    <span class="contact-track-name">Pinkoi 設計館</span>
+                    <span class="contact-track-handle">{siteConfig.links.pinkoiStore}</span>
+                  </div>
+                  <span class="contact-track-desc">現貨包袋與生活小物線上選購</span>
                 </div>
               </div>
-              <hr class="stitch-divider" />
-              <p class="channel-desc">
-                線上瀏覽現貨布袋、面紙套與生活小物，享有完善線上結帳與安心寄送服務。
-              </p>
-            </div>
-            <span class="channel-link-arrow">
-              逛逛 Pinkoi 設計館
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
-            </span>
-          </a>
+              <span class="contact-track-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4.5 11.5l7-7"></path>
+                  <path d="M5.75 4.5h5.75v5.75"></path>
+                </svg>
+              </span>
+            </a>
+          </div>
         </div>
       </div>
     </section>

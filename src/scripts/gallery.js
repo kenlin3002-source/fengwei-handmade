@@ -5,7 +5,7 @@
 
 import { siteConfig } from '../data/siteConfig.js';
 import { works as defaultWorks } from '../data/works.js';
-import { withBase } from '../utils/url.js';
+import { getWorkImages } from '../utils/url.js';
 
 export const gallery = (function () {
   let activeCategory = 'featured';
@@ -13,7 +13,8 @@ export const gallery = (function () {
   let worksData = null;
   let currentFeaturedSample = null;
   let lightboxRef = null;
-  let filterBarEl, featuredToolbarEl, tagBarEl, gridEl;
+  let filterBarEl, filterTrackEl, filterIndicatorEl, featuredToolbarEl, tagBarEl, gridEl, portalBtnEl;
+  let indicatorReady = false;
 
   /**
    * 資料讀取層（Data Accessor）：
@@ -36,22 +37,6 @@ export const gallery = (function () {
       return siteConfig.getCategoryLabel(categoryId);
     }
     return '';
-  }
-
-  function resolveImageUrl(path) {
-    if (!path) return '';
-    if (/^(https?:|data:|\/)/i.test(path)) return path;
-    return withBase(path);
-  }
-
-  function getWorkImages(item) {
-    const raw =
-      item && Array.isArray(item.images) && item.images.length > 0
-        ? item.images
-        : item && item.image
-          ? [item.image]
-          : [];
-    return raw.map(resolveImageUrl);
   }
 
   function getFeaturedLimit() {
@@ -232,71 +217,102 @@ export const gallery = (function () {
     }
   }
 
-  function createZoomIcon() {
-    const svgNS = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(svgNS, 'svg');
-    svg.setAttribute('width', '16');
-    svg.setAttribute('height', '16');
-    svg.setAttribute('viewBox', '0 0 24 24');
-    svg.setAttribute('fill', 'none');
-    svg.setAttribute('stroke', 'currentColor');
-    svg.setAttribute('stroke-width', '2.2');
-    svg.setAttribute('stroke-linecap', 'round');
-    svg.setAttribute('stroke-linejoin', 'round');
+  function positionFilterIndicator(instant) {
+    if (!filterTrackEl || !filterIndicatorEl) return;
+    const activeBtn = filterTrackEl.querySelector('.filter-btn.is-active');
+    if (!activeBtn) {
+      filterIndicatorEl.style.opacity = '0';
+      return;
+    }
 
-    const circle = document.createElementNS(svgNS, 'circle');
-    circle.setAttribute('cx', '11');
-    circle.setAttribute('cy', '11');
-    circle.setAttribute('r', '8');
-    svg.appendChild(circle);
+    const left = activeBtn.offsetLeft;
+    const top = activeBtn.offsetTop;
+    const width = activeBtn.offsetWidth;
+    const height = activeBtn.offsetHeight;
+    if (!width || !height) return;
 
-    [
-      ['21', '21', '16.65', '16.65'],
-      ['11', '8', '11', '14'],
-      ['8', '11', '14', '11'],
-    ].forEach(function (coords) {
-      const line = document.createElementNS(svgNS, 'line');
-      line.setAttribute('x1', coords[0]);
-      line.setAttribute('y1', coords[1]);
-      line.setAttribute('x2', coords[2]);
-      line.setAttribute('y2', coords[3]);
-      svg.appendChild(line);
-    });
+    if (instant) {
+      filterIndicatorEl.classList.add('is-instant');
+    }
+    filterIndicatorEl.style.width = width + 'px';
+    filterIndicatorEl.style.height = height + 'px';
+    filterIndicatorEl.style.transform = 'translate3d(' + left + 'px, ' + top + 'px, 0)';
+    filterIndicatorEl.style.opacity = '1';
 
-    return svg;
+    if (instant) {
+      window.requestAnimationFrame(function () {
+        filterIndicatorEl.classList.remove('is-instant');
+      });
+    }
   }
 
-  function renderFilters() {
+  function renderFilters(fromUserClick) {
     const categories = (siteConfig && siteConfig.categories) || [];
-    filterBarEl.textContent = '';
 
-    categories.forEach(function (cat) {
-      const count = countByCategory(cat.id);
-      const isSelected = !activeTag && cat.id === activeCategory;
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'filter-btn' + (isSelected ? ' is-active' : '');
-      btn.dataset.category = cat.id;
-      btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+    if (!filterTrackEl || !filterBarEl.contains(filterTrackEl)) {
+      filterBarEl.textContent = '';
+      filterTrackEl = document.createElement('div');
+      filterTrackEl.className = 'filter-track';
 
-      const labelSpan = document.createElement('span');
-      labelSpan.textContent = cat.label;
-      const countSpan = document.createElement('span');
-      countSpan.className = 'filter-count';
-      countSpan.textContent = String(count);
+      filterIndicatorEl = document.createElement('span');
+      filterIndicatorEl.className = 'filter-indicator';
+      filterIndicatorEl.setAttribute('aria-hidden', 'true');
+      filterTrackEl.appendChild(filterIndicatorEl);
 
-      btn.appendChild(labelSpan);
-      btn.appendChild(countSpan);
+      categories.forEach(function (cat) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'filter-btn';
+        btn.dataset.category = cat.id;
 
-      btn.addEventListener('click', function () {
-        activeCategory = cat.id;
-        activeTag = '';
-        renderAll({ type: 'category', id: cat.id });
-        syncFilterUrl('push');
+        const labelSpan = document.createElement('span');
+        labelSpan.className = 'filter-label';
+        labelSpan.textContent = cat.label;
+
+        const countSpan = document.createElement('span');
+        countSpan.className = 'filter-count';
+
+        btn.appendChild(labelSpan);
+        btn.appendChild(countSpan);
+
+        btn.addEventListener('click', function () {
+          activeCategory = cat.id;
+          activeTag = '';
+          renderAll({ type: 'category', id: cat.id }, true);
+          syncFilterUrl('push');
+        });
+
+        filterTrackEl.appendChild(btn);
       });
 
-      filterBarEl.appendChild(btn);
+      filterBarEl.appendChild(filterTrackEl);
+    }
+
+    const btns = filterTrackEl.querySelectorAll('.filter-btn');
+    let activeBtnEl = null;
+    btns.forEach(function (btn) {
+      const catId = btn.dataset.category;
+      const count = countByCategory(catId);
+      const isSelected = !activeTag && catId === activeCategory;
+      btn.classList.toggle('is-active', isSelected);
+      btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+      const countEl = btn.querySelector('.filter-count');
+      if (countEl) countEl.textContent = String(count);
+      if (isSelected) activeBtnEl = btn;
     });
+
+    positionFilterIndicator(!indicatorReady);
+    indicatorReady = true;
+
+    if (fromUserClick && activeBtnEl && filterBarEl.scrollWidth > filterBarEl.clientWidth) {
+      const reduceMotion =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      activeBtnEl.scrollIntoView({
+        behavior: reduceMotion ? 'auto' : 'smooth',
+        inline: 'center',
+        block: 'nearest',
+      });
+    }
   }
 
   function createShuffleIcon() {
@@ -328,7 +344,6 @@ export const gallery = (function () {
     featuredToolbarEl.textContent = '';
 
     const poolSize = getFeaturedPool().length;
-    const shownCount = getFeaturedWorks().length;
     const shouldShow = !activeTag && activeCategory === 'featured' && poolSize > 1;
 
     if (!shouldShow) {
@@ -338,27 +353,18 @@ export const gallery = (function () {
 
     featuredToolbarEl.classList.add('is-visible');
 
-    const hint = document.createElement('span');
-    hint.textContent =
-      poolSize > shownCount
-        ? '從 ' + poolSize + ' 件精選作品中隨機策展 ' + shownCount + ' 件'
-        : '精選 ' + shownCount + ' 件代表作品';
-
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.id = 'shuffleFeaturedBtn';
     btn.className = 'featured-shuffle-btn';
+    btn.setAttribute('aria-label', '換一批精選');
+    btn.title = '換一批精選';
     btn.appendChild(createShuffleIcon());
-
-    const btnLabel = document.createElement('span');
-    btnLabel.textContent = '換一批精選';
-    btn.appendChild(btnLabel);
 
     btn.addEventListener('click', function () {
       reshuffleFeatured({ type: 'shuffle' });
     });
 
-    featuredToolbarEl.appendChild(hint);
     featuredToolbarEl.appendChild(btn);
   }
 
@@ -435,6 +441,12 @@ export const gallery = (function () {
     renderActiveTagBar(list.length);
     gridEl.textContent = '';
 
+    // 精選作品 12 件於桌機啟用雜誌非對稱策展格（第 1 件 2×2 主角＋其餘 11 件 = 整齊 5 排零空格）
+    gridEl.classList.toggle(
+      'is-editorial',
+      !activeTag && activeCategory === 'featured' && list.length === 12
+    );
+
     if (!list.length) {
       renderEmptyState();
       return;
@@ -443,6 +455,7 @@ export const gallery = (function () {
     list.forEach(function (item, idx) {
       const card = document.createElement('article');
       card.className = 'work-card';
+      card.style.setProperty('--card-delay', Math.min(idx * 26, 220) + 'ms');
 
       // 縮圖區
       const images = getWorkImages(item);
@@ -458,15 +471,6 @@ export const gallery = (function () {
         img.style.objectPosition = item.thumbPosition;
       }
 
-      const catBadge = document.createElement('span');
-      catBadge.className = 'work-cat-badge';
-      catBadge.textContent = getCategoryLabel(item.category);
-
-      const zoomHint = document.createElement('span');
-      zoomHint.className = 'work-zoom-hint';
-      zoomHint.setAttribute('aria-hidden', 'true');
-      zoomHint.appendChild(createZoomIcon());
-
       thumb.appendChild(img);
       if (images.length > 1) {
         card.classList.add('has-multi');
@@ -480,15 +484,13 @@ export const gallery = (function () {
           secondaryImg.style.objectPosition = item.thumbPosition;
         }
         thumb.appendChild(secondaryImg);
-      }
-      thumb.appendChild(catBadge);
-      if (images.length > 1) {
+
         const multiBadge = document.createElement('span');
         multiBadge.className = 'work-multi-badge';
-        multiBadge.textContent = images.length + ' 張照片';
+        multiBadge.setAttribute('aria-label', '共 ' + images.length + ' 張照片');
+        multiBadge.textContent = '1 / ' + images.length;
         thumb.appendChild(multiBadge);
       }
-      thumb.appendChild(zoomHint);
 
       // 內容區（將開燈箱的 button 放在標題內，配合 CSS stretched-link，避免巢狀互動元件）
       const body = document.createElement('div');
@@ -510,14 +512,17 @@ export const gallery = (function () {
       });
       titleEl.appendChild(triggerBtn);
 
-      const descEl = document.createElement('p');
-      descEl.className = 'work-desc';
-      descEl.textContent = item.shortDesc;
-
       const tagsWrap = document.createElement('div');
       tagsWrap.className = 'work-card-tags';
 
-      (item.tags || []).forEach(function (t) {
+      // 首頁展卡保留至多 3 顆精簡標籤（若篩選中標籤在後段則優先保留），完整敘述收斂至燈箱內
+      const allTags = Array.isArray(item.tags) ? item.tags : [];
+      let visibleTags = allTags.slice(0, 3);
+      if (activeTag && allTags.indexOf(activeTag) >= 3) {
+        visibleTags = allTags.slice(0, 2).concat([activeTag]);
+      }
+
+      visibleTags.forEach(function (t) {
         const tagBtn = document.createElement('button');
         tagBtn.type = 'button';
         tagBtn.className = 'work-card-tag' + (t === activeTag ? ' is-active' : '');
@@ -529,7 +534,6 @@ export const gallery = (function () {
       });
 
       body.appendChild(titleEl);
-      body.appendChild(descEl);
       body.appendChild(tagsWrap);
 
       card.appendChild(thumb);
@@ -553,10 +557,20 @@ export const gallery = (function () {
     }
   }
 
-  function renderAll(focusTarget) {
-    renderFilters();
+  function syncPortalRoute() {
+    if (!portalBtnEl) return;
+    if (!activeTag && activeCategory && activeCategory !== 'featured') {
+      portalBtnEl.setAttribute('data-future-route', '/products?cat=' + activeCategory);
+    } else {
+      portalBtnEl.setAttribute('data-future-route', '/products');
+    }
+  }
+
+  function renderAll(focusTarget, fromUserClick) {
+    renderFilters(Boolean(fromUserClick));
     renderFeaturedToolbar();
     renderGrid();
+    syncPortalRoute();
     restoreFocus(focusTarget);
   }
 
@@ -636,10 +650,32 @@ export const gallery = (function () {
     featuredToolbarEl = document.getElementById('featuredToolbar');
     tagBarEl = document.getElementById('activeTagBar');
     gridEl = document.getElementById('galleryGrid');
+    portalBtnEl = document.getElementById('worksPortalBtn');
     if (!filterBarEl || !gridEl) return;
 
     applyStateFromUrl();
     window.addEventListener('popstate', applyStateFromUrl);
+
+    let resizeTick = false;
+    window.addEventListener(
+      'resize',
+      function () {
+        if (!resizeTick) {
+          resizeTick = true;
+          window.requestAnimationFrame(function () {
+            resizeTick = false;
+            positionFilterIndicator(true);
+          });
+        }
+      },
+      { passive: true }
+    );
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        positionFilterIndicator(true);
+      });
+    }
   }
 
   return {

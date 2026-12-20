@@ -1,207 +1,208 @@
 ---
-import { siteConfig } from '../data/siteConfig.js';
+import { withBase } from '../utils/url.js';
 
-const steps = [
+const fabrics = [
   {
-    num: '01',
-    nodeLabel: '挑選版型與布花',
-    kicker: '步驟一 · 選品與挑布',
-    title: '挑選喜愛的版型與布花',
-    desc: '先在上方精選作品中挑出順手的包袋或生活小物版型，再到 Instagram 精選「小物選布區／布花色」物色讓你心動的貓咪、花卉或素雅織紋布料。',
-    note: '可先記下 1～2 塊心儀花色，私訊時更容易確認布料餘量。',
+    id: 'cats',
+    name: '手繪黑白小貓',
+    material: '原色棉麻',
+    image: withBase('assets/images/fabrics/fabric-cats.jpg'),
+    alt: '原色棉麻底手繪黑白小貓原布實拍',
+    pos: '50% 52%',
+    ambient: '#E5DAC8',
   },
   {
-    num: '02',
-    nodeLabel: '確認尺寸與細節',
-    kicker: '步驟二 · 討論與定案',
-    title: '私訊確認尺寸與細節',
-    desc: '透過 Instagram 私訊或 Pinkoi 設計館聊聊告知婉碧老師想搭配的品項與花色，一起確認布料庫存、內裡配色、尺寸微調與預計製作期。',
-    note: '所有細節確認後才會排單製作，不必擔心選錯尺寸或配色。',
+    id: 'sage-bear',
+    name: '鼠尾草綠白熊',
+    material: '日系棉麻',
+    image: withBase('assets/images/fabrics/fabric-sage-bear.jpg'),
+    alt: '鼠尾草綠底線條白熊原布實拍',
+    pos: '52% 52%',
+    ambient: '#B8CDB3',
   },
   {
-    num: '03',
-    nodeLabel: '手工車縫安心寄達',
-    kicker: '步驟三 · 縫製與寄送',
-    title: '細心裁切車縫、安心寄達',
-    desc: '依序為你手工裁片對花、鋪棉壓線與細緻收尾；每一塊布花的裁切位置皆略有不同，完成後妥善包裝，將獨一無二的布作寄進你的日常。',
-    note: '每件作品皆為逐件手工縫製，帶著最剛好的手作溫度送達。',
+    id: 'coral-dots',
+    name: '暖粉水彩果實',
+    material: '亞麻混紡',
+    image: withBase('assets/images/fabrics/fabric-coral-dots.jpg'),
+    alt: '暖粉色水彩圓果實亞麻混紡原布實拍',
+    pos: '50% 50%',
+    ambient: '#EBC2B6',
+  },
+  {
+    id: 'indigo-bloom',
+    name: '靛藍森系花卉',
+    material: '原色棉麻',
+    image: withBase('assets/images/fabrics/fabric-indigo-bloom.jpg'),
+    alt: '靛藍與灰藍森林系花卉棉麻原布實拍',
+    pos: '50% 50%',
+    ambient: '#B7C7D8',
+  },
+  {
+    id: 'nordic-flora',
+    name: '北歐晴藍黃花',
+    material: '日系厚棉麻',
+    image: withBase('assets/images/fabrics/fabric-nordic-flora.jpg'),
+    alt: '霧藍底芥末黃與白花北歐風厚棉麻原布實拍',
+    pos: '50% 50%',
+    ambient: '#DFCE9F',
+  },
+  {
+    id: 'navy-poppy',
+    name: '深藍橘心大花',
+    material: '挺括厚棉',
+    image: withBase('assets/images/fabrics/fabric-navy-poppy.jpg'),
+    alt: '深藍花瓣搭配橘紅花心大花原布實拍',
+    pos: '50% 52%',
+    ambient: '#DDB2A0',
   },
 ];
 ---
 
-<section id="custom" class="section section-tinted custom-theatre" data-custom-section>
+<section
+  id="custom"
+  class="section section-tinted custom-atelier"
+  data-custom-c1
+  style={`--ambient-color: ${fabrics[0].ambient};`}
+>
+  <div class="atelier-ambient" aria-hidden="true"></div>
   <div class="container">
-    <!-- 頂部置中標題與簡短引言 -->
-    <header class="custom-head">
-      <span class="eyebrow is-clay">CUSTOM FABRIC</span>
+    <!-- 極簡標題（零長段落說明，讓原布自己說話） -->
+    <header class="atelier-head">
+      <p class="atelier-kicker">CUSTOM FABRIC</p>
       <h2 class="section-title">
         <span class="title-chunk">專屬客製選布，</span><span class="title-chunk">縫出你的命定花色</span>
       </h2>
-      <p class="section-lead">
-        喜歡某個包款版型，卻想換成自己最愛的貓咪、花卉或素雅織紋嗎？跟著三步手縫節奏，為日常量身訂製專屬布作。
-      </p>
     </header>
 
-    <!-- 桌機／平板版（> 768px）：橫向手縫線時間軸＋暖紙感焦點面板 -->
-    <div class="stitch-timeline" data-custom-timeline style="--progress: 0%; --active-step: 0;">
-      <div class="stitch-track-wrap" role="tablist" aria-label="客製選布三步驟">
-        <!-- SVG 雙層手縫線進度條（精準連接第 1 節點中心至第 3 節點中心） -->
-        <div class="stitch-svg-wrap" aria-hidden="true">
-          <svg class="stitch-svg" viewBox="0 0 600 8" preserveAspectRatio="none">
-            <line x1="0" y1="4" x2="600" y2="4" class="stitch-line-bg" />
-          </svg>
-          <svg class="stitch-svg stitch-svg-progress" viewBox="0 0 600 8" preserveAspectRatio="none">
-            <line x1="0" y1="4" x2="600" y2="4" class="stitch-line-active" />
-          </svg>
+    <!-- Apple 式互動原布微距展示幕 -->
+    <div class="atelier-showcase">
+      <div class="fabric-stage" data-fabric-stage>
+        {fabrics.map((fabric, idx) => (
+          <img
+            src={fabric.image}
+            alt={fabric.alt}
+            loading={idx === 0 ? 'eager' : 'lazy'}
+            class:list={['fabric-slide', idx === 0 && 'is-active']}
+            style={`object-position: ${fabric.pos};`}
+            data-fabric-slide={idx}
+          />
+        ))}
+
+        <!-- 右上角桌機微距微標（滑入才浮現） -->
+        <span class="fabric-loupe-tag" aria-hidden="true">織紋微距</span>
+
+        <!-- 左下角柔和霧面布標 -->
+        <div class="fabric-plate" aria-live="polite">
+          <span class="fabric-plate-name" data-fabric-name>{fabrics[0].name}</span>
+          <span class="fabric-plate-sep" aria-hidden="true">·</span>
+          <span class="fabric-plate-mat" data-fabric-mat>{fabrics[0].material}</span>
         </div>
 
-        {steps.map((step, idx) => (
-          <button
-            type="button"
-            role="tab"
-            id={`custom-tab-${idx}`}
-            aria-selected={idx === 0 ? 'true' : 'false'}
-            aria-controls={`custom-panel-${idx}`}
-            tabindex={idx === 0 ? 0 : -1}
-            class:list={['stitch-node', idx === 0 && 'is-active']}
-            data-step-btn={idx}
-          >
-            <span class="stitch-dot" aria-hidden="true">{step.num}</span>
-            <span class="stitch-node-label">{step.nodeLabel}</span>
-          </button>
-        ))}
+        <!-- 右下角張數微標 -->
+        <span class="fabric-counter" data-fabric-counter>01 / 06</span>
       </div>
 
-      <!-- 暖紙感當前步驟焦點面板 -->
-      <div class="stitch-stage">
-        <!-- 巨大襯線浮水印數字（垂直滑動過渡） -->
-        <div class="stage-watermark" aria-hidden="true">
-          <div class="watermark-reel">
-            {steps.map((step) => (
-              <span class="watermark-num">{step.num}</span>
-            ))}
-          </div>
-        </div>
-
-        <!-- 三步驟內容切換層（同格疊加保持 0px 高度跳動） -->
-        <div class="stage-panels">
-          {steps.map((step, idx) => (
-            <div
-              role="tabpanel"
-              id={`custom-panel-${idx}`}
-              aria-labelledby={`custom-tab-${idx}`}
-              aria-hidden={idx === 0 ? 'false' : 'true'}
-              class:list={['stage-panel', idx === 0 && 'is-active']}
-              data-step-panel={idx}
+      <!-- Apple 式圓形真實布料色票列 -->
+      <div class="swatch-dock">
+        <div class="swatch-rail" role="tablist" aria-label="預覽客製布花">
+          {fabrics.map((fabric, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              aria-label={`${fabric.name}（${fabric.material}）`}
+              tabindex={idx === 0 ? 0 : -1}
+              class:list={['swatch-btn', idx === 0 && 'is-active']}
+              data-swatch-btn={idx}
+              data-swatch-id={fabric.id}
+              data-swatch-name={fabric.name}
+              data-swatch-mat={fabric.material}
+              data-swatch-ambient={fabric.ambient}
             >
-              <span class="stage-kicker">{step.kicker}</span>
-              <h3 class="stage-title">{step.title}</h3>
-              <p class="stage-desc">{step.desc}</p>
-              <p class="stage-note">
-                <span class="stage-note-dot" aria-hidden="true"></span>
-                <span>{step.note}</span>
-              </p>
-            </div>
+              <span class="swatch-clip">
+                <img src={fabric.image} alt="" loading="lazy" />
+              </span>
+            </button>
           ))}
         </div>
 
-        <!-- 底部進度與下一步引導 -->
-        <div class="stage-footer">
-          <span class="stage-progress-text" data-stage-counter>01 / 03</span>
+        <!-- 極簡一行節奏（無方框、無長文） -->
+        <p class="atelier-rhythm" aria-label="客製三步驟">
+          <span>挑布花</span>
+          <span class="rhythm-dash" aria-hidden="true"></span>
+          <span>私訊確認</span>
+          <span class="rhythm-dash" aria-hidden="true"></span>
+          <span>手工車縫寄達</span>
+        </p>
+
+        <!-- 底部純粹單一主入口（方案 C1：訂製須知與 IG 歸位至工坊頁與 Contact） -->
+        <div class="atelier-actions">
           <button
+            id="customWorkshopBtn"
             type="button"
-            class="stage-next-btn"
-            data-stage-next
-            aria-label="前往步驟 02：確認尺寸與細節"
+            class="btn btn-primary"
+            aria-disabled="true"
+            data-future-route={`/fabrics?pick=${fabrics[0].id}`}
+            data-soon-label="線上選布工坊"
           >
-            <span data-stage-next-label>下一步</span>
-            <span class="stage-next-arrow" data-stage-next-arrow aria-hidden="true">→</span>
+            <span>進入線上選布工坊</span>
+            <svg class="icon-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3.5 8h9"></path>
+              <path d="M8.75 4.25L12.5 8l-3.75 3.75"></path>
+            </svg>
           </button>
         </div>
       </div>
-    </div>
-
-    <!-- 手機版（≤ 768px）：直向手縫線手風琴 -->
-    <div class="stitch-accordion" data-custom-accordion>
-      {steps.map((step, idx) => (
-        <div class:list={['acc-item', idx === 0 && 'is-open']} data-acc-item={idx}>
-          <button
-            type="button"
-            class="acc-trigger"
-            aria-expanded={idx === 0 ? 'true' : 'false'}
-            aria-controls={`custom-acc-panel-${idx}`}
-            data-acc-btn={idx}
-          >
-            <span class="acc-dot" aria-hidden="true">{step.num}</span>
-            <span class="acc-head-text">
-              <span class="acc-kicker">{step.kicker}</span>
-              <span class="acc-title">{step.nodeLabel}</span>
-            </span>
-            <span class="acc-chevron" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </span>
-          </button>
-
-          <div
-            id={`custom-acc-panel-${idx}`}
-            class="acc-body-wrap"
-            aria-hidden={idx === 0 ? 'false' : 'true'}
-            data-acc-panel={idx}
-          >
-            <div class="acc-body-inner">
-              <div class="acc-card">
-                <span class="acc-watermark" aria-hidden="true">{step.num}</span>
-                <p class="acc-desc">{step.desc}</p>
-                <p class="acc-note">{step.note}</p>
-                <div class="acc-card-footer">
-                  <button
-                    type="button"
-                    class="acc-next-btn"
-                    data-acc-next={idx}
-                  >
-                    {idx < steps.length - 1 ? '下一步 →' : '回到第一步 ↺'}
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      ))}
-    </div>
-
-    <!-- 底部按鈕接口（IG 私訊＋未來線上選布工坊預留位） -->
-    <div class="custom-cta-bar">
-      <a
-        href={siteConfig.links.instagram}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn btn-primary"
-      >
-        前往 IG 挑布私訊
-      </a>
-      <button
-        type="button"
-        class="btn btn-portal-soon"
-        aria-disabled="true"
-      >
-        線上選布工坊（即將上線）
-      </button>
     </div>
   </div>
 </section>
 
 <style>
-  .custom-theatre {
-    overflow-x: clip;
+  .custom-atelier {
+    overflow: hidden;
   }
 
-  /* ====== 置中標題與引言 ====== */
-  .custom-head {
-    max-width: 640px;
-    margin: 0 auto clamp(34px, 4.5vw, 52px);
+  /* 隨花布呼吸變色的柔霧環境光（Apple 切色氛圍光效） */
+  .atelier-ambient {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: min(980px, 92vw);
+    height: 460px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background-color: var(--ambient-color, #E5DAC8);
+    filter: blur(88px);
+    opacity: 0.36;
+    pointer-events: none;
+    z-index: 0;
+    transition: background-color 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* 極微晨光環境色層（疊加暖米白窗光） */
+  .custom-atelier::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background: radial-gradient(
+      ellipse 72% 58% at 50% 42%,
+      rgba(255, 253, 247, 0.44) 0%,
+      rgba(255, 253, 247, 0) 72%
+    );
+  }
+
+  .custom-atelier > .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ====== 極簡標題 ====== */
+  .atelier-head {
     text-align: center;
+    margin: 0 auto clamp(28px, 4vw, 44px);
     opacity: 0;
     transform: translateY(14px);
     transition:
@@ -209,753 +210,606 @@ const steps = [
       transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .custom-head .section-lead {
-    text-wrap: balance;
+  .custom-atelier.is-entered .atelier-head {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .atelier-kicker {
+    margin: 0 0 12px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    color: var(--clay-deep);
+    text-transform: uppercase;
+  }
+
+  .atelier-head .section-title {
+    margin: 0;
   }
 
   .title-chunk {
     display: inline-block;
   }
 
-  .custom-theatre.is-entered .custom-head {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* ====== 桌機橫向手縫線時間軸 ====== */
-  .stitch-timeline {
-    max-width: 880px;
+  /* ====== 原布微距展示幕 ====== */
+  .atelier-showcase {
+    max-width: 920px;
     margin: 0 auto;
     opacity: 0;
     transform: translateY(18px);
     transition:
-      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) 90ms,
-      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 90ms;
+      opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 80ms,
+      transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 80ms;
   }
 
-  .custom-theatre.is-entered .stitch-timeline {
+  .custom-atelier.is-entered .atelier-showcase {
     opacity: 1;
     transform: translateY(0);
   }
 
-  .stitch-track-wrap {
+  .fabric-stage {
     position: relative;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    margin-bottom: 30px;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--radius-stage);
+    overflow: hidden;
+    background: var(--surface-stage);
+    border: 1px solid rgba(231, 221, 208, 0.9);
+    box-shadow: var(--shadow-float);
+    cursor: pointer;
   }
 
-  /* SVG 縫線進度條（精準起於第 1 欄中心 1/6，止於第 3 欄中心 5/6） */
-  .stitch-svg-wrap {
-    position: absolute;
-    top: 20px;
-    left: calc(100% / 6);
-    width: calc(100% * 2 / 3);
-    height: 8px;
-    pointer-events: none;
-    z-index: 1;
-  }
-
-  .stitch-svg {
+  .fabric-slide {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    display: block;
-    overflow: visible;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.04);
+    transform-origin: var(--mx, 50%) var(--my, 50%);
+    z-index: 1;
+    pointer-events: none;
+    transition:
+      opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .stitch-line-bg {
-    stroke: var(--stitch);
-    stroke-width: 2;
-    stroke-dasharray: 6 6;
-    stroke-linecap: round;
-    vector-effect: non-scaling-stroke;
-  }
-
-  .stitch-svg-progress {
-    clip-path: inset(0 calc(100% - var(--progress, 0%)) 0 0);
-    transition: clip-path 0.62s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .stitch-line-active {
-    stroke: var(--clay);
-    stroke-width: 2.4;
-    stroke-dasharray: 7 5;
-    stroke-linecap: round;
-    vector-effect: non-scaling-stroke;
-  }
-
-  /* 節點按鈕 */
-  .stitch-node {
-    position: relative;
+  .fabric-slide.is-active {
+    opacity: 1;
+    transform: scale(1);
     z-index: 2;
-    appearance: none;
-    border: 0;
-    background: transparent;
-    padding: 0 8px 4px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    cursor: pointer;
-    text-align: center;
   }
 
-  .stitch-node:focus-visible {
-    outline: none;
+  /* 桌機畫面內極柔和微距賞紋手感（1.16× 阻尼跟隨，克制不擋畫面） */
+  @media (hover: hover) and (pointer: fine) and (min-width: 641px) {
+    .fabric-stage.is-loupe .fabric-slide.is-active {
+      transform: scale(1.16);
+      transition:
+        opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
   }
 
-  .stitch-node:focus-visible .stitch-dot {
-    outline: 2px solid var(--sage);
-    outline-offset: 4px;
+  /* 右上桌機微距光學微標（滑入賞紋時柔和淡出） */
+  .fabric-loupe-tag {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    z-index: 4;
+    padding: 5px 11px;
+    border-radius: var(--radius-pill);
+    background: rgba(42, 34, 26, 0.56);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: rgba(255, 253, 249, 0.94);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .stitch-dot {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: var(--bg-card);
-    border: 1.5px solid var(--border-warm);
-    box-shadow: 0 4px 14px rgba(62, 54, 46, 0.06);
+  @media (hover: hover) and (pointer: fine) and (min-width: 641px) {
+    .fabric-stage.is-loupe .fabric-loupe-tag {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* 左下霧面布標 */
+  .fabric-plate {
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    z-index: 4;
     display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    align-items: baseline;
+    gap: 8px;
+    padding: 9px 18px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 253, 249, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    box-shadow: 0 8px 24px rgba(42, 34, 26, 0.14);
+    transition: opacity 0.2s ease;
+  }
+
+  .fabric-plate.is-fading {
+    opacity: 0.3;
+  }
+
+  .fabric-plate-name {
     font-family: var(--font-serif);
     font-size: 15px;
     font-weight: 700;
     letter-spacing: 0.04em;
-    color: var(--text-muted);
-    transition:
-      background-color 0.32s ease,
-      border-color 0.32s ease,
-      color 0.32s ease,
-      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.32s ease;
-  }
-
-  .stitch-node:hover .stitch-dot {
-    border-color: var(--clay-border);
-    color: var(--clay-deep);
-    transform: translateY(-2px);
-  }
-
-  .stitch-node.is-passed .stitch-dot {
-    background: var(--sage-soft);
-    border-color: var(--sage);
-    color: var(--sage-deep);
-  }
-
-  .stitch-node.is-active .stitch-dot {
-    background: var(--clay);
-    border-color: var(--clay);
-    color: #FFFFFF;
-    box-shadow: 0 0 0 6px rgba(194, 109, 83, 0.14), 0 8px 20px rgba(194, 109, 83, 0.24);
-    transform: scale(1.04);
-  }
-
-  .stitch-node-label {
-    font-family: var(--font-serif);
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: 0.03em;
-    color: var(--text-muted);
-    transition: color 0.25s ease;
-  }
-
-  .stitch-node:hover .stitch-node-label,
-  .stitch-node.is-passed .stitch-node-label {
-    color: var(--text-sub);
-  }
-
-  .stitch-node.is-active .stitch-node-label {
     color: var(--text-main);
+  }
+
+  .fabric-plate-sep {
+    color: var(--clay);
     font-weight: 700;
   }
 
-  /* ====== 暖紙感當前步驟焦點面板 ====== */
-  .stitch-stage {
-    position: relative;
-    overflow: hidden;
-    background: var(--bg-card);
-    border: 1px solid var(--border-warm);
-    border-radius: 24px;
-    padding: clamp(32px, 4.5vw, 50px) clamp(28px, 5vw, 56px) clamp(24px, 3.5vw, 34px);
-    box-shadow: var(--shadow-soft);
+  .fabric-plate-mat {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-sub);
   }
 
-  /* 面板頂端極細手縫裝飾線 */
-  .stitch-stage::before {
-    content: '';
+  /* 右下角極簡計數 */
+  .fabric-counter {
     position: absolute;
-    top: 12px;
-    left: 20px;
     right: 20px;
-    border-top: 1px dashed rgba(216, 205, 190, 0.65);
-    pointer-events: none;
-  }
-
-  /* 巨大襯線浮水印數字（垂直捲軸過渡） */
-  .stage-watermark {
-    position: absolute;
-    right: clamp(22px, 5vw, 52px);
-    top: 46%;
-    transform: translateY(-50%);
-    height: 1.06em;
-    overflow: hidden;
+    bottom: 22px;
+    z-index: 4;
+    padding: 6px 13px;
+    border-radius: var(--radius-pill);
+    background: rgba(42, 34, 26, 0.52);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: rgba(255, 253, 249, 0.94);
     font-family: var(--font-serif);
-    font-size: clamp(112px, 15vw, 172px);
-    font-weight: 700;
-    line-height: 1.06;
-    letter-spacing: -0.02em;
-    color: rgba(194, 109, 83, 0.09);
-    pointer-events: none;
-    user-select: none;
-    z-index: 1;
-  }
-
-  .watermark-reel {
-    display: flex;
-    flex-direction: column;
-    transform: translateY(calc(var(--active-step, 0) * -1.06em));
-    transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform;
-  }
-
-  .watermark-num {
-    display: block;
-    height: 1.06em;
-    text-align: right;
-  }
-
-  /* 步驟文字層（CSS Grid 疊加防高度跳動） */
-  .stage-panels {
-    position: relative;
-    z-index: 2;
-    display: grid;
-    max-width: 570px;
-  }
-
-  .stage-panel {
-    grid-area: 1 / 1;
-    opacity: 0;
-    transform: translateY(10px);
-    visibility: hidden;
-    pointer-events: none;
-    transition:
-      opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-      visibility 0.4s ease;
-  }
-
-  .stage-panel.is-active {
-    opacity: 1;
-    transform: translateY(0);
-    visibility: visible;
-    pointer-events: auto;
-  }
-
-  .stage-kicker {
-    display: inline-block;
-    margin-bottom: 10px;
-    font-size: 12.5px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    color: var(--clay-deep);
-  }
-
-  .stage-title {
-    margin: 0 0 14px;
-    font-family: var(--font-serif);
-    font-size: clamp(21px, 2.5vw, 27px);
-    font-weight: 700;
-    line-height: 1.38;
-    letter-spacing: 0.03em;
-    color: var(--text-main);
-  }
-
-  .stage-desc {
-    margin: 0 0 18px;
-    font-size: 15.5px;
-    line-height: 1.9;
-    color: var(--text-sub);
-  }
-
-  .stage-note {
-    margin: 0;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13.5px;
-    line-height: 1.65;
-    color: var(--sage-deep);
-  }
-
-  .stage-note-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--sage);
-    flex-shrink: 0;
-  }
-
-  /* 焦點面板底部列 */
-  .stage-footer {
-    position: relative;
-    z-index: 2;
-    margin-top: 28px;
-    padding-top: 18px;
-    border-top: 1px dashed var(--stitch);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-  }
-
-  .stage-progress-text {
-    font-family: var(--font-serif);
-    font-size: 13.5px;
+    font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.1em;
-    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
   }
 
-  .stage-next-btn {
-    appearance: none;
-    border: 1px solid var(--border-warm);
-    background: var(--bg-linen);
-    color: var(--text-main);
-    border-radius: var(--radius-pill);
-    padding: 8px 18px;
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    display: inline-flex;
+  /* ====== Apple 式圓形布料色票列 ====== */
+  .swatch-dock {
+    margin-top: clamp(24px, 3.5vw, 34px);
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 7px;
-    cursor: pointer;
-    transition:
-      background-color 0.2s ease,
-      border-color 0.2s ease,
-      color 0.2s ease,
-      transform 0.18s ease;
   }
 
-  .stage-next-btn:hover {
-    background: var(--clay-soft);
-    border-color: var(--clay-border);
-    color: var(--clay-deep);
-    transform: translateX(2px);
-  }
-
-  .stage-next-btn:focus-visible {
-    outline: 2px solid var(--sage);
-    outline-offset: 3px;
-  }
-
-  .stage-next-arrow {
-    display: inline-block;
-    transition: transform 0.2s ease;
-  }
-
-  .stage-next-btn:hover .stage-next-arrow {
-    transform: translateX(3px);
-  }
-
-  /* ====== 手機直向手風琴（預設桌機隱藏） ====== */
-  .stitch-accordion {
-    display: none;
-  }
-
-  /* ====== 底部按鈕接口 ====== */
-  .custom-cta-bar {
-    margin-top: clamp(30px, 4vw, 44px);
+  .swatch-rail {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
     gap: 14px;
-    opacity: 0;
-    transform: translateY(12px);
-    transition:
-      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) 180ms,
-      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 180ms;
+    padding: 4px 0;
   }
 
-  .custom-theatre.is-entered .custom-cta-bar {
-    opacity: 1;
-    transform: translateY(0);
+  .swatch-btn {
+    appearance: none;
+    border: 0;
+    padding: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    cursor: pointer;
+    box-shadow:
+      0 0 0 1px var(--border-warm),
+      0 4px 12px rgba(62, 54, 46, 0.08);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
   }
 
-  .btn-portal-soon {
-    background: rgba(255, 253, 249, 0.68);
+  .swatch-btn:hover {
+    transform: scale(1.08);
+    box-shadow:
+      0 0 0 2px var(--bg-linen),
+      0 0 0 4px var(--clay-border),
+      0 8px 18px rgba(62, 54, 46, 0.12);
+  }
+
+  .swatch-btn.is-active {
+    transform: scale(1.1);
+    box-shadow:
+      0 0 0 3px var(--bg-linen),
+      0 0 0 5px var(--text-main),
+      0 8px 20px rgba(62, 54, 46, 0.16);
+  }
+
+  .swatch-btn:focus-visible {
+    outline: 2px solid var(--sage);
+    outline-offset: 6px;
+  }
+
+  .swatch-clip {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+  }
+
+  .swatch-clip img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(2.15);
+    pointer-events: none;
+  }
+
+  /* ====== 極簡一行節奏 ====== */
+  .atelier-rhythm {
+    margin: 26px 0 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    font-family: var(--font-serif);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
     color: var(--text-sub);
-    border: 1.5px dashed var(--stitch);
-    box-shadow: none;
-    cursor: default;
   }
 
-  .btn-portal-soon:hover,
-  .btn-portal-soon:active {
-    transform: none;
-    background: rgba(255, 253, 249, 0.68);
-    border-color: var(--stitch);
-    color: var(--text-sub);
+  .rhythm-dash {
+    width: 24px;
+    height: 1px;
+    border-top: 1.5px dashed var(--stitch);
   }
 
-  /* ====== 手機響應式（≤ 768px 切換為直向手風琴） ====== */
+  /* ====== 底部純粹單一行動按鈕 ====== */
+  .atelier-actions {
+    margin-top: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ====== 桌機單屏完整構圖（標題＋隨布環境光＋原布舞台＋色票＋主鈕一次盡收眼底） ====== */
+  @media (min-width: 769px) {
+    .custom-atelier {
+      padding-top: clamp(52px, 5.8vh, 76px);
+      padding-bottom: clamp(52px, 5.8vh, 76px);
+    }
+
+    .atelier-head {
+      margin-bottom: clamp(18px, 2.4vh, 26px);
+    }
+
+    .atelier-showcase {
+      max-width: 840px;
+    }
+
+    .fabric-stage {
+      aspect-ratio: 16 / 9;
+      max-height: clamp(310px, 46vh, 440px);
+    }
+
+    .swatch-dock {
+      margin-top: clamp(18px, 2.2vh, 24px);
+    }
+
+    .atelier-rhythm {
+      margin-top: 18px;
+    }
+
+    .atelier-actions {
+      margin-top: 20px;
+    }
+  }
+
+  /* ====== 響應式斷點 ====== */
   @media (max-width: 768px) {
-    .stitch-timeline {
-      display: none;
-    }
-
-    .stitch-accordion {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      position: relative;
-      opacity: 0;
-      transform: translateY(14px);
-      transition:
-        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) 80ms,
-        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 80ms;
-    }
-
-    .custom-theatre.is-entered .stitch-accordion {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* 左側直向手縫虛線 */
-    .stitch-accordion::before {
-      content: '';
-      position: absolute;
-      left: 19px;
-      top: 24px;
-      bottom: 24px;
-      border-left: 1.5px dashed var(--stitch);
-      pointer-events: none;
-    }
-
-    .acc-item {
-      position: relative;
-      z-index: 1;
-    }
-
-    .acc-trigger {
-      width: 100%;
-      appearance: none;
-      border: 1px solid var(--border-warm);
-      background: var(--bg-card);
-      border-radius: 16px;
-      padding: 14px 16px 14px 10px;
-      display: grid;
-      grid-template-columns: 38px 1fr 22px;
-      align-items: center;
-      gap: 12px;
-      text-align: left;
+    .fabric-stage {
+      aspect-ratio: 4 / 3;
+      border-radius: 20px;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(62, 54, 46, 0.04);
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .acc-trigger:focus-visible {
-      outline: 2px solid var(--sage);
-      outline-offset: 2px;
+    .fabric-plate {
+      left: 12px;
+      bottom: 12px;
+      max-width: calc(100% - 100px);
+      padding: 6px 12px;
+      gap: 5px;
     }
 
-    .acc-item.is-open .acc-trigger {
-      border-color: var(--clay-border);
-      border-bottom-left-radius: 0;
-      border-bottom-right-radius: 0;
-      border-bottom-style: dashed;
-      border-bottom-color: var(--stitch);
-      box-shadow: none;
+    .fabric-plate-name {
+      font-size: 13px;
+      white-space: nowrap;
     }
 
-    .acc-dot {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: var(--bg-linen);
-      border: 1.5px solid var(--border-warm);
-      color: var(--text-muted);
-      font-family: var(--font-serif);
-      font-size: 13.5px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    .fabric-plate-mat {
+      font-size: 11.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .acc-item.is-open .acc-dot {
-      background: var(--clay);
-      border-color: var(--clay);
-      color: #FFFFFF;
-    }
-
-    .acc-head-text {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-    }
-
-    .acc-kicker {
+    .fabric-counter {
+      right: 12px;
+      bottom: 13px;
+      padding: 4px 9px;
       font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      color: var(--clay-deep);
     }
 
-    .acc-title {
-      font-family: var(--font-serif);
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text-main);
+    .swatch-rail {
+      flex-wrap: nowrap;
+      gap: 10px;
     }
 
-    .acc-chevron {
-      color: var(--text-muted);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
-    }
-
-    .acc-item.is-open .acc-chevron {
-      transform: rotate(180deg);
-      color: var(--clay-deep);
-    }
-
-    .acc-body-wrap {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .acc-item.is-open .acc-body-wrap {
-      grid-template-rows: 1fr;
-    }
-
-    .acc-body-inner {
-      overflow: hidden;
-    }
-
-    .acc-card {
-      position: relative;
-      overflow: hidden;
-      background: var(--bg-card);
-      border: 1px solid var(--clay-border);
-      border-top: 0;
-      border-bottom-left-radius: 16px;
-      border-bottom-right-radius: 16px;
-      padding: 16px 18px 18px;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .acc-watermark {
-      position: absolute;
-      right: 14px;
-      top: 6px;
-      font-family: var(--font-serif);
-      font-size: 68px;
-      font-weight: 700;
-      line-height: 1;
-      color: rgba(194, 109, 83, 0.08);
-      pointer-events: none;
-      user-select: none;
-    }
-
-    .acc-desc {
-      position: relative;
-      z-index: 1;
-      margin: 0 0 12px;
-      font-size: 14.5px;
-      line-height: 1.8;
-      color: var(--text-sub);
-    }
-
-    .acc-note {
-      position: relative;
-      z-index: 1;
-      margin: 0 0 14px;
-      font-size: 13px;
-      line-height: 1.6;
-      color: var(--sage-deep);
-    }
-
-    .acc-card-footer {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      justify-content: flex-end;
-    }
-
-    .acc-next-btn {
-      appearance: none;
-      border: 1px solid var(--border-warm);
-      background: var(--bg-linen);
-      color: var(--text-main);
-      border-radius: var(--radius-pill);
-      padding: 6px 14px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .acc-next-btn:active {
-      background: var(--clay-soft);
-      border-color: var(--clay-border);
-      color: var(--clay-deep);
+    .swatch-btn {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
     }
   }
 
   @media (max-width: 480px) {
-    .custom-cta-bar {
+    .swatch-rail {
+      gap: 9px;
+    }
+
+    .swatch-btn {
+      width: 39px;
+      height: 39px;
+    }
+
+    .fabric-plate {
+      max-width: calc(100% - 92px);
+      padding: 5px 11px;
+    }
+
+    .fabric-plate-name {
+      font-size: 12.5px;
+    }
+
+    .fabric-plate-mat {
+      font-size: 11px;
+    }
+
+    .atelier-rhythm {
+      font-size: 13px;
+      gap: 8px 10px;
+    }
+
+    .rhythm-dash {
+      width: 16px;
+    }
+
+    .atelier-actions {
+      width: 100%;
       flex-direction: column;
       align-items: stretch;
     }
 
-    .custom-cta-bar .btn {
+    .atelier-actions .btn {
       width: 100%;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .custom-head,
-    .stitch-timeline,
-    .stitch-accordion,
-    .custom-cta-bar {
+    .atelier-head,
+    .atelier-showcase {
       opacity: 1;
       transform: none;
       transition: none;
     }
 
-    .stitch-svg-progress,
-    .watermark-reel,
-    .stage-panel,
-    .stitch-dot,
-    .stitch-node-label,
-    .stage-next-btn,
-    .stage-next-arrow,
-    .acc-body-wrap,
-    .acc-chevron,
-    .acc-dot {
+    .fabric-slide,
+    .fabric-plate,
+    .swatch-btn,
+    .atelier-ambient {
       transition: none;
+    }
+
+    .fabric-stage.is-loupe .fabric-slide.is-active {
+      transform: none;
     }
   }
 </style>
 
 <script>
-  function initCustomTimeline() {
-    const section = document.querySelector<HTMLElement>('[data-custom-section]');
+  function initCustomC1() {
+    const section = document.querySelector<HTMLElement>('[data-custom-c1]');
     if (!section) return;
 
-    const timeline = section.querySelector<HTMLElement>('[data-custom-timeline]');
-    const tabBtns = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-step-btn]'));
-    const panels = Array.from(section.querySelectorAll<HTMLElement>('[data-step-panel]'));
-    const counterEl = section.querySelector<HTMLElement>('[data-stage-counter]');
-    const nextBtn = section.querySelector<HTMLButtonElement>('[data-stage-next]');
-    const nextLabelEl = section.querySelector<HTMLElement>('[data-stage-next-label]');
-    const nextArrowEl = section.querySelector<HTMLElement>('[data-stage-next-arrow]');
+    const stage = section.querySelector<HTMLElement>('[data-fabric-stage]');
+    const slides = Array.from(section.querySelectorAll<HTMLImageElement>('[data-fabric-slide]'));
+    const buttons = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-swatch-btn]'));
+    const nameEl = section.querySelector<HTMLElement>('[data-fabric-name]');
+    const matEl = section.querySelector<HTMLElement>('[data-fabric-mat]');
+    const plateEl = section.querySelector<HTMLElement>('.fabric-plate');
+    const counterEl = section.querySelector<HTMLElement>('[data-fabric-counter]');
+    const workshopBtn = section.querySelector<HTMLButtonElement>('#customWorkshopBtn');
 
-    const accItems = Array.from(section.querySelectorAll<HTMLElement>('[data-acc-item]'));
-    const accBtns = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-acc-btn]'));
-    const accPanels = Array.from(section.querySelectorAll<HTMLElement>('[data-acc-panel]'));
-    const accNextBtns = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-acc-next]'));
+    const meta = buttons.map((btn) => ({
+      id: btn.dataset.swatchId || '',
+      name: btn.dataset.swatchName || '',
+      material: btn.dataset.swatchMat || '',
+      ambient: btn.dataset.swatchAmbient || '#E5DAC8',
+    }));
 
-    const total = tabBtns.length;
+    const total = slides.length;
     if (!total) return;
 
-    const nextAriaLabels = [
-      '前往步驟 02：確認尺寸與細節',
-      '前往步驟 03：手工車縫安心寄達',
-      '回到步驟 01：挑選版型與布花',
-    ];
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)');
 
-    let activeStep = 0;
+    let activeIdx = 0;
+    let plateTimer: number | null = null;
 
-    function setStep(nextIdx: number) {
+    function selectFabric(nextIdx: number) {
       const idx = ((nextIdx % total) + total) % total;
-      activeStep = idx;
+      if (idx === activeIdx) return;
+      activeIdx = idx;
 
-      if (timeline) {
-        const pct = total > 1 ? (idx / (total - 1)) * 100 : 0;
-        timeline.style.setProperty('--progress', `${pct}%`);
-        timeline.style.setProperty('--active-step', String(idx));
-      }
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('is-active', i === activeIdx);
+      });
 
-      tabBtns.forEach((btn, i) => {
-        const isActive = i === idx;
-        const isPassed = i < idx;
+      buttons.forEach((btn, i) => {
+        const isActive = i === activeIdx;
         btn.classList.toggle('is-active', isActive);
-        btn.classList.toggle('is-passed', isPassed);
         btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
         btn.setAttribute('tabindex', isActive ? '0' : '-1');
       });
 
-      panels.forEach((panel, i) => {
-        const isActive = i === idx;
-        panel.classList.toggle('is-active', isActive);
-        panel.setAttribute('aria-hidden', isActive ? 'false' : 'true');
-      });
-
       if (counterEl) {
-        counterEl.textContent = `0${idx + 1} / 0${total}`;
+        counterEl.textContent = `${String(activeIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
       }
 
-      if (nextBtn && nextLabelEl && nextArrowEl) {
-        const isLast = idx === total - 1;
-        nextLabelEl.textContent = isLast ? '回到第一步' : '下一步';
-        nextArrowEl.textContent = isLast ? '↺' : '→';
-        nextBtn.setAttribute('aria-label', nextAriaLabels[idx] || '下一步');
+      const currentMeta = meta[activeIdx];
+      if (currentMeta) {
+        if (currentMeta.ambient) {
+          section.style.setProperty('--ambient-color', currentMeta.ambient);
+        }
+        if (workshopBtn && currentMeta.id) {
+          workshopBtn.setAttribute('data-future-route', `/fabrics?pick=${currentMeta.id}`);
+        }
       }
 
-      // 同步手機手風琴狀態
-      accItems.forEach((item, i) => {
-        item.classList.toggle('is-open', i === idx);
-      });
-      accBtns.forEach((btn, i) => {
-        btn.setAttribute('aria-expanded', i === idx ? 'true' : 'false');
-      });
-      accPanels.forEach((panel, i) => {
-        panel.setAttribute('aria-hidden', i === idx ? 'false' : 'true');
-      });
+      if (nameEl && matEl) {
+        const current = meta[activeIdx];
+        if (!current) return;
+        if (plateTimer !== null) {
+          window.clearTimeout(plateTimer);
+          plateTimer = null;
+        }
+        if (reducedMotion || !plateEl) {
+          nameEl.textContent = current.name;
+          matEl.textContent = current.material;
+        } else {
+          plateEl.classList.add('is-fading');
+          plateTimer = window.setTimeout(() => {
+            nameEl.textContent = current.name;
+            matEl.textContent = current.material;
+            plateEl.classList.remove('is-fading');
+            plateTimer = null;
+          }, 130);
+        }
+      }
     }
 
-    tabBtns.forEach((btn, idx) => {
-      btn.addEventListener('click', () => setStep(idx));
+    buttons.forEach((btn, idx) => {
+      btn.addEventListener('click', () => selectFabric(idx));
       btn.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowRight') {
           e.preventDefault();
           const next = (idx + 1) % total;
-          setStep(next);
-          tabBtns[next]?.focus();
+          selectFabric(next);
+          buttons[next]?.focus();
         } else if (e.key === 'ArrowLeft') {
           e.preventDefault();
           const prev = (idx - 1 + total) % total;
-          setStep(prev);
-          tabBtns[prev]?.focus();
+          selectFabric(prev);
+          buttons[prev]?.focus();
         }
       });
     });
 
-    nextBtn?.addEventListener('click', () => {
-      setStep(activeStep + 1);
-    });
+    // 桌機畫面內極柔和微距賞紋（0.14 Lerp 阻尼跟隨，收斂自動停機）；手機支援左右滑動與點擊切換布花
+    if (stage) {
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let suppressNextClick = false;
+      let curX = 50;
+      let curY = 50;
+      let targetX = 50;
+      let targetY = 50;
+      let loupeRafId: number | null = null;
+      const LERP_FACTOR = 0.14;
 
-    accBtns.forEach((btn, idx) => {
-      btn.addEventListener('click', () => setStep(idx));
-    });
+      function tickLoupe() {
+        curX += (targetX - curX) * LERP_FACTOR;
+        curY += (targetY - curY) * LERP_FACTOR;
+        stage.style.setProperty('--mx', `${curX.toFixed(2)}%`);
+        stage.style.setProperty('--my', `${curY.toFixed(2)}%`);
 
-    accNextBtns.forEach((btn, idx) => {
-      btn.addEventListener('click', () => setStep(idx + 1));
-    });
+        if (Math.hypot(targetX - curX, targetY - curY) > 0.06) {
+          loupeRafId = window.requestAnimationFrame(tickLoupe);
+        } else {
+          curX = targetX;
+          curY = targetY;
+          stage.style.setProperty('--mx', `${curX.toFixed(2)}%`);
+          stage.style.setProperty('--my', `${curY.toFixed(2)}%`);
+          loupeRafId = null;
+        }
+      }
 
-    // 捲動進場（嚴守 threshold: 0 與 prefers-reduced-motion 防呆）
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function startLoupeLoop() {
+        if (loupeRafId === null) {
+          loupeRafId = window.requestAnimationFrame(tickLoupe);
+        }
+      }
+
+      stage.addEventListener('pointermove', (e) => {
+        if (reducedMotion || !supportsHover.matches || window.innerWidth <= 640 || e.pointerType !== 'mouse') return;
+        const rect = stage.getBoundingClientRect();
+        targetX = Math.max(8, Math.min(92, ((e.clientX - rect.left) / rect.width) * 100));
+        targetY = Math.max(8, Math.min(92, ((e.clientY - rect.top) / rect.height) * 100));
+        stage.classList.add('is-loupe');
+        startLoupeLoop();
+      });
+
+      stage.addEventListener('pointerleave', () => {
+        stage.classList.remove('is-loupe');
+        targetX = 50;
+        targetY = 50;
+        if (!reducedMotion && supportsHover.matches && window.innerWidth > 640) {
+          startLoupeLoop();
+        }
+      });
+
+      stage.addEventListener(
+        'touchstart',
+        (e) => {
+          if (!e.touches || !e.touches.length) return;
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        },
+        { passive: true }
+      );
+
+      stage.addEventListener(
+        'touchend',
+        (e) => {
+          if (!e.changedTouches || !e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
+            suppressNextClick = true;
+            selectFabric(dx < 0 ? activeIdx + 1 : activeIdx - 1);
+            window.setTimeout(() => {
+              suppressNextClick = false;
+            }, 350);
+          }
+        },
+        { passive: true }
+      );
+
+      stage.addEventListener('click', () => {
+        if (suppressNextClick) return;
+        selectFabric(activeIdx + 1);
+      });
+    }
+
+    // 捲動進場（嚴守 threshold: 0 防呆）
     if (reducedMotion || !('IntersectionObserver' in window)) {
       section.classList.add('is-entered');
     } else {
@@ -974,5 +828,5 @@ const steps = [
     }
   }
 
-  initCustomTimeline();
+  initCustomC1();
 </script>

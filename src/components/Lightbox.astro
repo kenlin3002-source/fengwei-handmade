@@ -1,5 +1,4 @@
 ---
-import { siteConfig } from '../data/siteConfig.js';
 ---
 
 <div id="workLightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="作品詳細檢視">
@@ -33,24 +32,45 @@ import { siteConfig } from '../data/siteConfig.js';
     </div>
 
     <div class="lightbox-info">
-      <div>
-        <span id="lbCategory" class="eyebrow" style="margin-bottom:8px"></span>
+      <div class="lightbox-info-main">
+        <span id="lbCategory" class="lightbox-kicker"></span>
         <h3 id="lbTitle" class="lightbox-title"></h3>
         <p id="lbDesc" class="lightbox-desc"></p>
         <div id="lbTags" class="lightbox-tags"></div>
       </div>
 
       <div class="lightbox-footer">
-        <span id="lbCounter" class="lightbox-counter"></span>
-        <a
-          id="lbIgLink"
-          href={siteConfig.links.instagram}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn-primary"
-        >
-          到 IG 詢問同款或客製選布
-        </a>
+        <div class="lightbox-footer-meta">
+          <span id="lbCounter" class="lightbox-counter"></span>
+          <button
+            id="lbCopyLink"
+            type="button"
+            class="lightbox-share-btn"
+            aria-label="複製作品分享連結"
+            title="複製作品連結"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="lightbox-actions">
+          <button
+            id="lbProductBtn"
+            type="button"
+            class="btn btn-primary lightbox-product-btn"
+            aria-disabled="true"
+            data-future-route="/products"
+            data-soon-label="當季與常駐商品"
+          >
+            <span>查看更多當季商品</span>
+            <svg class="icon-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3.5 8h9"></path>
+              <path d="M8.75 4.25L12.5 8l-3.75 3.75"></path>
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
   </div>
