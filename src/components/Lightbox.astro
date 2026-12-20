@@ -42,15 +42,28 @@ import { siteConfig } from '../data/siteConfig.js';
 
       <div class="lightbox-footer">
         <span id="lbCounter" class="lightbox-counter"></span>
-        <a
-          id="lbIgLink"
-          href={siteConfig.links.instagram}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn-primary"
-        >
-          到 IG 詢問同款或客製選布
-        </a>
+        <div class="lightbox-actions">
+          <a
+            id="lbIgLink"
+            href={siteConfig.links.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary lightbox-ig-btn"
+          >
+            到 IG 詢問同款或客製選布
+          </a>
+          <button
+            id="lbCopyBtn"
+            type="button"
+            class="btn btn-outline lightbox-copy-btn"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span id="lbCopyLabel">一鍵複製詢價句</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>

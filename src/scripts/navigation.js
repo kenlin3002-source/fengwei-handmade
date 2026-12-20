@@ -57,10 +57,77 @@ function initScrollReveal() {
   });
 }
 
+function initHeroParallax() {
+  const hero = document.querySelector('.hero');
+  if (!hero) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  let ticking = false;
+
+  function update() {
+    ticking = false;
+    if (window.innerWidth <= 960) {
+      hero.style.setProperty('--hero-py-main', '0px');
+      hero.style.setProperty('--hero-py-float', '0px');
+      return;
+    }
+
+    const rect = hero.getBoundingClientRect();
+    const vh = window.innerHeight || 800;
+    if (rect.bottom < -80 || rect.top > vh + 80) return;
+
+    const progress = Math.max(-0.5, Math.min(1, -rect.top / Math.max(1, rect.height)));
+    const mainShift = Math.max(-14, Math.min(14, progress * -16));
+    const floatShift = Math.max(-22, Math.min(22, progress * 24));
+    hero.style.setProperty('--hero-py-main', mainShift.toFixed(1) + 'px');
+    hero.style.setProperty('--hero-py-float', floatShift.toFixed(1) + 'px');
+  }
+
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  update();
+}
+
+function initSoonPortals() {
+  const toastEl = document.getElementById('fwSoonToast');
+  if (!toastEl) return;
+
+  let hideTimer = null;
+
+  document.addEventListener('click', function (e) {
+    const trigger = e.target instanceof Element ? e.target.closest('[data-future-route]') : null;
+    if (!trigger) return;
+
+    e.preventDefault();
+    const label = trigger.getAttribute('data-soon-label') || trigger.textContent.replace(/[›↗]/g, '').trim();
+    toastEl.textContent = label
+      ? '「' + label + '」獨立分頁籌備中，即將上線'
+      : '此獨立分頁籌備中，即將上線';
+    toastEl.classList.add('is-visible');
+
+    if (hideTimer !== null) {
+      window.clearTimeout(hideTimer);
+    }
+    hideTimer = window.setTimeout(function () {
+      toastEl.classList.remove('is-visible');
+      hideTimer = null;
+    }, 2300);
+  });
+}
+
 export function initNavigation() {
   initStickyHeader();
   initMobileMenu();
   initScrollReveal();
+  initHeroParallax();
+  initSoonPortals();
 
   const yearEl = document.getElementById('copyrightYear');
   if (yearEl) {

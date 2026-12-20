@@ -132,8 +132,22 @@ const fabrics = [
             type="button"
             class="btn btn-portal-soon"
             aria-disabled="true"
+            data-future-route="/fabrics"
+            data-soon-label="線上選布工坊"
           >
             線上選布工坊（即將上線）
+          </button>
+        </div>
+
+        <div class="atelier-guide-wrap">
+          <button
+            type="button"
+            class="apple-link is-subtle"
+            aria-disabled="true"
+            data-future-route="/guide#order"
+            data-soon-label="訂製須知"
+          >
+            訂製須知 <span class="chev" aria-hidden="true">›</span>
           </button>
         </div>
       </div>
@@ -405,15 +419,20 @@ const fabrics = [
     color: var(--text-sub);
     border: 1.5px dashed var(--stitch);
     box-shadow: none;
-    cursor: default;
+    cursor: pointer;
   }
 
   .btn-portal-soon:hover,
   .btn-portal-soon:active {
     transform: none;
-    background: rgba(255, 253, 249, 0.68);
-    border-color: var(--stitch);
-    color: var(--text-sub);
+    background: rgba(255, 253, 249, 0.92);
+    border-color: var(--clay-border);
+    color: var(--text-main);
+  }
+
+  .atelier-guide-wrap {
+    margin-top: 16px;
+    text-align: center;
   }
 
   /* ====== 響應式斷點 ====== */

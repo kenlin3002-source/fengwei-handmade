@@ -47,10 +47,22 @@ import { withBase } from '../utils/url.js';
       </figure>
     </div>
 
-    <!-- 底部極簡置中留白金句 -->
+    <!-- 底部極簡置中留白金句與品牌故事入口 -->
     <blockquote class="about-epigraph">
       <p class="about-epigraph-text">「把每一塊讓人心動的布料，縫成每天都用得上的小確幸。」</p>
     </blockquote>
+
+    <div class="about-portal">
+      <button
+        type="button"
+        class="apple-link is-subtle about-story-link"
+        aria-disabled="true"
+        data-future-route="/about"
+        data-soon-label="品牌故事"
+      >
+        品牌故事 <span class="chev" aria-hidden="true">›</span>
+      </button>
+    </div>
   </div>
 </section>
 
@@ -202,6 +214,21 @@ import { withBase } from '../utils/url.js';
     width: 1px;
     height: 44px;
     border-left: 1px dashed var(--clay-border);
+    transform-origin: top;
+    transform: scaleY(0);
+    opacity: 0.2;
+    transition:
+      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 240ms,
+      opacity 0.65s ease 240ms;
+  }
+
+  .tategaki-note--secondary .tategaki-thread {
+    transition-delay: 360ms;
+  }
+
+  .about-editorial.is-entered .tategaki-thread {
+    transform: scaleY(1);
+    opacity: 1;
   }
 
   .tategaki-text {
@@ -254,6 +281,31 @@ import { withBase } from '../utils/url.js';
     letter-spacing: 0.06em;
     color: var(--sage-deep);
     text-wrap: balance;
+  }
+
+  .about-portal {
+    margin-top: 22px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) 240ms,
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 240ms;
+  }
+
+  .about-editorial.is-entered .about-portal {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .about-story-link {
+    font-family: var(--font-serif);
+    letter-spacing: 0.1em;
+    color: var(--text-sub);
+  }
+
+  .about-story-link:hover {
+    color: var(--sage-deep);
   }
 
   /* ====== 響應式斷點 ====== */
@@ -351,7 +403,9 @@ import { withBase } from '../utils/url.js';
     .manifesto-line,
     .manifesto-sub,
     .spread-scene,
-    .about-epigraph {
+    .tategaki-thread,
+    .about-epigraph,
+    .about-portal {
       opacity: 1 !important;
       transform: none !important;
       transition: none !important;

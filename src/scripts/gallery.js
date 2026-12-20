@@ -443,6 +443,7 @@ export const gallery = (function () {
     list.forEach(function (item, idx) {
       const card = document.createElement('article');
       card.className = 'work-card';
+      card.style.setProperty('--card-delay', Math.min(idx * 26, 220) + 'ms');
 
       // 縮圖區
       const images = getWorkImages(item);
