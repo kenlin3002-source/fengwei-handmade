@@ -183,11 +183,11 @@
 }
 
 .nav-flyout-panel {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  max-width: 780px;
-  gap: clamp(56px, 9vw, 120px);
+  display: grid;
+  grid-template-columns: clamp(210px, 24vw, 260px) minmax(0, 1fr);
+  align-items: start;
+  column-gap: clamp(44px, 6vw, 84px);
+  max-width: 760px;
 }
 
 .nav-flyout-panel[hidden] {
@@ -246,7 +246,7 @@
 }
 
 .nav-flyout-main {
-  min-width: 210px;
+  min-width: 0;
 }
 
 .nav-flyout-main-list,
@@ -287,9 +287,14 @@
 }
 
 .nav-flyout-side {
-  display: flex;
-  align-items: flex-start;
-  gap: clamp(44px, 6.5vw, 88px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  column-gap: clamp(32px, 4.5vw, 56px);
+}
+
+.nav-flyout-col {
+  min-width: 0;
 }
 
 .nav-flyout-sub-link {
