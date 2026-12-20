@@ -1,7 +1,7 @@
 # 分支施工接力板：`editorial_redesign`（臨時檔，合併回 `main` 前拆解歸檔並刪除）
 
 > **分支路徑**：`C:\Users\林恩廷\.gemini\antigravity\worktrees\Fengwei\editorial_redesign`  
-> **已同步基準**：`main`（`8803e80`，4+1 文件架構）｜**狀態**：首頁 Phase 1（60→80）＋ Phase 2（80→95）旗艦升級全數完成並通過桌機／手機實測（未合併回 `main`、未 `git push`）  
+> **最新進度 Commit**：`b665c46`（同步自 `main` `8803e80`，4+1 文件架構）｜**狀態**：首頁 Phase 1（60→80）＋ Phase 2（80→95）旗艦升級全數完成並通過桌機／手機實測（未合併回 `main`、未 `git push`）  
 > **最後更新**：2026-12-21
 
 ---
@@ -17,7 +17,10 @@
 3. **跨頁小購物車（我的訂製袋）＆ 後台檔期公告帶定案**：
    - 集中收容從 `/products` 與 `/fabrics` 挑選的款式與布花，產出「**訂製組合小卡 PNG**」，底層結構預留升級正式結帳購物車。
    - 頂部「季節檔期微通知帶」由日後後台開關控管（平常預設隱藏）；頂部導覽為桌機 4 大門＋右上小購物車（Pinkoi 退居次層與 Footer）。
-4. **工程紅線**：零外部套件、全走 `withBase()`、檔名全小寫、嚴守 `#galleryGrid` 不加 `.reveal`、`IntersectionObserver { threshold: 0, rootMargin: '0px 0px -10px 0px' }`、`prefers-reduced-motion`、禁止未授權 `git push`。
+4. **已拍板品味紅線（下個對話窗勿回退）**：
+   - 下拉面板維持**純文字 Apple 留白風格**（不放右側照片／情境圖卡）；燈箱只留單一主鈕 `查看更多當季商品 ›`（不放「用這款版型選布」、不放 IG 大鈕與一鍵複製句）。
+   - `#works` 卡片齊平採 `.work-card-tags { margin-top: auto }`（不硬切單行截斷文案）；`#contact` 保持純粹 IG／Pinkoi，訂製須知與洗滌保養統一留在 Footer。
+5. **工程紅線**：零外部套件、全走 `withBase()`、檔名全小寫、嚴守 `#galleryGrid` 不加 `.reveal`、`IntersectionObserver { threshold: 0, rootMargin: '0px 0px -10px 0px' }`、`prefers-reduced-motion`、禁止未授權 `git push`。
 
 ---
 
