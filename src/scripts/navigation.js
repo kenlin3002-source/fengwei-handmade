@@ -21,6 +21,7 @@ function initMobileMenu() {
 
   function setMenuOpen(open) {
     mobileMenu.classList.toggle('is-open', open);
+    toggleBtn.classList.toggle('is-open', open);
     toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     toggleBtn.setAttribute('aria-label', open ? '關閉導覽選單' : '開啟導覽選單');
   }
@@ -29,8 +30,8 @@ function initMobileMenu() {
     setMenuOpen(!mobileMenu.classList.contains('is-open'));
   });
 
-  mobileMenu.querySelectorAll('a').forEach(function (link) {
-    link.addEventListener('click', function () {
+  mobileMenu.querySelectorAll('a, [data-future-route]').forEach(function (item) {
+    item.addEventListener('click', function () {
       setMenuOpen(false);
     });
   });
@@ -124,6 +125,131 @@ function initHeroParallax() {
   update();
 }
 
+function initAnnouncementBar() {
+  const bar = document.getElementById('siteAnnouncement');
+  const textEl = document.getElementById('announcementText');
+  const linkEl = document.getElementById('announcementLink');
+  const linkLabelEl = document.getElementById('announcementLinkLabel');
+  const closeBtn = document.getElementById('announcementClose');
+  if (!bar || !textEl) return;
+
+  const STORAGE_KEY = 'fw_dismissed_announcement';
+
+  function getDismissed() {
+    try {
+      return window.sessionStorage.getItem(STORAGE_KEY) || '';
+    } catch (_) {
+      return '';
+    }
+  }
+
+  function setDismissed(msg) {
+    try {
+      window.sessionStorage.setItem(STORAGE_KEY, msg);
+    } catch (_) {
+      // 忽略私密瀏覽限制
+    }
+  }
+
+  function applyAnnouncement(cfg) {
+    const data = cfg || {};
+    const enabled = Boolean(data.enabled && data.text);
+    const text = String(data.text || '').trim();
+
+    if (!enabled || (text && getDismissed() === text)) {
+      bar.hidden = true;
+      return;
+    }
+
+    textEl.textContent = text;
+
+    if (linkEl && linkLabelEl) {
+      const ctaLabel = String(data.ctaLabel || '').trim();
+      const href = String(data.href || '').trim();
+      if (ctaLabel && href) {
+        linkLabelEl.textContent = ctaLabel;
+        linkEl.setAttribute('href', href);
+        if (data.external) {
+          linkEl.setAttribute('target', '_blank');
+          linkEl.setAttribute('rel', 'noopener noreferrer');
+        } else {
+          linkEl.removeAttribute('target');
+          linkEl.removeAttribute('rel');
+        }
+        linkEl.hidden = false;
+      } else {
+        linkEl.hidden = true;
+      }
+    }
+
+    bar.hidden = false;
+  }
+
+  // 若靜態設定啟用但本階段已被關閉，則維持隱藏
+  if (!bar.hidden) {
+    const initialText = (textEl.textContent || '').trim();
+    if (initialText && getDismissed() === initialText) {
+      bar.hidden = true;
+    }
+  }
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function () {
+      const currentText = (textEl.textContent || '').trim();
+      if (currentText) setDismissed(currentText);
+      bar.hidden = true;
+    });
+  }
+
+  // 預留管理後台動態設定介面（日後串接 API 直接呼叫 window.Fengwei.setAnnouncement）
+  window.Fengwei = window.Fengwei || {};
+  window.Fengwei.setAnnouncement = applyAnnouncement;
+}
+
+function initNavScrollSpy() {
+  const navLinks = Array.from(document.querySelectorAll('.nav-links a[data-nav-section]'));
+  if (!navLinks.length) return;
+
+  const targets = navLinks
+    .map(function (link) {
+      const id = link.getAttribute('data-nav-section');
+      const el = id ? document.getElementById(id) : null;
+      return el ? { id, el, link } : null;
+    })
+    .filter(Boolean);
+
+  if (!targets.length) return;
+
+  let ticking = false;
+
+  function update() {
+    ticking = false;
+    const anchorY = (window.innerHeight || 800) * 0.34;
+    let activeId = '';
+
+    for (let i = 0; i < targets.length; i++) {
+      const rect = targets[i].el.getBoundingClientRect();
+      if (rect.top <= anchorY && rect.bottom > anchorY * 0.5) {
+        activeId = targets[i].id;
+      }
+    }
+
+    targets.forEach(function (t) {
+      t.link.classList.toggle('is-current', t.id === activeId);
+    });
+  }
+
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  update();
+}
+
 function initSoonPortals() {
   const toastEl = document.getElementById('fwSoonToast');
   if (!toastEl) return;
@@ -135,10 +261,15 @@ function initSoonPortals() {
     if (!trigger) return;
 
     e.preventDefault();
+    const route = trigger.getAttribute('data-future-route') || '';
     const label = trigger.getAttribute('data-soon-label') || trigger.textContent.replace(/[›↗]/g, '').trim();
-    toastEl.textContent = label
-      ? '「' + label + '」獨立分頁籌備中，即將上線'
-      : '此獨立分頁籌備中，即將上線';
+    if (route === '/bag') {
+      toastEl.textContent = '「我的訂製袋」將隨產品與選布工坊同步上線，敬請期待';
+    } else {
+      toastEl.textContent = label
+        ? '「' + label + '」獨立分頁籌備中，即將上線'
+        : '此獨立分頁籌備中，即將上線';
+    }
     toastEl.classList.add('is-visible');
 
     if (hideTimer !== null) {
@@ -147,7 +278,7 @@ function initSoonPortals() {
     hideTimer = window.setTimeout(function () {
       toastEl.classList.remove('is-visible');
       hideTimer = null;
-    }, 2300);
+    }, 2400);
   });
 }
 
@@ -156,6 +287,8 @@ export function initNavigation() {
   initMobileMenu();
   initScrollReveal();
   initHeroParallax();
+  initAnnouncementBar();
+  initNavScrollSpy();
   initSoonPortals();
 
   const yearEl = document.getElementById('copyrightYear');

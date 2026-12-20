@@ -1,0 +1,152 @@
+---
+import { siteConfig } from '../data/siteConfig.js';
+import { withBase } from '../utils/url.js';
+
+const cfg = siteConfig.announcement || { enabled: false, text: '', ctaLabel: '', href: '', external: false };
+const isVisible = Boolean(cfg.enabled && cfg.text);
+
+function resolveHref(rawHref: string) {
+  if (!rawHref) return '';
+  if (/^(https?:|#|mailto:|tel:)/i.test(rawHref)) return rawHref;
+  return withBase(rawHref);
+}
+
+const resolvedHref = resolveHref(cfg.href || '');
+---
+
+<div
+  id="siteAnnouncement"
+  class="announcement-bar"
+  role="region"
+  aria-label="季節檔期公告"
+  hidden={!isVisible}
+>
+  <div class="container announcement-inner">
+    <p class="announcement-copy">
+      <span id="announcementText" class="announcement-text">{cfg.text}</span>
+      <a
+        id="announcementLink"
+        href={resolvedHref || '#'}
+        target={cfg.external ? '_blank' : undefined}
+        rel={cfg.external ? 'noopener noreferrer' : undefined}
+        class="announcement-link"
+        hidden={!(cfg.ctaLabel && resolvedHref)}
+      >
+        <span id="announcementLinkLabel">{cfg.ctaLabel}</span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+    </p>
+    <button
+      id="announcementClose"
+      type="button"
+      class="announcement-close"
+      aria-label="關閉公告通知"
+    >
+      ×
+    </button>
+  </div>
+</div>
+
+<style>
+  .announcement-bar {
+    background: var(--bg-subtle);
+    border-bottom: 1px solid rgba(231, 221, 208, 0.85);
+    color: var(--text-sub);
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .announcement-bar[hidden] {
+    display: none;
+  }
+
+  .announcement-inner {
+    min-height: 36px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .announcement-copy {
+    margin: 0;
+    padding: 0 28px;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px 10px;
+    text-align: center;
+    letter-spacing: 0.04em;
+  }
+
+  .announcement-text {
+    color: var(--text-main);
+    font-weight: 500;
+  }
+
+  .announcement-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-weight: 600;
+    color: var(--clay-deep);
+    transition: opacity 0.2s ease;
+  }
+
+  .announcement-link[hidden] {
+    display: none;
+  }
+
+  .announcement-link .chev {
+    display: inline-block;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .announcement-link:hover .chev {
+    transform: translateX(3px);
+  }
+
+  .announcement-close {
+    appearance: none;
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 16px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .announcement-close:hover {
+    color: var(--text-main);
+    background: rgba(62, 54, 46, 0.07);
+  }
+
+  .announcement-close:focus-visible,
+  .announcement-link:focus-visible {
+    outline: 2px solid var(--sage);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .announcement-link,
+    .announcement-link .chev,
+    .announcement-close {
+      transition: none;
+    }
+  }
+</style>

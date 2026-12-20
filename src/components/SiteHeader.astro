@@ -9,12 +9,12 @@ interface Props {
 const { isHome = false } = Astro.props;
 const sectionHref = (hash: string) => (isHome ? `#${hash}` : `${withBase('')}#${hash}`);
 
-const navItems = [
-  { label: '品牌理念', href: sectionHref('about') },
-  { label: '精選作品', href: sectionHref('works') },
-  { label: '客製選布', href: sectionHref('custom') },
-  { label: '手作教學', href: sectionHref('workshop') },
-  { label: '聯絡與賣場', href: sectionHref('contact') },
+// 桌機 4 主大門（現階段指向首頁對應展區，分頁上線後直接切換為獨立路由）
+const primaryNavItems = [
+  { label: '作品目錄', sub: '精選與當季', href: sectionHref('works'), sectionId: 'works' },
+  { label: '選布工坊', sub: '客製選布', href: sectionHref('custom'), sectionId: 'custom' },
+  { label: '手作教學', sub: '團體研習', href: sectionHref('workshop'), sectionId: 'workshop' },
+  { label: '關於鳳尾', sub: '品牌理念', href: sectionHref('about'), sectionId: 'about' },
 ];
 ---
 
@@ -28,53 +28,142 @@ const navItems = [
       </span>
     </a>
 
-    <nav aria-label="主要導覽">
+    <!-- 桌機 4 大門極簡導覽 -->
+    <nav class="nav-desktop" aria-label="主要導覽">
       <ul class="nav-links">
-        {navItems.map((item) => (
-          <li><a href={item.href}>{item.label}</a></li>
+        {primaryNavItems.map((item) => (
+          <li>
+            <a href={item.href} data-nav-section={item.sectionId}>{item.label}</a>
+          </li>
         ))}
       </ul>
     </nav>
 
-    <a
-      href={siteConfig.links.pinkoi}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="btn btn-sage nav-cta nav-desktop-cta"
-    >
-      Pinkoi 設計館
-    </a>
+    <!-- 右側黃金位：小購物車（我的訂製袋，桌機與手機常駐不收進漢堡）＋手機極簡漢堡 -->
+    <div class="nav-utilities">
+      <button
+        id="navBagBtn"
+        type="button"
+        class="nav-bag-btn"
+        aria-label="我的訂製袋（籌備中）"
+        aria-disabled="true"
+        data-future-route="/bag"
+        data-soon-label="我的訂製袋"
+      >
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 8h12l1 12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L6 8z"></path>
+          <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+        </svg>
+        <span class="nav-bag-label">訂製袋</span>
+        <span id="navBagCount" class="nav-bag-count" hidden>0</span>
+      </button>
 
-    <button
-      id="navToggle"
-      type="button"
-      class="nav-toggle"
-      aria-label="開啟導覽選單"
-      aria-expanded="false"
-      aria-controls="mobileMenu"
-    >
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-        <line x1="4" y1="7" x2="20" y2="7"></line>
-        <line x1="4" y1="12" x2="20" y2="12"></line>
-        <line x1="4" y1="17" x2="20" y2="17"></line>
-      </svg>
-    </button>
+      <button
+        id="navToggle"
+        type="button"
+        class="nav-toggle"
+        aria-label="開啟導覽選單"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+      >
+        <span class="nav-toggle-lines" aria-hidden="true">
+          <span class="nav-toggle-line"></span>
+          <span class="nav-toggle-line"></span>
+        </span>
+      </button>
+    </div>
   </div>
 
-  <!-- 手機版折疊選單 -->
-  <div id="mobileMenu" class="mobile-menu">
-    <ul class="mobile-menu-list">
-      {navItems.map((item) => (
-        <li><a href={item.href}>{item.label}</a></li>
-      ))}
-    </ul>
-    <div class="mobile-menu-actions">
-      <a href={siteConfig.links.instagram} target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-        Instagram
-      </a>
-      <a href={siteConfig.links.pinkoi} target="_blank" rel="noopener noreferrer" class="btn btn-sage">
-        Pinkoi 設計館
-      </a>
+  <!-- 手機版上下分層抽屜選單（借鏡 Apple × 土屋鞄 × Aesop） -->
+  <div id="mobileMenu" class="mobile-menu" aria-label="行動版導覽選單">
+    <div class="container mobile-menu-inner">
+      <!-- 上半層：4 大核心主門 -->
+      <nav aria-label="主要分區">
+        <ul class="mobile-menu-primary">
+          {primaryNavItems.map((item) => (
+            <li>
+              <a href={item.href} class="mobile-primary-link">
+                <span class="mobile-primary-title">{item.label}</span>
+                <span class="mobile-primary-meta">
+                  <span class="mobile-primary-sub">{item.sub}</span>
+                  <span class="mobile-primary-chev" aria-hidden="true">›</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <!-- 手縫細虛線分隔 → 下半層：輔助支援頁與社群賣場 -->
+      <div class="mobile-menu-secondary">
+        <div class="mobile-sec-col">
+          <p class="mobile-sec-label">支援與延伸</p>
+          <ul class="mobile-sec-list">
+            <li>
+              <button
+                type="button"
+                class="mobile-sec-link is-soon"
+                aria-disabled="true"
+                data-future-route="/fabrics#guide"
+                data-soon-label="訂製須知與 Q&A"
+              >
+                訂製須知與 Q&amp;A
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                class="mobile-sec-link is-soon"
+                aria-disabled="true"
+                data-future-route="/care"
+                data-soon-label="布作洗滌保養"
+              >
+                布作洗滌保養
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                class="mobile-sec-link is-soon"
+                aria-disabled="true"
+                data-future-route="/photography"
+                data-soon-label="光影攝影集"
+              >
+                光影攝影日常
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <div class="mobile-sec-col">
+          <p class="mobile-sec-label">聯絡與賣場</p>
+          <ul class="mobile-sec-list">
+            <li>
+              <a href={sectionHref('contact')} class="mobile-sec-link">聯絡與選購</a>
+            </li>
+            <li>
+              <a
+                href={siteConfig.links.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mobile-sec-link"
+              >
+                Instagram <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href={siteConfig.links.pinkoi}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mobile-sec-link"
+              >
+                Pinkoi 設計館 <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
     </div>
   </div>
 </header>

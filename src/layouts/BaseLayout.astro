@@ -3,6 +3,7 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/sections.css';
 import SiteHeader from '../components/SiteHeader.astro';
+import AnnouncementBar from '../components/AnnouncementBar.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { withBase } from '../utils/url.js';
 
@@ -63,6 +64,7 @@ const ogImageUrl = new URL(withBase('assets/brand/logo-card.png'), Astro.site ||
 <body>
   <div class="fabric-ribbon" aria-hidden="true"></div>
   <SiteHeader isHome={isHome} />
+  <AnnouncementBar />
 
   <slot />
 
