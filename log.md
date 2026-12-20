@@ -53,7 +53,7 @@
 - **導覽列、手機漢堡選單與跨分頁對接**
   - [x] ~~補齊 Open Graph Meta Tags（`og:title`、`og:description`、`og:image`），確保 LINE／IG 轉傳呈現完整圖文卡片~~
   - [x] ~~將跨分頁預留入口自然融合至首頁各區塊與 3 欄商業 Footer（未上線分頁優雅提示、零 404）~~
-  - [x] ~~升級頂部導覽列與手機上下分層漢堡選單（`SiteHeader.astro`）：桌機 4 大門（作品目錄／選布工坊／手作教學／關於鳳尾）＋右上黃金位留給小購物車（Pinkoi 移至次層與 Footer）；輔助頁（`/care`、`/photography`、Pinkoi）收於漢堡下半層~~
+  - [x] ~~升級頂部導覽列與手機上下分層漢堡選單（`SiteHeader.astro`）：桌機 4 大門（商品目錄／選布工坊／手作教學／關於鳳尾，全採方案 2 預留獨立分頁路由不跳回首頁錨點；精選作品 `#works` 純留首頁展示）＋**Apple 全寬毛玻璃下拉分支面板**（讓桌機橫向也能直開訂製須知與 Q&A、布作洗滌保養、光影攝影日常）＋右上黃金位留給小購物車（Pinkoi 退居次層與 Footer）；手機版改 2 線漢堡＋上下分層毛玻璃抽屜~~
   - [x] ~~建置後台可開關式「季節檔期微通知帶（`AnnouncementBar.astro`）」前端模組（`siteConfig.announcement.enabled` 平常預設隱藏不顯示，已預留 `window.Fengwei.setAnnouncement()` 供日後後台開關控管）~~
 - **去簡報感與日式 Apple 簡潔風升級**
   - [x] ~~優化「從熱愛出發的針線時光（`#about`）」排版：採方案 A1（捲動逐句點亮宣言＋不對稱雙景與日系直書，大幅精簡文字）~~

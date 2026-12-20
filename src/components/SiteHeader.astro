@@ -6,15 +6,159 @@ interface Props {
   isHome?: boolean;
 }
 
+interface FlyoutLink {
+  label: string;
+  route?: string;
+  soonLabel?: string;
+  href?: string;
+  external?: boolean;
+}
+
+interface FlyoutColumn {
+  title: string;
+  links: FlyoutLink[];
+}
+
+interface PrimaryNavItem {
+  id: string;
+  label: string;
+  sub: string;
+  route: string;
+  soonLabel: string;
+  flyout: {
+    mainTitle: string;
+    mainLinks: FlyoutLink[];
+    columns: FlyoutColumn[];
+  };
+}
+
 const { isHome = false } = Astro.props;
 const sectionHref = (hash: string) => (isHome ? `#${hash}` : `${withBase('')}#${hash}`);
 
-// 桌機 4 主大門（現階段指向首頁對應展區，分頁上線後直接切換為獨立路由）
-const primaryNavItems = [
-  { label: '作品目錄', sub: '精選與當季', href: sectionHref('works'), sectionId: 'works' },
-  { label: '選布工坊', sub: '客製選布', href: sectionHref('custom'), sectionId: 'custom' },
-  { label: '手作教學', sub: '團體研習', href: sectionHref('workshop'), sectionId: 'workshop' },
-  { label: '關於鳳尾', sub: '品牌理念', href: sectionHref('about'), sectionId: 'about' },
+// 單一真相來源（SSOT）：方案 2 定案——4 大主門全指向未來獨立分頁，精選作品 #works 純留首頁展示
+const primaryNavItems: PrimaryNavItem[] = [
+  {
+    id: 'products',
+    label: '商品目錄',
+    sub: '當季與常駐',
+    route: '/products',
+    soonLabel: '當季與常駐商品',
+    flyout: {
+      mainTitle: '瀏覽商品',
+      mainLinks: [
+        { label: '當季與常駐商品', route: '/products', soonLabel: '當季與常駐商品' },
+        { label: '包袋提袋', route: '/products?cat=bags', soonLabel: '包袋提袋' },
+        { label: '面紙套系列', route: '/products?cat=tissue', soonLabel: '面紙套系列' },
+        { label: '日常布小物', route: '/products?cat=pouches', soonLabel: '日常布小物' },
+        { label: '季節特色', route: '/products?cat=seasonal', soonLabel: '季節特色' },
+      ],
+      columns: [
+        {
+          title: '支援與須知',
+          links: [
+            { label: '訂製須知與 Q&A', route: '/fabrics#guide', soonLabel: '訂製須知與 Q&A' },
+            { label: '布作洗滌保養', route: '/care', soonLabel: '布作洗滌保養' },
+          ],
+        },
+        {
+          title: '線上購買',
+          links: [
+            { label: 'Pinkoi 設計館', href: siteConfig.links.pinkoi, external: true },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    id: 'fabrics',
+    label: '選布工坊',
+    sub: '客製選布',
+    route: '/fabrics',
+    soonLabel: '線上選布工坊',
+    flyout: {
+      mainTitle: '探索布花',
+      mainLinks: [
+        { label: '瀏覽全部布花', route: '/fabrics', soonLabel: '線上選布工坊' },
+        { label: '純客訂選布流程', route: '/fabrics#guide', soonLabel: '純客訂選布流程' },
+      ],
+      columns: [
+        {
+          title: '訂製與保養',
+          links: [
+            { label: '訂製須知與 Q&A', route: '/fabrics#guide', soonLabel: '訂製須知與 Q&A' },
+            { label: '布作洗滌保養', route: '/care', soonLabel: '布作洗滌保養' },
+          ],
+        },
+        {
+          title: '專人討論',
+          links: [
+            { label: 'IG 私訊挑布', href: siteConfig.links.instagram, external: true },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    id: 'workshop',
+    label: '手作教學',
+    sub: '團體研習',
+    route: '/workshop',
+    soonLabel: '手作教學與團體研習',
+    flyout: {
+      mainTitle: '課程與研習',
+      mainLinks: [
+        { label: '團體手作研習', route: '/workshop', soonLabel: '手作教學與團體研習' },
+        { label: '課程專屬 Q&A', route: '/workshop#faq', soonLabel: '課程專屬 Q&A' },
+      ],
+      columns: [
+        {
+          title: '適合對象',
+          links: [
+            { label: '學校研習', route: '/workshop', soonLabel: '手作教學與團體研習' },
+            { label: '企業教學', route: '/workshop', soonLabel: '手作教學與團體研習' },
+            { label: '社團包班', route: '/workshop', soonLabel: '手作教學與團體研習' },
+          ],
+        },
+        {
+          title: '檔期邀約',
+          links: [
+            { label: 'IG 私訊洽詢', href: siteConfig.links.instagram, external: true },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    id: 'about',
+    label: '關於鳳尾',
+    sub: '品牌故事',
+    route: '/about',
+    soonLabel: '關於鳳尾手作',
+    flyout: {
+      mainTitle: '認識我們',
+      mainLinks: [
+        { label: '關於鳳尾手作', route: '/about', soonLabel: '關於鳳尾手作' },
+        { label: '光影攝影日常', route: '/photography', soonLabel: '光影攝影集' },
+      ],
+      columns: [
+        {
+          title: '聯絡與支援',
+          links: [
+            { label: '聯絡與選購', href: sectionHref('contact') },
+            { label: '訂製須知與 Q&A', route: '/fabrics#guide', soonLabel: '訂製須知與 Q&A' },
+            { label: '布作洗滌保養', route: '/care', soonLabel: '布作洗滌保養' },
+          ],
+        },
+        {
+          title: '追蹤動態',
+          links: [
+            { label: 'Instagram', href: siteConfig.links.instagram, external: true },
+            { label: 'Pinkoi 設計館', href: siteConfig.links.pinkoi, external: true },
+          ],
+        },
+      ],
+    },
+  },
 ];
 ---
 
@@ -28,12 +172,20 @@ const primaryNavItems = [
       </span>
     </a>
 
-    <!-- 桌機 4 大門極簡導覽 -->
+    <!-- 桌機 4 大門極簡導覽（滑過／點擊展開 Apple 全寬毛玻璃分支） -->
     <nav class="nav-desktop" aria-label="主要導覽">
       <ul class="nav-links">
         {primaryNavItems.map((item) => (
           <li>
-            <a href={item.href} data-nav-section={item.sectionId}>{item.label}</a>
+            <button
+              type="button"
+              class="nav-trigger"
+              aria-expanded="false"
+              aria-controls={`nav-panel-${item.id}`}
+              data-flyout-trigger={item.id}
+            >
+              {item.label}
+            </button>
           </li>
         ))}
       </ul>
@@ -74,21 +226,106 @@ const primaryNavItems = [
     </div>
   </div>
 
+  <!-- 桌機全寬毛玻璃下拉分支面板（Apple Mega-Menu） -->
+  <div id="navFlyout" class="nav-flyout" aria-hidden="true">
+    <div class="container nav-flyout-inner">
+      {primaryNavItems.map((item) => (
+        <div
+          id={`nav-panel-${item.id}`}
+          class="nav-flyout-panel"
+          data-flyout-panel={item.id}
+          hidden
+        >
+          <div class="nav-flyout-main">
+            <p class="nav-flyout-kicker">{item.flyout.mainTitle}</p>
+            <ul class="nav-flyout-main-list">
+              {item.flyout.mainLinks.map((link) => (
+                <li>
+                  {link.route ? (
+                    <button
+                      type="button"
+                      class="nav-flyout-main-link"
+                      aria-disabled="true"
+                      data-future-route={link.route}
+                      data-soon-label={link.soonLabel || link.label}
+                    >
+                      {link.label}
+                    </button>
+                  ) : (
+                    <a
+                      href={link.href}
+                      target={link.external ? '_blank' : undefined}
+                      rel={link.external ? 'noopener noreferrer' : undefined}
+                      class="nav-flyout-main-link"
+                    >
+                      {link.label}
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="nav-flyout-side">
+            {item.flyout.columns.map((col) => (
+              <div class="nav-flyout-col">
+                <p class="nav-flyout-kicker">{col.title}</p>
+                <ul class="nav-flyout-sub-list">
+                  {col.links.map((link) => (
+                    <li>
+                      {link.route ? (
+                        <button
+                          type="button"
+                          class="nav-flyout-sub-link"
+                          aria-disabled="true"
+                          data-future-route={link.route}
+                          data-soon-label={link.soonLabel || link.label}
+                        >
+                          {link.label}
+                        </button>
+                      ) : (
+                        <a
+                          href={link.href}
+                          target={link.external ? '_blank' : undefined}
+                          rel={link.external ? 'noopener noreferrer' : undefined}
+                          class="nav-flyout-sub-link"
+                        >
+                          {link.label}
+                          {link.external && <span class="nav-flyout-ext" aria-hidden="true">↗</span>}
+                        </a>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
   <!-- 手機版上下分層抽屜選單（借鏡 Apple × 土屋鞄 × Aesop） -->
   <div id="mobileMenu" class="mobile-menu" aria-label="行動版導覽選單">
     <div class="container mobile-menu-inner">
-      <!-- 上半層：4 大核心主門 -->
+      <!-- 上半層：4 大核心主門（方案 2：預留獨立分頁路由，不跳回首頁錨點） -->
       <nav aria-label="主要分區">
         <ul class="mobile-menu-primary">
           {primaryNavItems.map((item) => (
             <li>
-              <a href={item.href} class="mobile-primary-link">
+              <button
+                type="button"
+                class="mobile-primary-link"
+                aria-disabled="true"
+                data-future-route={item.route}
+                data-soon-label={item.soonLabel}
+              >
                 <span class="mobile-primary-title">{item.label}</span>
                 <span class="mobile-primary-meta">
                   <span class="mobile-primary-sub">{item.sub}</span>
                   <span class="mobile-primary-chev" aria-hidden="true">›</span>
                 </span>
-              </a>
+              </button>
             </li>
           ))}
         </ul>
@@ -167,3 +404,6 @@ const primaryNavItems = [
     </div>
   </div>
 </header>
+
+<!-- 放在 Header 外層，避免 sticky + backdrop-filter 影響 position: fixed 覆蓋全畫面 -->
+<div id="navFlyoutScrim" class="nav-flyout-scrim" aria-hidden="true"></div>

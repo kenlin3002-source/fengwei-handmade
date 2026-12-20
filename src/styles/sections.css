@@ -78,17 +78,24 @@
   padding: 0;
 }
 
-.nav-links a {
+.nav-links a,
+.nav-trigger {
+  appearance: none;
+  background: none;
+  border: 0;
+  font-family: inherit;
   font-size: 14px;
   font-weight: 500;
   letter-spacing: 0.04em;
   color: var(--text-sub);
   position: relative;
-  padding: 5px 0;
+  padding: 6px 0;
+  cursor: pointer;
   transition: color 0.22s ease;
 }
 
-.nav-links a::after {
+.nav-links a::after,
+.nav-trigger::after {
   content: '';
   position: absolute;
   left: 0;
@@ -103,19 +110,191 @@
 }
 
 .nav-links a:hover,
-.nav-links a.is-current {
+.nav-links a.is-current,
+.nav-trigger:hover,
+.nav-trigger.is-open {
   color: var(--text-main);
 }
 
 .nav-links a:hover::after,
-.nav-links a.is-current::after {
+.nav-links a.is-current::after,
+.nav-trigger:hover::after,
+.nav-trigger.is-open::after {
   transform: scaleX(1);
 }
 
-.nav-links a:focus-visible {
+.nav-links a:focus-visible,
+.nav-trigger:focus-visible {
   outline: 2px solid var(--sage);
   outline-offset: 4px;
   border-radius: 4px;
+}
+
+/* ====== 桌機 Apple 全寬毛玻璃下拉分支面板 ====== */
+.nav-flyout {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 95;
+  background: rgba(250, 247, 242, 0.97);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-bottom: 1px solid rgba(231, 221, 208, 0.9);
+  box-shadow: 0 24px 48px rgba(62, 54, 46, 0.08);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition:
+    opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.24s ease;
+}
+
+.nav-flyout.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.nav-flyout-inner {
+  padding-top: 34px;
+  padding-bottom: 42px;
+}
+
+.nav-flyout-panel {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(48px, 8vw, 108px);
+}
+
+.nav-flyout-panel[hidden] {
+  display: none;
+}
+
+.nav-flyout-panel.is-active {
+  animation: flyoutPanelIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes flyoutPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nav-flyout-kicker {
+  margin: 0 0 14px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+}
+
+.nav-flyout-main {
+  min-width: 210px;
+}
+
+.nav-flyout-main-list,
+.nav-flyout-sub-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-flyout-main-list {
+  gap: 10px;
+}
+
+.nav-flyout-sub-list {
+  gap: 10px;
+}
+
+.nav-flyout-main-link {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 2px 0;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-main);
+  cursor: pointer;
+  text-align: left;
+  transition: color 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-flyout-main-link:hover {
+  color: var(--sage-deep);
+  transform: translateX(3px);
+}
+
+.nav-flyout-side {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(36px, 5vw, 72px);
+}
+
+.nav-flyout-sub-link {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 2px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--text-sub);
+  cursor: pointer;
+  text-align: left;
+  transition: color 0.18s ease;
+}
+
+.nav-flyout-sub-link:hover {
+  color: var(--text-main);
+}
+
+.nav-flyout-ext {
+  font-size: 11.5px;
+  opacity: 0.72;
+}
+
+.nav-flyout-main-link:focus-visible,
+.nav-flyout-sub-link:focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* 下方頁面輕柔霧化遮罩 */
+.nav-flyout-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(62, 54, 46, 0.16);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.24s ease, visibility 0.24s ease;
+}
+
+.nav-flyout-scrim.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 /* 右側黃金位：小購物車（我的訂製袋）＋手機 2 線極簡漢堡 */
@@ -276,6 +455,12 @@
 }
 
 .mobile-primary-link {
+  appearance: none;
+  background: none;
+  border: 0;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -1667,7 +1852,9 @@
     justify-content: space-between;
   }
 
-  .nav-desktop {
+  .nav-desktop,
+  .nav-flyout,
+  .nav-flyout-scrim {
     display: none;
   }
 
@@ -1772,7 +1959,8 @@
   .hero-float-card,
   .hero-scroll-line,
   .work-card,
-  .mobile-menu.is-open {
+  .mobile-menu.is-open,
+  .nav-flyout-panel.is-active {
     animation: none !important;
   }
 
@@ -1781,6 +1969,11 @@
     transform: none !important;
   }
 
+  .nav-trigger,
+  .nav-trigger::after,
+  .nav-flyout,
+  .nav-flyout-main-link,
+  .nav-flyout-scrim,
   .nav-toggle-line,
   .mobile-primary-link,
   .hero-index-item::after,
