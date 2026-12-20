@@ -441,6 +441,12 @@ export const gallery = (function () {
     renderActiveTagBar(list.length);
     gridEl.textContent = '';
 
+    // 精選作品 12 件於桌機啟用雜誌非對稱策展格（第 1 件 2×2 主角＋其餘 11 件 = 整齊 5 排零空格）
+    gridEl.classList.toggle(
+      'is-editorial',
+      !activeTag && activeCategory === 'featured' && list.length === 12
+    );
+
     if (!list.length) {
       renderEmptyState();
       return;

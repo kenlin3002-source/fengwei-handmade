@@ -9,6 +9,7 @@ const fabrics = [
     image: withBase('assets/images/fabrics/fabric-cats.jpg'),
     alt: '原色棉麻底手繪黑白小貓原布實拍',
     pos: '50% 52%',
+    ambient: '#E5DAC8',
   },
   {
     id: 'sage-bear',
@@ -17,6 +18,7 @@ const fabrics = [
     image: withBase('assets/images/fabrics/fabric-sage-bear.jpg'),
     alt: '鼠尾草綠底線條白熊原布實拍',
     pos: '52% 52%',
+    ambient: '#B8CDB3',
   },
   {
     id: 'coral-dots',
@@ -25,6 +27,7 @@ const fabrics = [
     image: withBase('assets/images/fabrics/fabric-coral-dots.jpg'),
     alt: '暖粉色水彩圓果實亞麻混紡原布實拍',
     pos: '50% 50%',
+    ambient: '#EBC2B6',
   },
   {
     id: 'indigo-bloom',
@@ -33,6 +36,7 @@ const fabrics = [
     image: withBase('assets/images/fabrics/fabric-indigo-bloom.jpg'),
     alt: '靛藍與灰藍森林系花卉棉麻原布實拍',
     pos: '50% 50%',
+    ambient: '#B7C7D8',
   },
   {
     id: 'nordic-flora',
@@ -41,6 +45,7 @@ const fabrics = [
     image: withBase('assets/images/fabrics/fabric-nordic-flora.jpg'),
     alt: '霧藍底芥末黃與白花北歐風厚棉麻原布實拍',
     pos: '50% 50%',
+    ambient: '#DFCE9F',
   },
   {
     id: 'navy-poppy',
@@ -49,11 +54,18 @@ const fabrics = [
     image: withBase('assets/images/fabrics/fabric-navy-poppy.jpg'),
     alt: '深藍花瓣搭配橘紅花心大花原布實拍',
     pos: '50% 52%',
+    ambient: '#DDB2A0',
   },
 ];
 ---
 
-<section id="custom" class="section section-tinted custom-atelier" data-custom-c1>
+<section
+  id="custom"
+  class="section section-tinted custom-atelier"
+  data-custom-c1
+  style={`--ambient-color: ${fabrics[0].ambient};`}
+>
+  <div class="atelier-ambient" aria-hidden="true"></div>
   <div class="container">
     <!-- 極簡標題（零長段落說明，讓原布自己說話） -->
     <header class="atelier-head">
@@ -77,8 +89,20 @@ const fabrics = [
           />
         ))}
 
+        <!-- 桌機圓形光學布紋放大鏡圈（2.35× 阻尼跟手賞紋） -->
+        <div class="fabric-loupe-lens" data-loupe-lens aria-hidden="true">
+          <img
+            src={fabrics[0].image}
+            alt=""
+            class="fabric-loupe-img"
+            style={`object-position: ${fabrics[0].pos};`}
+            data-loupe-img
+          />
+          <span class="fabric-loupe-glint"></span>
+        </div>
+
         <!-- 右上角桌機微距光學微標（滑入才浮現） -->
-        <span class="fabric-loupe-tag" aria-hidden="true">1.2× 織紋微距</span>
+        <span class="fabric-loupe-tag" aria-hidden="true">2.3× 織紋微距</span>
 
         <!-- 左下角柔和霧面布標 -->
         <div class="fabric-plate" aria-live="polite">
@@ -106,6 +130,9 @@ const fabrics = [
               data-swatch-id={fabric.id}
               data-swatch-name={fabric.name}
               data-swatch-mat={fabric.material}
+              data-swatch-img={fabric.image}
+              data-swatch-pos={fabric.pos}
+              data-swatch-ambient={fabric.ambient}
             >
               <span class="swatch-clip">
                 <img src={fabric.image} alt="" loading="lazy" />
@@ -147,10 +174,27 @@ const fabrics = [
 
 <style>
   .custom-atelier {
-    overflow-x: clip;
+    overflow: hidden;
   }
 
-  /* 極微晨光環境色層（3–4% 暖米白窗光，告別平面單調） */
+  /* 隨花布呼吸變色的柔霧環境光（Apple 切色氛圍光效） */
+  .atelier-ambient {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: min(980px, 92vw);
+    height: 460px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background-color: var(--ambient-color, #E5DAC8);
+    filter: blur(88px);
+    opacity: 0.36;
+    pointer-events: none;
+    z-index: 0;
+    transition: background-color 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* 極微晨光環境色層（疊加暖米白窗光） */
   .custom-atelier::before {
     content: '';
     position: absolute;
@@ -159,7 +203,7 @@ const fabrics = [
     z-index: 0;
     background: radial-gradient(
       ellipse 72% 58% at 50% 42%,
-      rgba(255, 253, 247, 0.56) 0%,
+      rgba(255, 253, 247, 0.44) 0%,
       rgba(255, 253, 247, 0) 72%
     );
   }
@@ -252,13 +296,60 @@ const fabrics = [
     z-index: 2;
   }
 
-  /* 桌機游標微距賞紋手感 */
-  @media (hover: hover) and (pointer: fine) {
-    .fabric-stage.is-loupe .fabric-slide.is-active {
-      transform: scale(1.22);
-      transition:
-        opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  /* 桌機真實圓形光學布紋放大鏡圈（Optical Loupe Lens） */
+  .fabric-loupe-lens {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 176px;
+    height: 176px;
+    border-radius: 50%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 5;
+    border: 1.5px solid rgba(255, 253, 249, 0.9);
+    background: var(--surface-stage);
+    box-shadow:
+      0 20px 44px rgba(42, 34, 26, 0.24),
+      0 0 0 1px rgba(62, 54, 46, 0.14);
+    opacity: 0;
+    transform: translate3d(-999px, -999px, 0) scale(0.76);
+    transition: opacity 0.22s ease;
+  }
+
+  .fabric-loupe-img {
+    position: absolute;
+    left: 0;
+    top: 0;
+    max-width: none;
+    object-fit: cover;
+    transform-origin: 0 0;
+    pointer-events: none;
+  }
+
+  .fabric-loupe-glint {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    box-shadow:
+      inset 0 2px 4px rgba(255, 255, 255, 0.52),
+      inset 0 -10px 20px rgba(42, 34, 26, 0.12);
+    background: radial-gradient(
+      circle at 30% 24%,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0) 48%
+    );
+  }
+
+  @media (hover: hover) and (pointer: fine) and (min-width: 641px) {
+    .fabric-loupe-lens {
+      display: block;
+    }
+
+    .fabric-stage.is-loupe .fabric-loupe-lens {
+      opacity: 1;
     }
   }
 
@@ -284,7 +375,7 @@ const fabrics = [
     transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  @media (hover: hover) and (pointer: fine) {
+  @media (hover: hover) and (pointer: fine) and (min-width: 641px) {
     .fabric-stage.is-loupe .fabric-loupe-tag {
       opacity: 1;
       transform: translateY(0);
@@ -550,12 +641,13 @@ const fabrics = [
 
     .fabric-slide,
     .fabric-plate,
-    .swatch-btn {
+    .swatch-btn,
+    .atelier-ambient {
       transition: none;
     }
 
-    .fabric-stage.is-loupe .fabric-slide.is-active {
-      transform: none;
+    .fabric-loupe-lens {
+      display: none !important;
     }
   }
 </style>
@@ -568,6 +660,8 @@ const fabrics = [
     const stage = section.querySelector<HTMLElement>('[data-fabric-stage]');
     const slides = Array.from(section.querySelectorAll<HTMLImageElement>('[data-fabric-slide]'));
     const buttons = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-swatch-btn]'));
+    const loupeLens = section.querySelector<HTMLElement>('[data-loupe-lens]');
+    const loupeImg = section.querySelector<HTMLImageElement>('[data-loupe-img]');
     const nameEl = section.querySelector<HTMLElement>('[data-fabric-name]');
     const matEl = section.querySelector<HTMLElement>('[data-fabric-mat]');
     const plateEl = section.querySelector<HTMLElement>('.fabric-plate');
@@ -578,6 +672,9 @@ const fabrics = [
       id: btn.dataset.swatchId || '',
       name: btn.dataset.swatchName || '',
       material: btn.dataset.swatchMat || '',
+      image: btn.dataset.swatchImg || '',
+      pos: btn.dataset.swatchPos || '50% 50%',
+      ambient: btn.dataset.swatchAmbient || '#E5DAC8',
     }));
 
     const total = slides.length;
@@ -610,8 +707,17 @@ const fabrics = [
       }
 
       const currentMeta = meta[activeIdx];
-      if (workshopBtn && currentMeta && currentMeta.id) {
-        workshopBtn.setAttribute('data-future-route', `/fabrics?pick=${currentMeta.id}`);
+      if (currentMeta) {
+        if (currentMeta.ambient) {
+          section.style.setProperty('--ambient-color', currentMeta.ambient);
+        }
+        if (loupeImg && currentMeta.image) {
+          loupeImg.src = currentMeta.image;
+          loupeImg.style.objectPosition = currentMeta.pos;
+        }
+        if (workshopBtn && currentMeta.id) {
+          workshopBtn.setAttribute('data-future-route', `/fabrics?pick=${currentMeta.id}`);
+        }
       }
 
       if (nameEl && matEl) {
@@ -653,31 +759,56 @@ const fabrics = [
       });
     });
 
-    // 桌機微距賞紋（0.14 Lerp 物理阻尼慣性，收斂即自動停機省電）；手機支援左右滑動與點擊切換布花
+    // 桌機真實圓形光學布紋放大鏡圈（2.35× 阻尼跟手賞紋，靜止自動停機）；手機支援左右滑動與點擊切換布花
     if (stage) {
       let touchStartX = 0;
       let touchStartY = 0;
       let suppressNextClick = false;
-      let curX = 50;
-      let curY = 50;
-      let targetX = 50;
-      let targetY = 50;
+      let curX = 0;
+      let curY = 0;
+      let targetX = 0;
+      let targetY = 0;
+      let stageW = 0;
+      let stageH = 0;
+      let loupeActive = false;
       let loupeRafId: number | null = null;
-      const LERP_FACTOR = 0.14;
+      const LERP_FACTOR = 0.16;
+      const LOUPE_SIZE = 176;
+      const LOUPE_HALF = LOUPE_SIZE / 2;
+      const LOUPE_ZOOM = 2.35;
+
+      function syncLoupeStageSize() {
+        if (!stage || !loupeImg) return;
+        const rect = stage.getBoundingClientRect();
+        stageW = rect.width;
+        stageH = rect.height;
+        loupeImg.style.width = `${stageW}px`;
+        loupeImg.style.height = `${stageH}px`;
+      }
+
+      function renderLoupeFrame() {
+        if (!loupeLens || !loupeImg) return;
+        const lensX = curX - LOUPE_HALF;
+        const lensY = curY - LOUPE_HALF;
+        const scale = loupeActive ? 1 : 0.78;
+        loupeLens.style.transform = `translate3d(${lensX.toFixed(1)}px, ${lensY.toFixed(1)}px, 0) scale(${scale})`;
+
+        const imgTx = LOUPE_HALF - curX * LOUPE_ZOOM;
+        const imgTy = LOUPE_HALF - curY * LOUPE_ZOOM;
+        loupeImg.style.transform = `translate3d(${imgTx.toFixed(1)}px, ${imgTy.toFixed(1)}px, 0) scale(${LOUPE_ZOOM})`;
+      }
 
       function tickLoupe() {
         curX += (targetX - curX) * LERP_FACTOR;
         curY += (targetY - curY) * LERP_FACTOR;
-        stage.style.setProperty('--mx', `${curX.toFixed(2)}%`);
-        stage.style.setProperty('--my', `${curY.toFixed(2)}%`);
+        renderLoupeFrame();
 
-        if (Math.hypot(targetX - curX, targetY - curY) > 0.06) {
+        if (Math.hypot(targetX - curX, targetY - curY) > 0.35) {
           loupeRafId = window.requestAnimationFrame(tickLoupe);
         } else {
           curX = targetX;
           curY = targetY;
-          stage.style.setProperty('--mx', `${curX.toFixed(2)}%`);
-          stage.style.setProperty('--my', `${curY.toFixed(2)}%`);
+          renderLoupeFrame();
           loupeRafId = null;
         }
       }
@@ -688,22 +819,38 @@ const fabrics = [
         }
       }
 
-      stage.addEventListener('pointermove', (e) => {
-        if (reducedMotion || !supportsHover.matches || e.pointerType !== 'mouse') return;
+      stage.addEventListener('pointerenter', (e) => {
+        if (reducedMotion || !supportsHover.matches || window.innerWidth <= 640 || e.pointerType !== 'mouse') return;
+        syncLoupeStageSize();
         const rect = stage.getBoundingClientRect();
-        targetX = Math.max(8, Math.min(92, ((e.clientX - rect.left) / rect.width) * 100));
-        targetY = Math.max(8, Math.min(92, ((e.clientY - rect.top) / rect.height) * 100));
+        targetX = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
+        targetY = Math.max(0, Math.min(rect.height, e.clientY - rect.top));
+        curX = targetX;
+        curY = targetY;
+        loupeActive = true;
         stage.classList.add('is-loupe');
+        renderLoupeFrame();
+      });
+
+      stage.addEventListener('pointermove', (e) => {
+        if (reducedMotion || !supportsHover.matches || window.innerWidth <= 640 || e.pointerType !== 'mouse') return;
+        const rect = stage.getBoundingClientRect();
+        if (Math.abs(rect.width - stageW) > 1 || Math.abs(rect.height - stageH) > 1) {
+          syncLoupeStageSize();
+        }
+        targetX = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
+        targetY = Math.max(0, Math.min(rect.height, e.clientY - rect.top));
+        if (!loupeActive) {
+          loupeActive = true;
+          stage.classList.add('is-loupe');
+        }
         startLoupeLoop();
       });
 
       stage.addEventListener('pointerleave', () => {
+        loupeActive = false;
         stage.classList.remove('is-loupe');
-        targetX = 50;
-        targetY = 50;
-        if (!reducedMotion && supportsHover.matches) {
-          startLoupeLoop();
-        }
+        renderLoupeFrame();
       });
 
       stage.addEventListener(

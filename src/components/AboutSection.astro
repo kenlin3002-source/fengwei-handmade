@@ -99,8 +99,13 @@ import { withBase } from '../utils/url.js';
 <style>
   .about-editorial {
     overflow-x: clip;
-    padding-top: clamp(76px, 10vw, 132px);
-    padding-bottom: clamp(72px, 9vw, 120px);
+    padding-top: clamp(84px, 11vw, 144px);
+    padding-bottom: clamp(80px, 10vw, 132px);
+  }
+
+  /* 突破標準 1120px 容器：讓雜誌雙景跨頁拉出更舒展的尺度反差 */
+  .about-editorial > .container {
+    max-width: min(1240px, 100%);
   }
 
   /* ====== 上半部：Apple 捲動點亮宣言 ====== */

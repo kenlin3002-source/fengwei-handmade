@@ -610,19 +610,38 @@
 /* ====== Hero 主視覺區 ====== */
 .hero {
   position: relative;
-  padding: clamp(32px, 4.4vw, 60px) 0 clamp(48px, 6.2vw, 84px);
+  padding: clamp(36px, 5vw, 68px) 0 clamp(52px, 6.8vw, 90px);
   overflow-x: clip;
 }
 
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -12%;
+  right: -6%;
+  width: min(760px, 70vw);
+  height: 78%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgba(240, 229, 212, 0.52) 0%,
+    rgba(240, 229, 212, 0) 68%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
 .hero-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
-  grid-template-columns: 1.02fr 0.98fr;
+  grid-template-columns: 0.92fr 1.08fr;
   align-items: center;
-  gap: clamp(32px, 5vw, 68px);
+  gap: clamp(32px, 5.2vw, 76px);
 }
 
 .hero-logo-wrap {
-  margin-bottom: 14px;
+  margin-bottom: 18px;
 }
 
 .hero-logo {
@@ -1068,11 +1087,20 @@
 @keyframes workCardIn {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes workPhotoSettle {
+  from {
+    transform: scale(1.055);
+  }
+  to {
+    transform: scale(1);
   }
 }
 
@@ -1086,7 +1114,7 @@
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  animation: workCardIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: workCardIn 0.46s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: var(--card-delay, 0ms);
 }
 
@@ -1098,11 +1126,11 @@
   overflow: hidden;
   background: #ECE7DF;
   border: 1px solid rgba(62, 54, 46, 0.06);
-  transition: box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .work-card:hover .work-thumb {
-  box-shadow: 0 14px 32px rgba(62, 54, 46, 0.11);
+  box-shadow: 0 16px 36px rgba(62, 54, 46, 0.12);
 }
 
 .work-thumb img {
@@ -1110,6 +1138,36 @@
   height: 100%;
   object-fit: cover;
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease;
+}
+
+.work-thumb-primary {
+  animation: workPhotoSettle 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--card-delay, 0ms);
+}
+
+/* 桌機精選 12 件：雜誌非對稱策展格（第 1 件 2×2 主角跨欄，5 排滿格零空洞） */
+@media (min-width: 961px) {
+  .works-grid.is-editorial .work-card:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .works-grid.is-editorial .work-card:first-child .work-thumb {
+    flex: 1 1 auto;
+    aspect-ratio: auto;
+    min-height: 0;
+    border-radius: var(--radius-stage);
+  }
+
+  .works-grid.is-editorial .work-card:first-child .work-body {
+    flex: 0 0 auto;
+    padding: 16px 6px 2px;
+  }
+
+  .works-grid.is-editorial .work-card:first-child .work-title {
+    font-size: 19px;
+    letter-spacing: 0.03em;
+  }
 }
 
 .work-thumb-secondary {
@@ -1852,11 +1910,45 @@
   gap: 12px;
 }
 
+.lightbox-footer-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
 .lightbox-counter {
   font-size: 12px;
   color: var(--text-muted);
   letter-spacing: 0.06em;
   font-variant-numeric: tabular-nums;
+}
+
+.lightbox-share-btn {
+  appearance: none;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border-warm);
+  background: transparent;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.lightbox-share-btn:hover {
+  color: var(--text-main);
+  border-color: var(--text-main);
+  background: var(--bg-linen);
+}
+
+.lightbox-share-btn:focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: 2px;
 }
 
 .lightbox-actions {
@@ -2096,6 +2188,7 @@
   .hero-float-card,
   .hero-scroll-line,
   .work-card,
+  .work-thumb-primary,
   .mobile-menu.is-open,
   .nav-flyout-panel.is-active,
   .nav-flyout-panel.is-active .nav-flyout-main-list > li,

@@ -35,6 +35,7 @@ export const lightbox = (function () {
     descEl,
     tagsEl,
     counterEl,
+    copyLinkBtn,
     prevBtn,
     nextBtn,
     closeBtn;
@@ -54,6 +55,7 @@ export const lightbox = (function () {
     descEl = document.getElementById('lbDesc');
     tagsEl = document.getElementById('lbTags');
     counterEl = document.getElementById('lbCounter');
+    copyLinkBtn = document.getElementById('lbCopyLink');
     prevBtn = document.getElementById('lbPrev');
     nextBtn = document.getElementById('lbNext');
     closeBtn = document.getElementById('lbClose');
@@ -400,11 +402,58 @@ export const lightbox = (function () {
     stepWork(delta, delta < 0);
   }
 
+  let toastTimer = null;
+
+  function showShareToast(msg) {
+    const toastEl = document.getElementById('fwSoonToast');
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-visible');
+    if (toastTimer !== null) window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () {
+      toastEl.classList.remove('is-visible');
+      toastTimer = null;
+    }, 2200);
+  }
+
+  function copyCurrentWorkLink() {
+    const item = currentList[currentIndex];
+    if (!item) return;
+    let shareUrl = window.location.href;
+    try {
+      const u = new URL(window.location.href);
+      u.searchParams.set('work', item.id);
+      shareUrl = u.toString();
+    } catch (_) {
+      // 使用目前網址
+    }
+
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(shareUrl).then(
+        function () {
+          showShareToast('已複製「' + item.title + '」分享連結');
+        },
+        function () {
+          showShareToast('無法存取剪貼簿，請直接複製網址列');
+        }
+      );
+    } else {
+      showShareToast('請直接複製瀏覽器網址列分享');
+    }
+  }
+
   function init(options) {
     const opts = options || {};
     onTagClickHandler = typeof opts.onTagClick === 'function' ? opts.onTagClick : null;
     cacheDom();
     if (!rootEl) return;
+
+    if (copyLinkBtn) {
+      copyLinkBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        copyCurrentWorkLink();
+      });
+    }
 
     closeBtn.addEventListener('click', function () {
       close();
