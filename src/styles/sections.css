@@ -755,23 +755,16 @@
 .hero-index-title {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
   font-family: var(--font-serif);
-  font-size: 15.5px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--sage-deep);
   line-height: 1.3;
 }
 
-.hero-index-chev {
-  display: inline-block;
-  font-family: var(--font-sans);
-  font-weight: 600;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.hero-index-item:hover .hero-index-chev {
-  transform: translateX(4px);
+.hero-index-item:hover .icon-arrow {
+  transform: translateX(3px);
 }
 
 .hero-index-sub {
@@ -1283,9 +1276,9 @@
 }
 
 .works-portal-btn {
-  min-height: 44px;
-  padding: 10px 26px;
-  font-size: 14px;
+  min-height: 42px;
+  padding: 9px 24px;
+  font-size: 13.5px;
 }
 
 /* ====== 聯絡與官方連結 Contact（無框開放式雙軌結尾） ====== */
@@ -1412,8 +1405,9 @@
 }
 
 .contact-track-arrow {
-  font-size: 18px;
-  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: var(--clay-deep);
   flex-shrink: 0;
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1872,9 +1866,9 @@
 
 .lightbox-product-btn {
   width: 100%;
-  min-height: 46px;
-  padding: 11px 20px;
-  font-size: 14px;
+  min-height: 42px;
+  padding: 9px 20px;
+  font-size: 13.5px;
 }
 
 /* ====== 響應式斷點 ====== */

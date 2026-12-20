@@ -14,18 +14,35 @@ import { withBase } from '../utils/url.js';
       <p class="manifesto-sub">從熱愛出發的針線時光</p>
     </header>
 
-    <!-- 下半部：不對稱雙景雜誌跨頁＋日系直書短句 -->
+    <!-- 下半部：不對稱雙景雜誌跨頁＋日系直書短句＋照片下方章節微入口（方案 A1） -->
     <div class="spread-grid">
       <!-- 景一：戶外擺攤（主畫面，寬幅大比例） -->
       <div class="spread-parallax" data-parallax-item="up">
         <figure class="spread-scene spread-scene--primary">
-          <div class="spread-frame spread-frame--primary">
-            <div class="spread-img-scale" data-scale-item>
-              <img
-                src={withBase('assets/images/hero/outside2.jpg')}
-                alt="鳳尾手作戶外擺攤桌面、布包與手寫木牌"
-                loading="lazy"
-              />
+          <div class="spread-media">
+            <div class="spread-frame spread-frame--primary">
+              <div class="spread-img-scale" data-scale-item>
+                <img
+                  src={withBase('assets/images/hero/outside2.jpg')}
+                  alt="鳳尾手作戶外擺攤桌面、布包與手寫木牌"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+            <div class="spread-caption-bar">
+              <button
+                type="button"
+                class="spread-story-link"
+                aria-disabled="true"
+                data-future-route="/about"
+                data-soon-label="關於鳳尾手作"
+              >
+                <span>品牌故事</span>
+                <svg class="icon-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3.5 8h9"></path>
+                  <path d="M8.75 4.25L12.5 8l-3.75 3.75"></path>
+                </svg>
+              </button>
             </div>
           </div>
           <figcaption class="tategaki-note tategaki-note--primary">
@@ -42,45 +59,40 @@ import { withBase } from '../utils/url.js';
             <span class="tategaki-thread" aria-hidden="true"></span>
             <span class="tategaki-text">街角光影，留進日常</span>
           </figcaption>
-          <div class="spread-frame spread-frame--secondary">
-            <div class="spread-img-scale" data-scale-item>
-              <img
-                src={withBase('assets/images/hero/photography-101.jpg')}
-                alt="自然光下的手作三角布旗、老屋瓦簷與台北 101 日常攝影"
-                loading="lazy"
-              />
+          <div class="spread-media">
+            <div class="spread-frame spread-frame--secondary">
+              <div class="spread-img-scale" data-scale-item>
+                <img
+                  src={withBase('assets/images/hero/photography-101.jpg')}
+                  alt="自然光下的手作三角布旗、老屋瓦簷與台北 101 日常攝影"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+            <div class="spread-caption-bar spread-caption-bar--end">
+              <button
+                type="button"
+                class="spread-story-link"
+                aria-disabled="true"
+                data-future-route="/photography"
+                data-soon-label="光影攝影集"
+              >
+                <span>光影日常</span>
+                <svg class="icon-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3.5 8h9"></path>
+                  <path d="M8.75 4.25L12.5 8l-3.75 3.75"></path>
+                </svg>
+              </button>
             </div>
           </div>
         </figure>
       </div>
     </div>
 
-    <!-- 底部極簡置中留白金句與雙微連結入口（呼應上方「擺攤布作 × 101 攝影」雙景跨頁） -->
+    <!-- 底部極簡置中留白金句 -->
     <blockquote class="about-epigraph">
       <p class="about-epigraph-text">「把每一塊讓人心動的布料，縫成每天都用得上的小確幸。」</p>
     </blockquote>
-
-    <div class="about-portal">
-      <button
-        type="button"
-        class="apple-link is-subtle about-story-link"
-        aria-disabled="true"
-        data-future-route="/about"
-        data-soon-label="關於鳳尾手作"
-      >
-        閱讀完整品牌故事 <span class="chev" aria-hidden="true">›</span>
-      </button>
-      <span class="about-portal-sep" aria-hidden="true"></span>
-      <button
-        type="button"
-        class="apple-link is-subtle about-story-link"
-        aria-disabled="true"
-        data-future-route="/photography"
-        data-soon-label="光影攝影集"
-      >
-        光影攝影日常 <span class="chev" aria-hidden="true">›</span>
-      </button>
-    </div>
   </div>
 </section>
 
@@ -251,6 +263,71 @@ import { withBase } from '../utils/url.js';
     }
   }
 
+  .spread-media {
+    min-width: 0;
+  }
+
+  .spread-caption-bar {
+    margin-top: 14px;
+    padding: 0 4px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .spread-caption-bar--end {
+    justify-content: flex-end;
+  }
+
+  .spread-story-link {
+    appearance: none;
+    background: none;
+    border: 0;
+    padding: 3px 0 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-serif);
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--text-sub);
+    cursor: pointer;
+    position: relative;
+    transition: color 0.22s ease;
+  }
+
+  .spread-story-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.35;
+    transform-origin: left;
+    transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .spread-story-link:hover {
+    color: var(--text-main);
+  }
+
+  .spread-story-link:hover::after {
+    opacity: 0.9;
+  }
+
+  .spread-story-link:hover .icon-arrow {
+    transform: translateX(4px);
+  }
+
+  .spread-story-link:focus-visible {
+    outline: 2px solid var(--sage);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+
   /* 日系直書短句（Tategaki） */
   .tategaki-note {
     display: flex;
@@ -263,7 +340,7 @@ import { withBase } from '../utils/url.js';
   .tategaki-note--secondary {
     align-self: end;
     padding-top: 0;
-    padding-bottom: 12px;
+    padding-bottom: 48px;
   }
 
   .tategaki-thread {
@@ -339,42 +416,6 @@ import { withBase } from '../utils/url.js';
     text-wrap: balance;
   }
 
-  .about-portal {
-    margin-top: 24px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 10px 20px;
-    opacity: 0;
-    transform: translateY(10px);
-    transition:
-      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) 240ms,
-      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 240ms;
-  }
-
-  .about-portal-sep {
-    width: 1px;
-    height: 13px;
-    background: var(--border-warm);
-    flex-shrink: 0;
-  }
-
-  .about-editorial.is-entered .about-portal {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .about-story-link {
-    font-family: var(--font-serif);
-    letter-spacing: 0.1em;
-    color: var(--text-sub);
-  }
-
-  .about-story-link:hover {
-    color: var(--sage-deep);
-  }
-
   /* ====== 響應式斷點 ====== */
   @media (max-width: 820px) {
     .spread-grid {
@@ -444,7 +485,7 @@ import { withBase } from '../utils/url.js';
     }
 
     .tategaki-note--secondary {
-      padding-bottom: 6px;
+      padding-bottom: 42px;
     }
 
     .tategaki-thread {
@@ -479,8 +520,7 @@ import { withBase } from '../utils/url.js';
     .spread-scene,
     .spread-img-scale,
     .tategaki-thread,
-    .about-epigraph,
-    .about-portal {
+    .about-epigraph {
       opacity: 1 !important;
       transform: none !important;
       transition: none !important;

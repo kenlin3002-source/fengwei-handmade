@@ -166,22 +166,23 @@ button {
   line-height: 1.8;
 }
 
-/* 共用按鈕（日式 Apple 霧面平塗實色，去漸層與濃彩投影） */
+/* 共用按鈕（日式 Apple 修長霧面精品膠囊：深焙炭棕主色＋統一細線 SVG 箭頭） */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 46px;
-  padding: 11px 24px;
+  min-height: 42px;
+  padding: 9px 22px;
   border-radius: var(--radius-pill);
-  font-size: 14.5px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
   cursor: pointer;
   border: 1px solid transparent;
   transition:
-    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.24s ease,
     background-color 0.22s ease,
     border-color 0.22s ease,
@@ -195,31 +196,31 @@ button {
 .btn-primary {
   background: var(--btn-primary-bg);
   color: #FFFDF9;
-  box-shadow: 0 4px 14px rgba(62, 54, 46, 0.12);
+  box-shadow: 0 3px 12px rgba(62, 54, 46, 0.12);
 }
 
 .btn-primary:hover {
-  background: var(--clay-deep);
+  background: var(--btn-primary-hover);
   transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(62, 54, 46, 0.16);
+  box-shadow: 0 7px 18px rgba(62, 54, 46, 0.17);
 }
 
 .btn-sage {
   background: var(--btn-sage-bg);
   color: #FFFDF9;
-  box-shadow: 0 4px 14px rgba(58, 71, 55, 0.12);
+  box-shadow: 0 3px 12px rgba(58, 71, 55, 0.12);
 }
 
 .btn-sage:hover {
   background: var(--btn-sage-hover);
   transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(58, 71, 55, 0.18);
+  box-shadow: 0 7px 18px rgba(58, 71, 55, 0.18);
 }
 
 .btn-outline {
-  background: rgba(255, 253, 249, 0.72);
+  background: rgba(255, 253, 249, 0.68);
   color: var(--text-main);
-  border-color: var(--border-warm);
+  border-color: rgba(62, 54, 46, 0.2);
   box-shadow: none;
 }
 
@@ -228,6 +229,18 @@ button {
   color: var(--text-main);
   background: var(--bg-card);
   transform: translateY(-1px);
+}
+
+/* 統一細線箭頭圖示（取代粗細不一的字體字元 › / ↗） */
+.icon-arrow {
+  display: block;
+  flex-shrink: 0;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn:hover .icon-arrow,
+.apple-link:hover .icon-arrow {
+  transform: translateX(3px);
 }
 
 /* Apple 風格極簡編輯連結（全站跨分頁對接共用） */
@@ -364,6 +377,7 @@ button {
   .apple-link,
   .apple-link::after,
   .apple-link .chev,
+  .icon-arrow,
   .soon-toast {
     transition: none;
   }
