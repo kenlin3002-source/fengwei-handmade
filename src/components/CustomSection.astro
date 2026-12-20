@@ -89,20 +89,8 @@ const fabrics = [
           />
         ))}
 
-        <!-- 桌機圓形光學布紋放大鏡圈（2.35× 阻尼跟手賞紋） -->
-        <div class="fabric-loupe-lens" data-loupe-lens aria-hidden="true">
-          <img
-            src={fabrics[0].image}
-            alt=""
-            class="fabric-loupe-img"
-            style={`object-position: ${fabrics[0].pos};`}
-            data-loupe-img
-          />
-          <span class="fabric-loupe-glint"></span>
-        </div>
-
-        <!-- 右上角桌機微距光學微標（滑入才浮現） -->
-        <span class="fabric-loupe-tag" aria-hidden="true">2.3× 織紋微距</span>
+        <!-- 右上角桌機微距微標（滑入才浮現） -->
+        <span class="fabric-loupe-tag" aria-hidden="true">織紋微距</span>
 
         <!-- 左下角柔和霧面布標 -->
         <div class="fabric-plate" aria-live="polite">
@@ -130,8 +118,6 @@ const fabrics = [
               data-swatch-id={fabric.id}
               data-swatch-name={fabric.name}
               data-swatch-mat={fabric.material}
-              data-swatch-img={fabric.image}
-              data-swatch-pos={fabric.pos}
               data-swatch-ambient={fabric.ambient}
             >
               <span class="swatch-clip">
@@ -296,60 +282,13 @@ const fabrics = [
     z-index: 2;
   }
 
-  /* 桌機真實圓形光學布紋放大鏡圈（Optical Loupe Lens） */
-  .fabric-loupe-lens {
-    display: none;
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 176px;
-    height: 176px;
-    border-radius: 50%;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 5;
-    border: 1.5px solid rgba(255, 253, 249, 0.9);
-    background: var(--surface-stage);
-    box-shadow:
-      0 20px 44px rgba(42, 34, 26, 0.24),
-      0 0 0 1px rgba(62, 54, 46, 0.14);
-    opacity: 0;
-    transform: translate3d(-999px, -999px, 0) scale(0.76);
-    transition: opacity 0.22s ease;
-  }
-
-  .fabric-loupe-img {
-    position: absolute;
-    left: 0;
-    top: 0;
-    max-width: none;
-    object-fit: cover;
-    transform-origin: 0 0;
-    pointer-events: none;
-  }
-
-  .fabric-loupe-glint {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    pointer-events: none;
-    box-shadow:
-      inset 0 2px 4px rgba(255, 255, 255, 0.52),
-      inset 0 -10px 20px rgba(42, 34, 26, 0.12);
-    background: radial-gradient(
-      circle at 30% 24%,
-      rgba(255, 255, 255, 0.22) 0%,
-      rgba(255, 255, 255, 0) 48%
-    );
-  }
-
+  /* 桌機畫面內極柔和微距賞紋手感（1.16× 阻尼跟隨，克制不擋畫面） */
   @media (hover: hover) and (pointer: fine) and (min-width: 641px) {
-    .fabric-loupe-lens {
-      display: block;
-    }
-
-    .fabric-stage.is-loupe .fabric-loupe-lens {
-      opacity: 1;
+    .fabric-stage.is-loupe .fabric-slide.is-active {
+      transform: scale(1.16);
+      transition:
+        opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
   }
 
@@ -646,8 +585,8 @@ const fabrics = [
       transition: none;
     }
 
-    .fabric-loupe-lens {
-      display: none !important;
+    .fabric-stage.is-loupe .fabric-slide.is-active {
+      transform: none;
     }
   }
 </style>
@@ -660,8 +599,6 @@ const fabrics = [
     const stage = section.querySelector<HTMLElement>('[data-fabric-stage]');
     const slides = Array.from(section.querySelectorAll<HTMLImageElement>('[data-fabric-slide]'));
     const buttons = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-swatch-btn]'));
-    const loupeLens = section.querySelector<HTMLElement>('[data-loupe-lens]');
-    const loupeImg = section.querySelector<HTMLImageElement>('[data-loupe-img]');
     const nameEl = section.querySelector<HTMLElement>('[data-fabric-name]');
     const matEl = section.querySelector<HTMLElement>('[data-fabric-mat]');
     const plateEl = section.querySelector<HTMLElement>('.fabric-plate');
@@ -672,8 +609,6 @@ const fabrics = [
       id: btn.dataset.swatchId || '',
       name: btn.dataset.swatchName || '',
       material: btn.dataset.swatchMat || '',
-      image: btn.dataset.swatchImg || '',
-      pos: btn.dataset.swatchPos || '50% 50%',
       ambient: btn.dataset.swatchAmbient || '#E5DAC8',
     }));
 
@@ -710,10 +645,6 @@ const fabrics = [
       if (currentMeta) {
         if (currentMeta.ambient) {
           section.style.setProperty('--ambient-color', currentMeta.ambient);
-        }
-        if (loupeImg && currentMeta.image) {
-          loupeImg.src = currentMeta.image;
-          loupeImg.style.objectPosition = currentMeta.pos;
         }
         if (workshopBtn && currentMeta.id) {
           workshopBtn.setAttribute('data-future-route', `/fabrics?pick=${currentMeta.id}`);
@@ -759,56 +690,31 @@ const fabrics = [
       });
     });
 
-    // 桌機真實圓形光學布紋放大鏡圈（2.35× 阻尼跟手賞紋，靜止自動停機）；手機支援左右滑動與點擊切換布花
+    // 桌機畫面內極柔和微距賞紋（0.14 Lerp 阻尼跟隨，收斂自動停機）；手機支援左右滑動與點擊切換布花
     if (stage) {
       let touchStartX = 0;
       let touchStartY = 0;
       let suppressNextClick = false;
-      let curX = 0;
-      let curY = 0;
-      let targetX = 0;
-      let targetY = 0;
-      let stageW = 0;
-      let stageH = 0;
-      let loupeActive = false;
+      let curX = 50;
+      let curY = 50;
+      let targetX = 50;
+      let targetY = 50;
       let loupeRafId: number | null = null;
-      const LERP_FACTOR = 0.16;
-      const LOUPE_SIZE = 176;
-      const LOUPE_HALF = LOUPE_SIZE / 2;
-      const LOUPE_ZOOM = 2.35;
-
-      function syncLoupeStageSize() {
-        if (!stage || !loupeImg) return;
-        const rect = stage.getBoundingClientRect();
-        stageW = rect.width;
-        stageH = rect.height;
-        loupeImg.style.width = `${stageW}px`;
-        loupeImg.style.height = `${stageH}px`;
-      }
-
-      function renderLoupeFrame() {
-        if (!loupeLens || !loupeImg) return;
-        const lensX = curX - LOUPE_HALF;
-        const lensY = curY - LOUPE_HALF;
-        const scale = loupeActive ? 1 : 0.78;
-        loupeLens.style.transform = `translate3d(${lensX.toFixed(1)}px, ${lensY.toFixed(1)}px, 0) scale(${scale})`;
-
-        const imgTx = LOUPE_HALF - curX * LOUPE_ZOOM;
-        const imgTy = LOUPE_HALF - curY * LOUPE_ZOOM;
-        loupeImg.style.transform = `translate3d(${imgTx.toFixed(1)}px, ${imgTy.toFixed(1)}px, 0) scale(${LOUPE_ZOOM})`;
-      }
+      const LERP_FACTOR = 0.14;
 
       function tickLoupe() {
         curX += (targetX - curX) * LERP_FACTOR;
         curY += (targetY - curY) * LERP_FACTOR;
-        renderLoupeFrame();
+        stage.style.setProperty('--mx', `${curX.toFixed(2)}%`);
+        stage.style.setProperty('--my', `${curY.toFixed(2)}%`);
 
-        if (Math.hypot(targetX - curX, targetY - curY) > 0.35) {
+        if (Math.hypot(targetX - curX, targetY - curY) > 0.06) {
           loupeRafId = window.requestAnimationFrame(tickLoupe);
         } else {
           curX = targetX;
           curY = targetY;
-          renderLoupeFrame();
+          stage.style.setProperty('--mx', `${curX.toFixed(2)}%`);
+          stage.style.setProperty('--my', `${curY.toFixed(2)}%`);
           loupeRafId = null;
         }
       }
@@ -819,38 +725,22 @@ const fabrics = [
         }
       }
 
-      stage.addEventListener('pointerenter', (e) => {
-        if (reducedMotion || !supportsHover.matches || window.innerWidth <= 640 || e.pointerType !== 'mouse') return;
-        syncLoupeStageSize();
-        const rect = stage.getBoundingClientRect();
-        targetX = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
-        targetY = Math.max(0, Math.min(rect.height, e.clientY - rect.top));
-        curX = targetX;
-        curY = targetY;
-        loupeActive = true;
-        stage.classList.add('is-loupe');
-        renderLoupeFrame();
-      });
-
       stage.addEventListener('pointermove', (e) => {
         if (reducedMotion || !supportsHover.matches || window.innerWidth <= 640 || e.pointerType !== 'mouse') return;
         const rect = stage.getBoundingClientRect();
-        if (Math.abs(rect.width - stageW) > 1 || Math.abs(rect.height - stageH) > 1) {
-          syncLoupeStageSize();
-        }
-        targetX = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
-        targetY = Math.max(0, Math.min(rect.height, e.clientY - rect.top));
-        if (!loupeActive) {
-          loupeActive = true;
-          stage.classList.add('is-loupe');
-        }
+        targetX = Math.max(8, Math.min(92, ((e.clientX - rect.left) / rect.width) * 100));
+        targetY = Math.max(8, Math.min(92, ((e.clientY - rect.top) / rect.height) * 100));
+        stage.classList.add('is-loupe');
         startLoupeLoop();
       });
 
       stage.addEventListener('pointerleave', () => {
-        loupeActive = false;
         stage.classList.remove('is-loupe');
-        renderLoupeFrame();
+        targetX = 50;
+        targetY = 50;
+        if (!reducedMotion && supportsHover.matches && window.innerWidth > 640) {
+          startLoupeLoop();
+        }
       });
 
       stage.addEventListener(
