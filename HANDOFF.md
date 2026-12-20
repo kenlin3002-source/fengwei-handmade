@@ -1,6 +1,6 @@
 # 分支施工接力板：`editorial_redesign`（臨時檔，合併回 `main` 前拆解歸檔並刪除）
 
-> **分支路徑**：`C:\Users\林恩廷\.gemini\antigravity\worktrees\Fengwei\editorial_redesign`  
+> **工作路徑**：`D:\vibecoding\Fengwei`（分支：`editorial_redesign`）  
 > **最新進度 Commit**：`b665c46`（同步自 `main` `8803e80`，4+1 文件架構）｜**狀態**：首頁 Phase 1（60→80）＋ Phase 2（80→95）旗艦升級全數完成並通過桌機／手機實測（未合併回 `main`、未 `git push`）  
 > **最後更新**：2026-12-21
 
