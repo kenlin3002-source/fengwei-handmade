@@ -219,6 +219,8 @@ function initDesktopMegaMenu() {
   let activeId = '';
   let openTimer = null;
   let closeTimer = null;
+  let lastHoverOpenId = '';
+  let lastHoverOpenAt = 0;
 
   function clearTimers() {
     if (openTimer !== null) {
@@ -234,6 +236,10 @@ function initDesktopMegaMenu() {
   function setActive(id) {
     activeId = id || '';
     const isOpen = Boolean(activeId);
+    if (!isOpen) {
+      lastHoverOpenId = '';
+      lastHoverOpenAt = 0;
+    }
 
     triggers.forEach(function (btn) {
       const match = btn.getAttribute('data-flyout-trigger') === activeId;
@@ -258,11 +264,17 @@ function initDesktopMegaMenu() {
     if (window.innerWidth <= 760) return;
     clearTimers();
     if (activeId) {
-      setActive(id);
+      if (activeId !== id) {
+        lastHoverOpenId = id;
+        lastHoverOpenAt = performance.now();
+        setActive(id);
+      }
       return;
     }
     openTimer = window.setTimeout(function () {
       openTimer = null;
+      lastHoverOpenId = id;
+      lastHoverOpenAt = performance.now();
       setActive(id);
     }, 110);
   }
@@ -282,8 +294,30 @@ function initDesktopMegaMenu() {
     });
     btn.addEventListener('click', function () {
       clearTimers();
+      // 防止 hover 剛自動展開 110ms 後使用者順手點擊反而把面板關掉
+      if (
+        activeId === id &&
+        lastHoverOpenId === id &&
+        performance.now() - lastHoverOpenAt < 450
+      ) {
+        lastHoverOpenId = '';
+        lastHoverOpenAt = 0;
+        return;
+      }
+      lastHoverOpenId = '';
+      lastHoverOpenAt = 0;
       setActive(activeId === id ? '' : id);
     });
+  });
+
+  header.addEventListener('focusout', function () {
+    if (!activeId) return;
+    window.setTimeout(function () {
+      if (activeId && !header.contains(document.activeElement)) {
+        clearTimers();
+        setActive('');
+      }
+    }, 0);
   });
 
   header.addEventListener('pointerenter', function (e) {
