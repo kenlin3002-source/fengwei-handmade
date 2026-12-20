@@ -152,7 +152,6 @@ import { withBase } from '../utils/url.js';
     background-clip: text;
     color: transparent;
     -webkit-text-fill-color: transparent;
-    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   @supports not ((-webkit-background-clip: text) or (background-clip: text)) {
@@ -244,7 +243,6 @@ import { withBase } from '../utils/url.js';
     width: 100%;
     height: 100%;
     transform: scale(var(--img-scale, 1.07));
-    transition: transform 0.16s ease-out;
   }
 
   .spread-frame img {
@@ -568,16 +566,34 @@ import { withBase } from '../utils/url.js';
     );
     observer.observe(section);
 
-    // Apple 式捲動逐字漸層掃光點亮＋雙景緩縮對焦落定＋桌機輕微視差
-    let ticking = false;
+    // Apple 式捲動逐字漸層掃光點亮＋雙景緩縮對焦落定＋桌機視差（搭配 Lerp 液態阻尼，收斂即停 rAF 省電）
+    const LERP_FACTOR = 0.16;
+    const curSweep = lines.map(() => 0);
+    const targetSweep = lines.map(() => 0);
+    const curScale = scaleEls.map(() => 1.07);
+    const targetScale = scaleEls.map(() => 1.07);
+    const curPy = parallaxEls.map(() => 0);
+    const targetPy = parallaxEls.map(() => 0);
+    let lerpRafId: number | null = null;
 
-    function updateScrollFX() {
-      ticking = false;
+    function applyValues() {
+      lines.forEach((line, idx) => {
+        line.style.setProperty('--sweep', curSweep[idx].toFixed(4));
+      });
+      scaleEls.forEach((el, idx) => {
+        el.style.setProperty('--img-scale', curScale[idx].toFixed(4));
+      });
+      parallaxEls.forEach((el, idx) => {
+        el.style.setProperty('--py', `${curPy[idx].toFixed(2)}px`);
+      });
+    }
+
+    function computeTargets() {
       const vh = window.innerHeight || 800;
       const rect = section.getBoundingClientRect();
 
       // 區塊遠離視口時略過運算
-      if (rect.bottom < -160 || rect.top > vh + 160) return;
+      if (rect.bottom < -200 || rect.top > vh + 200) return false;
 
       // 逐字漸層掃光點亮：第 1 行由左向右拂亮，第 2 行緊接亮起，中視口前確保 100% 清晰
       lines.forEach((line, idx) => {
@@ -585,45 +601,109 @@ import { withBase } from '../utils/url.js';
         const startY = vh * (0.92 - idx * 0.07);
         const endY = vh * (0.54 - idx * 0.07);
         const raw = (startY - lRect.top) / Math.max(1, startY - endY);
-        const clamped = Math.max(0, Math.min(1, raw));
-        line.style.setProperty('--sweep', clamped.toFixed(4));
+        targetSweep[idx] = Math.max(0, Math.min(1, raw));
       });
 
       // 雙景照片「緩縮對焦落定（1.07 → 1.00）」
-      scaleEls.forEach((el) => {
+      scaleEls.forEach((el, idx) => {
         const sRect = el.getBoundingClientRect();
         const startY = vh * 0.98;
         const endY = vh * 0.34;
         const raw = (startY - sRect.top) / Math.max(1, startY - endY);
         const clamped = Math.max(0, Math.min(1, raw));
         const eased = 1 - Math.pow(1 - clamped, 2);
-        const scale = 1.07 - eased * 0.07;
-        el.style.setProperty('--img-scale', scale.toFixed(4));
+        targetScale[idx] = 1.07 - eased * 0.07;
       });
 
       // 桌機限定輕微視差（手機維持 0px 穩定不抖動）
       if (window.innerWidth > 820) {
         const centerOffset = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
         const shift = Math.max(-18, Math.min(18, centerOffset * 26));
-        parallaxEls.forEach((el) => {
+        parallaxEls.forEach((el, idx) => {
           const dir = el.dataset.parallaxItem === 'up' ? -1 : 1;
-          el.style.setProperty('--py', `${(shift * dir).toFixed(1)}px`);
+          targetPy[idx] = shift * dir;
         });
       } else {
-        parallaxEls.forEach((el) => el.style.setProperty('--py', '0px'));
+        parallaxEls.forEach((_, idx) => {
+          targetPy[idx] = 0;
+        });
+      }
+
+      return true;
+    }
+
+    function tickLerp() {
+      let moving = false;
+
+      for (let i = 0; i < curSweep.length; i++) {
+        const diff = targetSweep[i] - curSweep[i];
+        if (Math.abs(diff) > 0.0008) {
+          curSweep[i] += diff * LERP_FACTOR;
+          moving = true;
+        } else {
+          curSweep[i] = targetSweep[i];
+        }
+      }
+
+      for (let i = 0; i < curScale.length; i++) {
+        const diff = targetScale[i] - curScale[i];
+        if (Math.abs(diff) > 0.0005) {
+          curScale[i] += diff * LERP_FACTOR;
+          moving = true;
+        } else {
+          curScale[i] = targetScale[i];
+        }
+      }
+
+      for (let i = 0; i < curPy.length; i++) {
+        const diff = targetPy[i] - curPy[i];
+        if (Math.abs(diff) > 0.04) {
+          curPy[i] += diff * LERP_FACTOR;
+          moving = true;
+        } else {
+          curPy[i] = targetPy[i];
+        }
+      }
+
+      applyValues();
+
+      if (moving) {
+        lerpRafId = window.requestAnimationFrame(tickLerp);
+      } else {
+        lerpRafId = null;
+      }
+    }
+
+    function startLerp() {
+      if (lerpRafId === null) {
+        lerpRafId = window.requestAnimationFrame(tickLerp);
       }
     }
 
     function onScroll() {
-      if (!ticking) {
-        ticking = true;
-        window.requestAnimationFrame(updateScrollFX);
+      if (computeTargets()) {
+        startLerp();
+      }
+    }
+
+    function onResize() {
+      if (computeTargets()) {
+        if (window.innerWidth <= 820) {
+          for (let i = 0; i < curPy.length; i++) curPy[i] = 0;
+        }
+        startLerp();
       }
     }
 
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    updateScrollFX();
+    window.addEventListener('resize', onResize, { passive: true });
+
+    // 初始畫面直接定位，避免首繪閃跳
+    computeTargets();
+    for (let i = 0; i < curSweep.length; i++) curSweep[i] = targetSweep[i];
+    for (let i = 0; i < curScale.length; i++) curScale[i] = targetScale[i];
+    for (let i = 0; i < curPy.length; i++) curPy[i] = targetPy[i];
+    applyValues();
   }
 
   initAboutA1();

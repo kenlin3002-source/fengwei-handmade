@@ -16,13 +16,77 @@ function initScrollEffects() {
   if (!header && !bar && !hero) return;
 
   let ticking = false;
+  let heroRafId = null;
+  let curMain = 0;
+  let curFloat = 0;
+  let targetMain = 0;
+  let targetFloat = 0;
+  let lastFocusBlurY = window.scrollY;
+  const HERO_LERP = 0.16;
 
-  function update() {
+  function applyHeroParallax() {
+    if (!hero) return;
+    hero.style.setProperty('--hero-py-main', curMain.toFixed(2) + 'px');
+    hero.style.setProperty('--hero-py-float', curFloat.toFixed(2) + 'px');
+  }
+
+  function tickHeroLerp() {
+    const dMain = targetMain - curMain;
+    const dFloat = targetFloat - curFloat;
+    let moving = false;
+
+    if (Math.abs(dMain) > 0.04) {
+      curMain += dMain * HERO_LERP;
+      moving = true;
+    } else {
+      curMain = targetMain;
+    }
+
+    if (Math.abs(dFloat) > 0.04) {
+      curFloat += dFloat * HERO_LERP;
+      moving = true;
+    } else {
+      curFloat = targetFloat;
+    }
+
+    applyHeroParallax();
+
+    if (moving) {
+      heroRafId = window.requestAnimationFrame(tickHeroLerp);
+    } else {
+      heroRafId = null;
+    }
+  }
+
+  function startHeroLerp() {
+    if (heroRafId === null) {
+      heroRafId = window.requestAnimationFrame(tickHeroLerp);
+    }
+  }
+
+  function update(snapHero) {
     ticking = false;
     const scrollY = window.scrollY;
 
     if (header) {
       header.classList.toggle('is-scrolled', scrollY > 16);
+
+      // 鍵盤 Esc 關閉下拉後若使用者累積捲動頁面超過 16px，自動釋放未展開按鈕的殘留焦點框
+      const activeEl = document.activeElement;
+      const isClosedTriggerFocused =
+        activeEl instanceof HTMLElement &&
+        header.contains(activeEl) &&
+        activeEl.matches('[data-flyout-trigger]') &&
+        activeEl.getAttribute('aria-expanded') !== 'true';
+
+      if (isClosedTriggerFocused) {
+        if (!snapHero && Math.abs(scrollY - lastFocusBlurY) > 16) {
+          activeEl.blur();
+          lastFocusBlurY = scrollY;
+        }
+      } else {
+        lastFocusBlurY = scrollY;
+      }
     }
 
     if (bar && !reduceMotion) {
@@ -34,17 +98,25 @@ function initScrollEffects() {
 
     if (hero && !reduceMotion) {
       if (window.innerWidth <= 960) {
-        hero.style.setProperty('--hero-py-main', '0px');
-        hero.style.setProperty('--hero-py-float', '0px');
+        targetMain = 0;
+        targetFloat = 0;
+        curMain = 0;
+        curFloat = 0;
+        applyHeroParallax();
       } else {
         const rect = hero.getBoundingClientRect();
         const vh = window.innerHeight || 800;
         if (rect.bottom >= -80 && rect.top <= vh + 80) {
           const progress = Math.max(-0.5, Math.min(1, -rect.top / Math.max(1, rect.height)));
-          const mainShift = Math.max(-14, Math.min(14, progress * -16));
-          const floatShift = Math.max(-22, Math.min(22, progress * 24));
-          hero.style.setProperty('--hero-py-main', mainShift.toFixed(1) + 'px');
-          hero.style.setProperty('--hero-py-float', floatShift.toFixed(1) + 'px');
+          targetMain = Math.max(-14, Math.min(14, progress * -16));
+          targetFloat = Math.max(-22, Math.min(22, progress * 24));
+          if (snapHero) {
+            curMain = targetMain;
+            curFloat = targetFloat;
+            applyHeroParallax();
+          } else {
+            startHeroLerp();
+          }
         }
       }
     }
@@ -53,13 +125,15 @@ function initScrollEffects() {
   function onScroll() {
     if (!ticking) {
       ticking = true;
-      window.requestAnimationFrame(update);
+      window.requestAnimationFrame(function () {
+        update(false);
+      });
     }
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll, { passive: true });
-  update();
+  update(true);
 }
 
 function initMobileMenu() {

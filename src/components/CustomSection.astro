@@ -480,6 +480,39 @@ const fabrics = [
     justify-content: center;
   }
 
+  /* ====== 桌機單屏完整構圖（標題＋隨布環境光＋原布舞台＋色票＋主鈕一次盡收眼底） ====== */
+  @media (min-width: 769px) {
+    .custom-atelier {
+      padding-top: clamp(52px, 5.8vh, 76px);
+      padding-bottom: clamp(52px, 5.8vh, 76px);
+    }
+
+    .atelier-head {
+      margin-bottom: clamp(18px, 2.4vh, 26px);
+    }
+
+    .atelier-showcase {
+      max-width: 840px;
+    }
+
+    .fabric-stage {
+      aspect-ratio: 16 / 9;
+      max-height: clamp(310px, 46vh, 440px);
+    }
+
+    .swatch-dock {
+      margin-top: clamp(18px, 2.2vh, 24px);
+    }
+
+    .atelier-rhythm {
+      margin-top: 18px;
+    }
+
+    .atelier-actions {
+      margin-top: 20px;
+    }
+  }
+
   /* ====== 響應式斷點 ====== */
   @media (max-width: 768px) {
     .fabric-stage {

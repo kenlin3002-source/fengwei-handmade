@@ -892,7 +892,7 @@
 
 /* ====== 精選作品集 Gallery（左標節奏＋置中滑動分段器＋極簡畫廊展卡） ====== */
 .works-head {
-  margin-bottom: clamp(24px, 3.2vw, 34px);
+  margin-bottom: clamp(18px, 2.4vw, 26px);
 }
 
 .works-controls-row {
@@ -900,7 +900,7 @@
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   column-gap: 10px;
-  margin-bottom: clamp(26px, 3.4vw, 38px);
+  margin-bottom: clamp(20px, 2.6vw, 28px);
 }
 
 .filter-bar {
@@ -1050,7 +1050,7 @@
 .works-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 34px 26px;
+  gap: 28px 24px;
 }
 
 .works-empty {
@@ -1250,15 +1250,15 @@
   border-radius: 4px;
 }
 
-/* 去外框輕量 #標籤（z-index 高於 stretched-link，margin-top: auto 保持同排底線齊平） */
+/* 去外框輕量 #標籤（z-index 高於 stretched-link，緊貼標題消除手機跨欄空白斷層） */
 .work-card-tags {
   position: relative;
   z-index: 3;
   display: flex;
   flex-wrap: wrap;
   gap: 2px 6px;
-  margin-top: auto;
-  padding-top: 6px;
+  margin-top: 6px;
+  padding-top: 0;
 }
 
 .work-card-tag {
@@ -1557,11 +1557,11 @@
 }
 
 .footer-link.is-soon {
-  color: var(--text-muted);
+  color: var(--text-sub);
 }
 
 .footer-link.is-soon:hover {
-  color: var(--text-sub);
+  color: var(--sage-deep);
 }
 
 .footer-ext {
