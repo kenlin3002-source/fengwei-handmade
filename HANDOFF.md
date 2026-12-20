@@ -1,48 +1,39 @@
 # 分支施工接力板：`homepage_redesign_vibe_upgrade`（臨時檔，合併回 `main` 前拆解歸檔並刪除）
 
 > **分支路徑**：`C:\Users\林恩廷\.gemini\antigravity\worktrees\Fengwei\homepage_redesign_vibe_upgrade`  
-> **已同步基準**：`main`（`8803e80`，4+1 文件架構）｜**狀態**：第一波首頁 Apple 規格全面升級完成（未合併回 `main`、未 `git push`）  
+> **已同步基準**：`main`（`8803e80`，4+1 文件架構）｜**狀態**：第二波首頁「日式 Apple 簡潔風」提純完成（未合併回 `main`、未 `git push`）  
 > **最後更新**：2026-12-20
 
 ---
 
-## 一、 本分支目標、品味紅線與已確認全站架構
+## 一、 品牌定位與已定案全站架構（詳見 `log.md`）
 
-1. **首頁定位定案**：`src/pages/index.astro` 全面對標 Apple 統一極簡展品規格（`max-width: 920px` / `26px` 圓角 Bento / 無厚重白卡 / 克制動效），專注傳達質感、互動與氛圍；長篇故事、規格流程與 Q&A 全數分流至獨立分頁。
-2. **五大核心外接分頁定案（本輪僅預留優雅入口、暫不建頁）**：
-   - `/about`（關於鳳尾手作）、`/products`（當季與完整產品）、`/fabrics`（線上選布工坊）、`/workshop`（手作教學與團體研習）、`/guide`（訂製須知 `#order`・布作保養 `#care`・常見問題 `#faq`）。
-   - **光影攝影集（`/photography`）列為遠期擴充**。
-3. **跨頁「我的訂製袋（類購物車）」方向定案**：
-   - 後續於 `/products` 與 `/fabrics` 導入跨頁集中選物功能：訪客點選款式與布花集中預覽，一鍵匯出「**訂製組合小卡 PNG**」（零外部套件 Canvas）方便 IG／LINE 私訊，底層資料結構預留日後無痛升級為正式線上結帳購物車。
-4. **視覺與工程紅線**：
-   - 嚴禁等寬條列簡報白框、系統 Emoji、教學操作長文案；`#works` 放成品照、`#about` 放生活氛圍照、`#custom` 放未裁切原布近拍、`#workshop` 零現場照且不鎖定固定品項。
-   - 零外部套件、圖片與連結全走 `withBase()`、檔名全小寫、嚴守 `#galleryGrid` 不加 `.reveal`、`IntersectionObserver { threshold: 0, rootMargin: '0px 0px -10px 0px' }`、`prefers-reduced-motion` 與禁止未授權 `git push`。
-
----
-
-## 二、 本分支已完成進度（第一波：首頁全面 Apple 規格拉齊）
-
-- [x] **Hero 主視覺升級**：加入克制進場編排與桌機微視差；左下舊數據改為三項極簡可點擊索引；次按鈕改為站內探索「`探索客製選布`」（保留原創 Logo、Slogan 與媽媽親筆四行詩句）。
-- [x] **`#about`（方案 A1，`AboutSection.astro`）**：捲動逐句點亮宣言＋雙景視差＋日系直書虛線進場描繪微動態＋金句下極簡短連結「`品牌故事 ›`」（預留 `/about`）。
-- [x] **`#works` 與燈箱（`index.astro` / `gallery.js` / `Lightbox.astro` / `lightbox.js`）**：精簡副標去操作說明感、補純 CSS 切類微浮現（嚴守 `#galleryGrid` 不加 `.reveal`）、底部補克制出口「`瀏覽完整作品 ›`」（預留 `/products`）、燈箱補「**一鍵複製詢價句**」副鈕。
-- [x] **`#custom`（方案 C1，`CustomSection.astro`）**：Apple 式原布微距展示幕＋6 顆圓形色票＋極簡一行三步節奏＋4 字小連結「`訂製須知 ›`」（預留 `/guide#order`）。
-- [x] **`#workshop`（方案 W2-A，`WorkshopSection.astro`）**：Apple Bento `920px`／`26px` 圓角三磚；左大窗三步驟改為統一細緻「手縫線稿微動畫 SVG」＋進入視口每 4.5 秒柔和自動輪播（附極細進度線、滑鼠移入或點擊即暫停）；右上對稱四字標籤（`學校研習`、`企業教學`、`社團包班`）；右下深色磚雙入口（`課程資訊` 預留 `/workshop`＋`私訊洽詢 ›` IG）。
-- [x] **`#contact` 與 `SiteFooter.astro` 升級**：拿掉 IG／Pinkoi 雙白卡改無框開放式雙軌結尾（附「`訂製須知與 Q&A ›`」）；Footer 升級清爽 3 欄商業目錄收錄五大分頁（未上線分頁以 `data-future-route` 搭配柔滑提示優雅預留、零 404）；清理 `sections.css` 全數舊版死碼。
+1. **風格定調**：**「日式 Apple 簡潔風（Japanese Apple Minimalism）」** — 對標 BALMUDA × Apple × KINTO × 土屋鞄，全站統一霧面實色按鍵、無框大寫小標、兩階圓角（大舞台 `26px` / 中展卡 `18px`）、無縫色階與大留白（手縫虛線僅留作微細節點睛）、等寬數字 `tabular-nums`。
+2. **全站分頁定案（先全力完成主頁，分頁後續依序建置）**：
+   - **雙主力（日後接後台）**：`/products`（當季與完整產品，含「為此款挑布 ›」＋加入小購物車）、`/fabrics`（線上選布工坊，含內嵌訂製須知與訂製 Q&A）。
+   - **雙核心**：`/workshop`（手作教學與研習，內嵌課程 Q&A）、`/about`（關於鳳尾手作）。
+   - **支援與隨興延伸（收於手機漢堡下半層與 3 欄 Footer）**：`/care`（布作洗滌保養，可印實體吊牌 QR Code）、`/photography`（光影攝影集）。
+   - **共用 Q&A 單一資料層**：`src/data/faq.js` 依情境分流至訂製／課程／保養（文案待與媽媽對齊）。
+3. **跨頁小購物車（我的訂製袋）＆ 後台檔期公告帶定案**：
+   - 集中收容從 `/products` 與 `/fabrics` 挑選的款式與布花，產出「**訂製組合小卡 PNG**」，底層結構預留升級正式結帳購物車。
+   - 頂部「季節檔期微通知帶」由日後後台開關控管（平常預設隱藏）；頂部導覽未來改為桌機 4 大門＋右上留給小購物車（Pinkoi 退居次層與 Footer）。
+4. **工程紅線**：零外部套件、全走 `withBase()`、檔名全小寫、嚴守 `#galleryGrid` 不加 `.reveal`、`IntersectionObserver { threshold: 0, rootMargin: '0px 0px -10px 0px' }`、`prefers-reduced-motion`、禁止未授權 `git push`。
 
 ---
 
-## 三、 後續波段待做清單（開新對話窗直接挑項目開工）
+## 二、 本分支已完成進度（第一波＋第二波主頁升級）
 
-1. **第二波（文字分流分頁建置）**：依序建置 `/workshop`、`/about`、`/guide`（訂製須知／洗滌保養／常見 Q&A）並將首頁與 Footer 對應預留入口接通為正式連結。
-2. **第三波（雙引擎功能分頁＋我的訂製袋）**：設計並建置 `/products` 與 `/fabrics`，導入「我的訂製袋」跨頁選物集中預覽與「訂製組合小卡 PNG」匯出（預留正式購物車資料結構）。
-3. **第四波（導覽列與漢堡選單總整合）**：待核心分頁到位後，再統一升級 `SiteHeader.astro` 與手機上下分層抽屜選單。
+- [x] **視覺文法全面統一**：移除全站膠囊 `.eyebrow` 與漸層重彩陰影按鈕，統一為無框大寫細字標、霧面實色按鍵、無縫 `.section-tinted` 色階留白與 `26px / 18px` 兩階圓角＋`tabular-nums`。
+- [x] **Hero 升級**：無框 `26px` 主照、薄透毛玻璃浮卡、克制進場編排、桌機微視差、底部捲動細線、左下三項可點擊索引與站內探索次按鈕（原創 Logo、Slogan 與媽媽四行詩句完整保留）。
+- [x] **`#about`（A1）**：捲動逐句點亮宣言、雙景 `26px` 圓角視差、日系直書虛線向下描繪微動態、金句下極簡「`品牌故事 ›`」。
+- [x] **`#works` 與燈箱**：升級為 **Apple 式滑動分段分類器**＋**無框畫廊展卡**（去白盒與角落貼紙、改霧面 `1 / N` 微標與去框輕量 `#標籤`）、純 CSS 切類微浮現、底部「`瀏覽完整作品 ›`」、燈箱「**一鍵複製詢價句**」。
+- [x] **`#custom`（C1）**：原布微距展示幕＋右上桌機光學微標 `1.2× 織紋微距`＋手機左右滑動切布＋6 圓形色票＋4 字「`訂製須知 ›`」。
+- [x] **`#workshop`（W2-A）**：`WorkshopSection.astro` 920px / 26px Apple Bento、三款手縫線稿微動畫 SVG、4.5 秒自動輪播（移入／點擊暫停＋按壓觸感＋手動暫停後極小重播 `↻` 鍵）、對稱四字標籤（`學校研習`、`企業教學`、`社團包班`）、右下深色磚雙入口。
+- [x] **`#contact` 與 3 欄 `SiteFooter`**：無框開放式雙軌結尾＋3 欄商業目錄（涵蓋所有已定案分頁預留與柔和 Toast 回饋、零 404），並修復全站 6 項邊界 Bug 與清空舊版 CSS 死碼。
 
 ---
 
-## 四、 合併回 `main` 前的拆解歸檔 SOP
+## 三、 後續待做與合併歸檔 SOP
 
-確認滿意準備合併回 `main` 時，依 [`GEMINI.md`](GEMINI.md) 執行四步驟：
-1. **結構歸檔 → `structure.md`**：同步寫入 `WorkshopSection.astro`、`fabrics/`、`#about` A1、`#custom` C1、`#contact` 開放式結尾、3 欄 `SiteFooter` 與燈箱複製詢價句規則。
-2. **待辦歸檔 → `log.md`（Part 1）**：已完成項目畫刪除線 `- [x] ~~項目~~`。
-3. **紀錄歸檔 → `log.md`（Part 2）**：將本分支整體成果濃縮置頂追加一筆最新日期條目。
-4. **清理臨時檔**：`git rm HANDOFF.md` 提交後再合併回 `main`。
+1. 待首頁驗收滿意後，先依 [`GEMINI.md`](GEMINI.md) 四步驟將本分支成果同步歸檔至 `structure.md`、`log.md`（Part 2 施工紀錄）並 `git rm HANDOFF.md` 合併回 `main`。
+2. 下一階段開工順序：討論並啟動主力分頁（`/products`、`/fabrics`＋小購物車 PNG 小卡）或支線分頁（`/workshop`、`/about`、`/care`、`/photography`），同步升級頂部導覽列與上下分層漢堡選單。

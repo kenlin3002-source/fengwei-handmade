@@ -78,6 +78,9 @@ const fabrics = [
           />
         ))}
 
+        <!-- 右上角桌機微距光學微標（滑入才浮現） -->
+        <span class="fabric-loupe-tag" aria-hidden="true">1.2× 織紋微距</span>
+
         <!-- 左下角柔和霧面布標 -->
         <div class="fabric-plate" aria-live="polite">
           <span class="fabric-plate-name" data-fabric-name>{fabrics[0].name}</span>
@@ -146,7 +149,7 @@ const fabrics = [
             type="button"
             class="apple-link is-subtle"
             aria-disabled="true"
-            data-future-route="/guide#order"
+            data-future-route="/fabrics#guide"
             data-soon-label="訂製須知"
           >
             訂製須知 <span class="chev" aria-hidden="true">›</span>
@@ -256,6 +259,35 @@ const fabrics = [
     }
   }
 
+  /* 右上桌機微距光學微標（滑入賞紋時柔和淡出） */
+  .fabric-loupe-tag {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    z-index: 4;
+    padding: 5px 11px;
+    border-radius: var(--radius-pill);
+    background: rgba(42, 34, 26, 0.56);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: rgba(255, 253, 249, 0.94);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .fabric-stage.is-loupe .fabric-loupe-tag {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
   /* 左下霧面布標 */
   .fabric-plate {
     position: absolute;
@@ -314,6 +346,7 @@ const fabrics = [
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.1em;
+    font-variant-numeric: tabular-nums;
   }
 
   /* ====== Apple 式圓形布料色票列 ====== */
@@ -604,8 +637,12 @@ const fabrics = [
       });
     });
 
-    // 桌機微距賞紋：滑鼠跟隨焦點放大；手機點擊展示幕切換下一塊布
+    // 桌機微距賞紋：滑鼠跟隨焦點放大；手機支援左右滑動與點擊切換布花
     if (stage) {
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let suppressNextClick = false;
+
       stage.addEventListener('pointermove', (e) => {
         if (reducedMotion || !supportsHover.matches || e.pointerType !== 'mouse') return;
         const rect = stage.getBoundingClientRect();
@@ -620,7 +657,35 @@ const fabrics = [
         stage.classList.remove('is-loupe');
       });
 
+      stage.addEventListener(
+        'touchstart',
+        (e) => {
+          if (!e.touches || !e.touches.length) return;
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        },
+        { passive: true }
+      );
+
+      stage.addEventListener(
+        'touchend',
+        (e) => {
+          if (!e.changedTouches || !e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
+            suppressNextClick = true;
+            selectFabric(dx < 0 ? activeIdx + 1 : activeIdx - 1);
+            window.setTimeout(() => {
+              suppressNextClick = false;
+            }, 350);
+          }
+        },
+        { passive: true }
+      );
+
       stage.addEventListener('click', () => {
+        if (suppressNextClick) return;
         selectFabric(activeIdx + 1);
       });
     }

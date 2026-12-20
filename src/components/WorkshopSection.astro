@@ -216,7 +216,18 @@ import { siteConfig } from '../data/siteConfig.js';
 
         <div class="ws-stage-foot">
           <span class="ws-foot-note" data-ws-foot aria-live="polite">任何布作品項皆可開課 · 課前線上選布</span>
-          <span class="ws-foot-counter" data-ws-counter>01 / 03</span>
+          <div class="ws-foot-meta">
+            <button
+              type="button"
+              class="ws-replay-btn"
+              data-ws-replay
+              aria-label="恢復自動輪播"
+              title="恢復自動輪播"
+            >
+              ↻
+            </button>
+            <span class="ws-foot-counter" data-ws-counter>01 / 03</span>
+          </div>
         </div>
       </div>
 
@@ -365,12 +376,17 @@ import { siteConfig } from '../data/siteConfig.js';
     font-size: 12.5px;
     font-weight: 700;
     letter-spacing: 0.03em;
+    font-variant-numeric: tabular-nums;
     cursor: pointer;
     transition:
       background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
       color 0.28s ease,
       border-color 0.28s ease,
-      transform 0.18s ease;
+      transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ws-tab-btn:active {
+    transform: scale(0.96);
   }
 
   .ws-tab-btn:hover {
@@ -705,10 +721,59 @@ import { siteConfig } from '../data/siteConfig.js';
     letter-spacing: 0.03em;
   }
 
+  .ws-foot-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ws-replay-btn {
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid var(--border-warm);
+    background: var(--bg-linen);
+    color: var(--text-muted);
+    font-size: 12.5px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.88);
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .ws-main-tile.is-manual-paused .ws-replay-btn {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+  }
+
+  .ws-replay-btn:hover {
+    color: var(--sage-deep);
+    border-color: var(--sage);
+    transform: rotate(-45deg);
+  }
+
+  .ws-replay-btn:focus-visible {
+    outline: 2px solid var(--sage);
+    outline-offset: 2px;
+  }
+
   .ws-foot-counter {
     font-family: var(--font-serif);
     font-weight: 600;
     letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
     color: var(--text-muted);
     flex-shrink: 0;
   }
@@ -748,6 +813,7 @@ import { siteConfig } from '../data/siteConfig.js';
   .ws-duration-pill {
     font-size: 12px;
     font-weight: 600;
+    font-variant-numeric: tabular-nums;
     padding: 4px 10px;
     border-radius: var(--radius-pill);
     background: rgba(255, 253, 249, 0.88);
@@ -907,7 +973,8 @@ import { siteConfig } from '../data/siteConfig.js';
       animation: none !important;
     }
 
-    .ws-progress-track {
+    .ws-progress-track,
+    .ws-replay-btn {
       display: none;
     }
   }
@@ -925,6 +992,7 @@ import { siteConfig } from '../data/siteConfig.js';
     const footEl = section.querySelector<HTMLElement>('[data-ws-foot]');
     const counterEl = section.querySelector<HTMLElement>('[data-ws-counter]');
     const progressEl = section.querySelector<HTMLElement>('[data-ws-progress]');
+    const replayBtn = section.querySelector<HTMLButtonElement>('[data-ws-replay]');
 
     const footNotes = [
       '任何布作品項皆可開課 · 課前線上選布',
@@ -1016,6 +1084,18 @@ import { siteConfig } from '../data/siteConfig.js';
       progressEl?.classList.remove('is-running');
     }
 
+    function resumeAutoCycle() {
+      if (reducedMotion) return;
+      manualPaused = false;
+      hoverPaused = false;
+      mainTile?.classList.remove('is-manual-paused', 'is-hover-paused');
+      if (inViewport && !tabHidden) {
+        remainingMs = CYCLE_MS;
+        restartProgressBar();
+        scheduleNext(CYCLE_MS);
+      }
+    }
+
     function setStep(nextIdx: number, fromUser: boolean) {
       const idx = ((nextIdx % total) + total) % total;
       if (fromUser) {
@@ -1092,6 +1172,13 @@ import { siteConfig } from '../data/siteConfig.js';
     if (stage) {
       stage.addEventListener('click', () => {
         lockManualPause();
+      });
+    }
+
+    if (replayBtn) {
+      replayBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        resumeAutoCycle();
       });
     }
 

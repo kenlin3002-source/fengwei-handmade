@@ -160,7 +160,7 @@ import { withBase } from '../utils/url.js';
   }
 
   .spread-frame {
-    border-radius: 20px;
+    border-radius: var(--radius-stage);
     overflow: hidden;
     background: var(--bg-subtle);
     box-shadow: var(--shadow-soft);
@@ -322,7 +322,7 @@ import { withBase } from '../utils/url.js';
     .spread-frame--primary,
     .spread-frame--secondary {
       aspect-ratio: 4 / 3;
-      border-radius: 16px;
+      border-radius: var(--radius-lg);
     }
 
     .spread-frame--secondary img {

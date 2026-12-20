@@ -13,7 +13,8 @@ export const gallery = (function () {
   let worksData = null;
   let currentFeaturedSample = null;
   let lightboxRef = null;
-  let filterBarEl, featuredToolbarEl, tagBarEl, gridEl;
+  let filterBarEl, filterTrackEl, filterIndicatorEl, featuredToolbarEl, tagBarEl, gridEl;
+  let indicatorReady = false;
 
   /**
    * 資料讀取層（Data Accessor）：
@@ -232,71 +233,102 @@ export const gallery = (function () {
     }
   }
 
-  function createZoomIcon() {
-    const svgNS = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(svgNS, 'svg');
-    svg.setAttribute('width', '16');
-    svg.setAttribute('height', '16');
-    svg.setAttribute('viewBox', '0 0 24 24');
-    svg.setAttribute('fill', 'none');
-    svg.setAttribute('stroke', 'currentColor');
-    svg.setAttribute('stroke-width', '2.2');
-    svg.setAttribute('stroke-linecap', 'round');
-    svg.setAttribute('stroke-linejoin', 'round');
+  function positionFilterIndicator(instant) {
+    if (!filterTrackEl || !filterIndicatorEl) return;
+    const activeBtn = filterTrackEl.querySelector('.filter-btn.is-active');
+    if (!activeBtn) {
+      filterIndicatorEl.style.opacity = '0';
+      return;
+    }
 
-    const circle = document.createElementNS(svgNS, 'circle');
-    circle.setAttribute('cx', '11');
-    circle.setAttribute('cy', '11');
-    circle.setAttribute('r', '8');
-    svg.appendChild(circle);
+    const left = activeBtn.offsetLeft;
+    const top = activeBtn.offsetTop;
+    const width = activeBtn.offsetWidth;
+    const height = activeBtn.offsetHeight;
+    if (!width || !height) return;
 
-    [
-      ['21', '21', '16.65', '16.65'],
-      ['11', '8', '11', '14'],
-      ['8', '11', '14', '11'],
-    ].forEach(function (coords) {
-      const line = document.createElementNS(svgNS, 'line');
-      line.setAttribute('x1', coords[0]);
-      line.setAttribute('y1', coords[1]);
-      line.setAttribute('x2', coords[2]);
-      line.setAttribute('y2', coords[3]);
-      svg.appendChild(line);
-    });
+    if (instant) {
+      filterIndicatorEl.classList.add('is-instant');
+    }
+    filterIndicatorEl.style.width = width + 'px';
+    filterIndicatorEl.style.height = height + 'px';
+    filterIndicatorEl.style.transform = 'translate3d(' + left + 'px, ' + top + 'px, 0)';
+    filterIndicatorEl.style.opacity = '1';
 
-    return svg;
+    if (instant) {
+      window.requestAnimationFrame(function () {
+        filterIndicatorEl.classList.remove('is-instant');
+      });
+    }
   }
 
-  function renderFilters() {
+  function renderFilters(fromUserClick) {
     const categories = (siteConfig && siteConfig.categories) || [];
-    filterBarEl.textContent = '';
 
-    categories.forEach(function (cat) {
-      const count = countByCategory(cat.id);
-      const isSelected = !activeTag && cat.id === activeCategory;
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'filter-btn' + (isSelected ? ' is-active' : '');
-      btn.dataset.category = cat.id;
-      btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+    if (!filterTrackEl || !filterBarEl.contains(filterTrackEl)) {
+      filterBarEl.textContent = '';
+      filterTrackEl = document.createElement('div');
+      filterTrackEl.className = 'filter-track';
 
-      const labelSpan = document.createElement('span');
-      labelSpan.textContent = cat.label;
-      const countSpan = document.createElement('span');
-      countSpan.className = 'filter-count';
-      countSpan.textContent = String(count);
+      filterIndicatorEl = document.createElement('span');
+      filterIndicatorEl.className = 'filter-indicator';
+      filterIndicatorEl.setAttribute('aria-hidden', 'true');
+      filterTrackEl.appendChild(filterIndicatorEl);
 
-      btn.appendChild(labelSpan);
-      btn.appendChild(countSpan);
+      categories.forEach(function (cat) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'filter-btn';
+        btn.dataset.category = cat.id;
 
-      btn.addEventListener('click', function () {
-        activeCategory = cat.id;
-        activeTag = '';
-        renderAll({ type: 'category', id: cat.id });
-        syncFilterUrl('push');
+        const labelSpan = document.createElement('span');
+        labelSpan.className = 'filter-label';
+        labelSpan.textContent = cat.label;
+
+        const countSpan = document.createElement('span');
+        countSpan.className = 'filter-count';
+
+        btn.appendChild(labelSpan);
+        btn.appendChild(countSpan);
+
+        btn.addEventListener('click', function () {
+          activeCategory = cat.id;
+          activeTag = '';
+          renderAll({ type: 'category', id: cat.id }, true);
+          syncFilterUrl('push');
+        });
+
+        filterTrackEl.appendChild(btn);
       });
 
-      filterBarEl.appendChild(btn);
+      filterBarEl.appendChild(filterTrackEl);
+    }
+
+    const btns = filterTrackEl.querySelectorAll('.filter-btn');
+    let activeBtnEl = null;
+    btns.forEach(function (btn) {
+      const catId = btn.dataset.category;
+      const count = countByCategory(catId);
+      const isSelected = !activeTag && catId === activeCategory;
+      btn.classList.toggle('is-active', isSelected);
+      btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+      const countEl = btn.querySelector('.filter-count');
+      if (countEl) countEl.textContent = String(count);
+      if (isSelected) activeBtnEl = btn;
     });
+
+    positionFilterIndicator(!indicatorReady);
+    indicatorReady = true;
+
+    if (fromUserClick && activeBtnEl && filterBarEl.scrollWidth > filterBarEl.clientWidth) {
+      const reduceMotion =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      activeBtnEl.scrollIntoView({
+        behavior: reduceMotion ? 'auto' : 'smooth',
+        inline: 'center',
+        block: 'nearest',
+      });
+    }
   }
 
   function createShuffleIcon() {
@@ -459,15 +491,6 @@ export const gallery = (function () {
         img.style.objectPosition = item.thumbPosition;
       }
 
-      const catBadge = document.createElement('span');
-      catBadge.className = 'work-cat-badge';
-      catBadge.textContent = getCategoryLabel(item.category);
-
-      const zoomHint = document.createElement('span');
-      zoomHint.className = 'work-zoom-hint';
-      zoomHint.setAttribute('aria-hidden', 'true');
-      zoomHint.appendChild(createZoomIcon());
-
       thumb.appendChild(img);
       if (images.length > 1) {
         card.classList.add('has-multi');
@@ -481,15 +504,13 @@ export const gallery = (function () {
           secondaryImg.style.objectPosition = item.thumbPosition;
         }
         thumb.appendChild(secondaryImg);
-      }
-      thumb.appendChild(catBadge);
-      if (images.length > 1) {
+
         const multiBadge = document.createElement('span');
         multiBadge.className = 'work-multi-badge';
-        multiBadge.textContent = images.length + ' 張照片';
+        multiBadge.setAttribute('aria-label', '共 ' + images.length + ' 張照片');
+        multiBadge.textContent = '1 / ' + images.length;
         thumb.appendChild(multiBadge);
       }
-      thumb.appendChild(zoomHint);
 
       // 內容區（將開燈箱的 button 放在標題內，配合 CSS stretched-link，避免巢狀互動元件）
       const body = document.createElement('div');
@@ -554,8 +575,8 @@ export const gallery = (function () {
     }
   }
 
-  function renderAll(focusTarget) {
-    renderFilters();
+  function renderAll(focusTarget, fromUserClick) {
+    renderFilters(Boolean(fromUserClick));
     renderFeaturedToolbar();
     renderGrid();
     restoreFocus(focusTarget);
@@ -641,6 +662,27 @@ export const gallery = (function () {
 
     applyStateFromUrl();
     window.addEventListener('popstate', applyStateFromUrl);
+
+    let resizeTick = false;
+    window.addEventListener(
+      'resize',
+      function () {
+        if (!resizeTick) {
+          resizeTick = true;
+          window.requestAnimationFrame(function () {
+            resizeTick = false;
+            positionFilterIndicator(true);
+          });
+        }
+      },
+      { passive: true }
+    );
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        positionFilterIndicator(true);
+      });
+    }
   }
 
   return {

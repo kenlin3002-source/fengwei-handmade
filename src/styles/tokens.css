@@ -30,12 +30,13 @@
   --font-serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
   --font-sans: 'Noto Sans TC', 'PingFang TC', 'Hiragino Sans TC', 'Microsoft JhengHei', sans-serif;
 
-  /* 陰影與圓角 */
-  --shadow-soft: 0 8px 28px rgba(62, 54, 46, 0.06);
-  --shadow-hover: 0 14px 36px rgba(62, 54, 46, 0.11);
-  --shadow-float: 0 18px 44px rgba(62, 54, 46, 0.14);
+  /* 陰影與圓角（兩階系統：大舞台 26px / 中展卡 18px） */
+  --shadow-soft: 0 8px 28px rgba(62, 54, 46, 0.055);
+  --shadow-hover: 0 14px 36px rgba(62, 54, 46, 0.1);
+  --shadow-float: 0 20px 48px rgba(62, 54, 46, 0.12);
 
-  --radius-xl: 24px;
+  --radius-stage: 26px;
+  --radius-xl: 26px;
   --radius-lg: 18px;
   --radius-md: 12px;
   --radius-sm: 8px;
@@ -44,5 +45,5 @@
   /* 版面寬度與間距 */
   --container-max: 1120px;
   --nav-height: 70px;
-  --section-py: clamp(64px, 8vw, 108px);
+  --section-py: clamp(76px, 9.5vw, 128px);
 }
