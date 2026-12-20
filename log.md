@@ -60,6 +60,7 @@
   - [x] ~~重構「專屬客製選布（`#custom`）」：採方案 C1（Apple 式原布微距展示幕＋6 塊真實花布圓形色票切換＋4 字「訂製須知 ›」＋微距微標與手機滑動切布）~~
   - [x] ~~第二波日式 Apple 提純（統一無框大寫小標、霧面實色按鍵、Hero 無框 26px 主照與毛玻璃浮卡、無縫色階留白、`#works` 滑動分段分類器與無框畫廊展卡、`#contact` 無框雙軌與 3 欄 Footer）~~
   - [x] ~~首頁 80→95 旗艦升級（全站商業漏斗校準：Hero H1 雙主力按鈕與樓層導覽分流、`#about` 雙微連結與捲動掃光／緩縮對焦、`#works` 非對稱頁首與卡片底線齊平＋策展收尾導流帶、燈箱 2.0 單一 `查看更多當季商品 ›` 與彈簧展開、`#custom` 主鈕反轉與 `0.14` Lerp 阻尼微距、`#workshop` 920px 非對稱頁首與 Bento 暖光微追蹤、`#contact` 去重純粹聚焦社群賣場、頂部 `1.5px` 針線捲動進度條與純文字下拉寬鬆呼吸感）~~
+  - [x] ~~首頁 90→95+ 精雕封板（全站修長 `42px` 深焙炭棕主鈕＋統一 `1.5px` SVG 細箭頭、Hero `0.92fr 1.08fr` 去冗餘 Eyebrow 與 `LXGW WenKai TC` 手寫詩、`#about` `1240px` 外展跨頁＋照片正下方入口＋`0.16` Lerp 液態阻尼、`#works` 正置中分類欄＋純圖示 `↻`＋去敘述展卡＋桌機 12 件 2×2 雜誌格＋行動版標籤緊貼齊整、燈箱補一鍵複製作品連結、`#custom` 隨布變色柔霧環境光＋克制 `1.16×` 阻尼微距＋桌機單屏完整構圖＋單一主鈕、`#workshop` 紙本底線分頁軌＋柔霧鼠尾草綠磚、統一 Footer 色階、隱藏系統捲軸溝槽與 `Esc` 捲動自動釋放焦點框）~~
 
 ### 1.3 團體手作教學與研習邀約（`#workshop`）與文案潤飾
 - [x] ~~重構 `#workshop` 為獨立元件 `WorkshopSection.astro`（定案 W2-A 教學三步驟動態窗：920px / 26px Bento、三款手縫線稿 SVG 微動畫、4.5 秒自動輪播與移入/點擊暫停、對稱四字標籤）~~
@@ -100,6 +101,24 @@
 ---
 
 # Part 2｜施工紀錄（最新日期置頂）
+
+## 2026-12-21 — 首頁日式 Apple 簡潔風全階段升級（60→95+，合併自 `editorial_redesign`）
+
+1. **全站視覺語言統一與商業漏斗重校**：
+   - 定調「日式 Apple 簡潔風（BALMUDA × Apple × KINTO × 土屋鞄）」：隱藏右側系統捲軸溝槽並以頂緣 `1.5px` 鼠尾草綠針線捲動進度條串聯全頁；統一兩階圓角（`26px` / `18px`）、修長 `42px` 深焙炭棕（`#3E362E`）主鈕與 `1.5px` 內嵌 SVG 細箭頭（`.icon-arrow`）。
+   - `SiteHeader.astro` 升級為桌機 4 大主門（方案 2 預留獨立分頁）＋ Apple 純文字全寬毛玻璃下拉面板（固定三欄 CSS Grid 軌道 0px 位移、防 `Hover-Click` 誤關、`focusout` 收合與 `Esc` 關閉後捲動自動 `blur()`）＋右上常駐「訂製袋」＋手機 2 線漢堡上下分層毛玻璃抽屜；新增預設隱藏的後台檔期微通知帶 `AnnouncementBar.astro`（預留 `window.Fengwei.setAnnouncement()`）與全站統一色階 3 欄 `SiteFooter.astro`。
+   - 商業漏斗徹底收斂為官網主場：Hero 雙按鈕直通 `/products` 與 `/fabrics`、下方 3 欄專責首頁樓層快速導覽；全站未上線分頁入口統一透過 `data-future-route` 觸發 `#fwSoonToast` 優雅提示（零 404）。
+2. **五大核心區塊視覺質變與元件重構**：
+   - **Hero**：移除冗餘 Eyebrow、調整為 `0.92fr 1.08fr` 並加上暖日光暈與 `0.16` Lerp 雙層視差；媽媽親筆四行詩換裝 `LXGW WenKai TC`（霞鶩文楷繁體）保留原斷行節奏。
+   - **`#about`（`AboutSection.astro`）**：導入捲動逐字漸層掃光宣言、外展至 `1240px` 的不對稱雙景跨頁與日系直書短句、左右照片下方微入口（`品牌故事 →` / `光影日常 →`）及金句純粹留白；掃光／緩縮對焦／視差皆採 `0.16` Lerp 液態阻尼（收斂自動停 rAF）。
+   - **`#works` 與燈箱 2.0（`gallery.js` / `Lightbox.astro` / `lightbox.js`）**：左對齊標題＋正置中滑動分段分類器（`1fr auto 1fr`，窄螢幕零橫向捲動自適應折排）＋右側純圖示圓形 `↻` 換一批鈕；展卡去敘述化（照片顯影落定＋標題＋至多 3 顆緊貼標籤消除行動版空洞），桌機 12 件精選啟用首件 `2×2` 主角雜誌非對稱策展格（5 排零空格）；燈箱升級 `blur(16px)` 彈簧展開、單一炭棕主鈕 `查看更多當季商品 →` 與一鍵複製作品分享連結小圖示。
+   - **`#custom`（`CustomSection.astro`）**：新增 6 塊高畫質原布實拍素材（`public/assets/images/fabrics/`）與隨布呼吸變色柔霧環境光、畫面內克制 `1.16×` Lerp 阻尼微距、手機單排 6 顆圓形色票與單一主鈕收尾；桌機收斂至 `840px / 16:9 / max-height: 46vh` 達成單屏完整構圖。
+   - **`#workshop`（`WorkshopSection.astro`）與 `#contact`**：重構為 W2-A `920px` Bento（紙本底線分頁軌、三款手縫線稿 SVG 微動畫、4.5 秒自動輪播、Bento 暖日光澤微追蹤與柔霧莫蘭迪鼠尾草綠邀約磚）；`#contact` 精簡為純粹開放式 IG／Pinkoi 雙軌結尾。
+3. **工程健檢、A11y 與雙端驗證**：
+   - 抽出共用 `getWorkImages()`（`src/utils/url.js`）、補齊鍵盤 `.skip-link`、燈箱右欄 `overflow-y: auto`、全面嚴守 `prefers-reduced-motion` 與 `threshold: 0`。
+   - 依 `GEMINI.md` 規範完成 `structure.md` 與 `log.md` 拆解歸檔並 `git rm HANDOFF.md`；通過 `validate_works.py`、`npm run build` 及桌機（`1440×900`）／手機（`390×844`）實測（0 Console Error、0 破圖、0 水平溢位）。
+
+---
 
 ## 2026-12-19 — 文件系統重構為「4 常駐核心檔＋分支接力檔 `HANDOFF.md`」
 
