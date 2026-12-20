@@ -17,38 +17,42 @@ import { withBase } from '../utils/url.js';
     <!-- 下半部：不對稱雙景雜誌跨頁＋日系直書短句 -->
     <div class="spread-grid">
       <!-- 景一：戶外擺攤（主畫面，寬幅大比例） -->
-      <figure class="spread-scene spread-scene--primary" data-parallax-item="up">
-        <div class="spread-frame spread-frame--primary">
-          <div class="spread-img-scale" data-scale-item>
-            <img
-              src={withBase('assets/images/hero/outside2.jpg')}
-              alt="鳳尾手作戶外擺攤桌面、布包與手寫木牌"
-              loading="lazy"
-            />
+      <div class="spread-parallax" data-parallax-item="up">
+        <figure class="spread-scene spread-scene--primary">
+          <div class="spread-frame spread-frame--primary">
+            <div class="spread-img-scale" data-scale-item>
+              <img
+                src={withBase('assets/images/hero/outside2.jpg')}
+                alt="鳳尾手作戶外擺攤桌面、布包與手寫木牌"
+                loading="lazy"
+              />
+            </div>
           </div>
-        </div>
-        <figcaption class="tategaki-note tategaki-note--primary">
-          <span class="tategaki-thread" aria-hidden="true"></span>
-          <span class="tategaki-text">一針一線，慢慢完成</span>
-        </figcaption>
-      </figure>
+          <figcaption class="tategaki-note tategaki-note--primary">
+            <span class="tategaki-thread" aria-hidden="true"></span>
+            <span class="tategaki-text">一針一線，慢慢完成</span>
+          </figcaption>
+        </figure>
+      </div>
 
       <!-- 景二：台北 101 與手作三角布旗（右下錯落留白） -->
-      <figure class="spread-scene spread-scene--secondary" data-parallax-item="down">
-        <figcaption class="tategaki-note tategaki-note--secondary">
-          <span class="tategaki-thread" aria-hidden="true"></span>
-          <span class="tategaki-text">街角光影，留進日常</span>
-        </figcaption>
-        <div class="spread-frame spread-frame--secondary">
-          <div class="spread-img-scale" data-scale-item>
-            <img
-              src={withBase('assets/images/hero/photography-101.jpg')}
-              alt="自然光下的手作三角布旗、老屋瓦簷與台北 101 日常攝影"
-              loading="lazy"
-            />
+      <div class="spread-parallax spread-parallax--secondary" data-parallax-item="down">
+        <figure class="spread-scene spread-scene--secondary">
+          <figcaption class="tategaki-note tategaki-note--secondary">
+            <span class="tategaki-thread" aria-hidden="true"></span>
+            <span class="tategaki-text">街角光影，留進日常</span>
+          </figcaption>
+          <div class="spread-frame spread-frame--secondary">
+            <div class="spread-img-scale" data-scale-item>
+              <img
+                src={withBase('assets/images/hero/photography-101.jpg')}
+                alt="自然光下的手作三角布旗、老屋瓦簷與台北 101 日常攝影"
+                loading="lazy"
+              />
+            </div>
           </div>
-        </div>
-      </figure>
+        </figure>
+      </div>
     </div>
 
     <!-- 底部極簡置中留白金句與雙微連結入口（呼應上方「擺攤布作 × 101 攝影」雙景跨頁） -->
@@ -131,8 +135,7 @@ import { withBase } from '../utils/url.js';
     background-clip: text;
     color: transparent;
     -webkit-text-fill-color: transparent;
-    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: background-position, transform;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   @supports not ((-webkit-background-clip: text) or (background-clip: text)) {
@@ -168,6 +171,16 @@ import { withBase } from '../utils/url.js';
     align-items: start;
   }
 
+  /* 外層純責捲動視差（零 transition 延遲，跟手不拖影） */
+  .spread-parallax {
+    transform: translateY(var(--py, 0px));
+  }
+
+  .spread-parallax--secondary {
+    margin-top: clamp(76px, 11vw, 152px);
+  }
+
+  /* 內層純責單次進場浮現，避免與捲動視差互相干擾 */
   .spread-scene {
     margin: 0;
     display: grid;
@@ -181,7 +194,7 @@ import { withBase } from '../utils/url.js';
 
   .about-editorial.is-entered .spread-scene {
     opacity: 1;
-    transform: translateY(var(--py, 0px));
+    transform: translateY(0);
   }
 
   .spread-scene--primary {
@@ -192,7 +205,6 @@ import { withBase } from '../utils/url.js';
   .spread-scene--secondary {
     grid-template-columns: auto minmax(0, 1fr);
     gap: clamp(14px, 2vw, 24px);
-    margin-top: clamp(76px, 11vw, 152px);
     transition-delay: 120ms;
   }
 
@@ -215,8 +227,7 @@ import { withBase } from '../utils/url.js';
     width: 100%;
     height: 100%;
     transform: scale(var(--img-scale, 1.07));
-    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform;
+    transition: transform 0.16s ease-out;
   }
 
   .spread-frame img {
@@ -371,7 +382,7 @@ import { withBase } from '../utils/url.js';
       gap: 36px;
     }
 
-    .spread-scene--secondary {
+    .spread-parallax--secondary {
       margin-top: 0;
     }
 
@@ -464,6 +475,7 @@ import { withBase } from '../utils/url.js';
 
     .manifesto-line,
     .manifesto-sub,
+    .spread-parallax,
     .spread-scene,
     .spread-img-scale,
     .tategaki-thread,

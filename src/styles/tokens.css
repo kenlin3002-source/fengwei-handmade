@@ -25,10 +25,15 @@
 
   --border-warm: #E7DDD0;
   --stitch: #D8CDBE;
+  --surface-stage: #EAE2D6;
+  --btn-primary-bg: #B56148;
+  --btn-sage-bg: #4C5D48;
+  --btn-sage-hover: #3D4C3A;
 
   /* 字體 */
   --font-serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
   --font-sans: 'Noto Sans TC', 'PingFang TC', 'Hiragino Sans TC', 'Microsoft JhengHei', sans-serif;
+  --font-handwriting: 'LXGW WenKai TC', 'Noto Serif TC', serif;
 
   /* 陰影與圓角（兩階系統：大舞台 26px / 中展卡 18px） */
   --shadow-soft: 0 8px 28px rgba(62, 54, 46, 0.055);
@@ -36,7 +41,6 @@
   --shadow-float: 0 20px 48px rgba(62, 54, 46, 0.12);
 
   --radius-stage: 26px;
-  --radius-xl: 26px;
   --radius-lg: 18px;
   --radius-md: 12px;
   --radius-sm: 8px;

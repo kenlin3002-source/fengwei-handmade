@@ -4,7 +4,7 @@
    ========================================================= */
 
 import { siteConfig } from '../data/siteConfig.js';
-import { withBase } from '../utils/url.js';
+import { getWorkImages } from '../utils/url.js';
 
 export const lightbox = (function () {
   const TRANSPARENT_IMG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E";
@@ -57,22 +57,6 @@ export const lightbox = (function () {
     prevBtn = document.getElementById('lbPrev');
     nextBtn = document.getElementById('lbNext');
     closeBtn = document.getElementById('lbClose');
-  }
-
-  function resolveImageUrl(path) {
-    if (!path) return '';
-    if (/^(https?:|data:|\/)/i.test(path)) return path;
-    return withBase(path);
-  }
-
-  function getWorkImages(item) {
-    const raw =
-      item && Array.isArray(item.images) && item.images.length > 0
-        ? item.images
-        : item && item.image
-          ? [item.image]
-          : [];
-    return raw.map(resolveImageUrl);
   }
 
   function getCategoryLabel(categoryId) {

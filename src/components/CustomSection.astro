@@ -240,12 +240,12 @@ const fabrics = [
     position: relative;
     width: 100%;
     aspect-ratio: 16 / 10;
-    border-radius: 26px;
+    border-radius: var(--radius-stage);
     overflow: hidden;
-    background: #EAE2D6;
+    background: var(--surface-stage);
     border: 1px solid rgba(231, 221, 208, 0.9);
     box-shadow: var(--shadow-float);
-    cursor: zoom-in;
+    cursor: pointer;
   }
 
   .fabric-slide {
@@ -262,7 +262,6 @@ const fabrics = [
     transition:
       opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1),
       transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: opacity, transform;
   }
 
   .fabric-slide.is-active {
@@ -499,36 +498,65 @@ const fabrics = [
     .fabric-plate {
       left: 12px;
       bottom: 12px;
-      padding: 7px 14px;
-      gap: 6px;
+      max-width: calc(100% - 100px);
+      padding: 6px 12px;
+      gap: 5px;
     }
 
     .fabric-plate-name {
-      font-size: 13.5px;
+      font-size: 13px;
+      white-space: nowrap;
     }
 
     .fabric-plate-mat {
-      font-size: 12px;
+      font-size: 11.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .fabric-counter {
       right: 12px;
-      bottom: 14px;
-      padding: 4px 10px;
+      bottom: 13px;
+      padding: 4px 9px;
       font-size: 11px;
     }
 
     .swatch-rail {
-      gap: 11px;
+      flex-wrap: nowrap;
+      gap: 10px;
     }
 
     .swatch-btn {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
     }
   }
 
   @media (max-width: 480px) {
+    .swatch-rail {
+      gap: 9px;
+    }
+
+    .swatch-btn {
+      width: 39px;
+      height: 39px;
+    }
+
+    .fabric-plate {
+      max-width: calc(100% - 92px);
+      padding: 5px 11px;
+    }
+
+    .fabric-plate-name {
+      font-size: 12.5px;
+    }
+
+    .fabric-plate-mat {
+      font-size: 11px;
+    }
+
     .atelier-rhythm {
       font-size: 13px;
       gap: 8px 10px;

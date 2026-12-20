@@ -61,6 +61,29 @@ button {
   padding: 0 20px;
 }
 
+/* 鍵盤無障礙：跳至主要內容 */
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 12px;
+  z-index: 1200;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--text-main);
+  color: #FFFDF9;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transform: translateY(-140%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 2px solid var(--sage);
+  outline-offset: 2px;
+}
+
 /* 頂部三色手作織帶 */
 .fabric-ribbon {
   height: 5px;
@@ -164,7 +187,7 @@ button {
 }
 
 .btn-primary {
-  background: #B56148;
+  background: var(--btn-primary-bg);
   color: #FFFDF9;
   box-shadow: 0 4px 14px rgba(62, 54, 46, 0.12);
 }
@@ -176,13 +199,13 @@ button {
 }
 
 .btn-sage {
-  background: #4C5D48;
+  background: var(--btn-sage-bg);
   color: #FFFDF9;
   box-shadow: 0 4px 14px rgba(58, 71, 55, 0.12);
 }
 
 .btn-sage:hover {
-  background: #3D4C3A;
+  background: var(--btn-sage-hover);
   transform: translateY(-1px);
   box-shadow: 0 8px 20px rgba(58, 71, 55, 0.18);
 }

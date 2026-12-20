@@ -2,22 +2,52 @@
    鳳尾手作｜導覽列、手機選單與捲動浮現動畫 (Navigation)
    ========================================================= */
 
-function initScrollProgress() {
+function initScrollEffects() {
+  const header = document.getElementById('siteHeader');
   const bar = document.getElementById('scrollProgress');
-  if (!bar) return;
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const hero = document.querySelector('.hero');
+  const reduceMotion =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (bar && reduceMotion) {
     bar.style.setProperty('--scroll-p', '0');
-    return;
   }
+
+  if (!header && !bar && !hero) return;
 
   let ticking = false;
 
   function update() {
     ticking = false;
-    const doc = document.documentElement;
-    const maxScroll = Math.max(0, doc.scrollHeight - window.innerHeight);
-    const ratio = maxScroll > 0 ? Math.max(0, Math.min(1, window.scrollY / maxScroll)) : 0;
-    bar.style.setProperty('--scroll-p', ratio.toFixed(4));
+    const scrollY = window.scrollY;
+
+    if (header) {
+      header.classList.toggle('is-scrolled', scrollY > 16);
+    }
+
+    if (bar && !reduceMotion) {
+      const doc = document.documentElement;
+      const maxScroll = Math.max(0, doc.scrollHeight - window.innerHeight);
+      const ratio = maxScroll > 0 ? Math.max(0, Math.min(1, scrollY / maxScroll)) : 0;
+      bar.style.setProperty('--scroll-p', ratio.toFixed(4));
+    }
+
+    if (hero && !reduceMotion) {
+      if (window.innerWidth <= 960) {
+        hero.style.setProperty('--hero-py-main', '0px');
+        hero.style.setProperty('--hero-py-float', '0px');
+      } else {
+        const rect = hero.getBoundingClientRect();
+        const vh = window.innerHeight || 800;
+        if (rect.bottom >= -80 && rect.top <= vh + 80) {
+          const progress = Math.max(-0.5, Math.min(1, -rect.top / Math.max(1, rect.height)));
+          const mainShift = Math.max(-14, Math.min(14, progress * -16));
+          const floatShift = Math.max(-22, Math.min(22, progress * 24));
+          hero.style.setProperty('--hero-py-main', mainShift.toFixed(1) + 'px');
+          hero.style.setProperty('--hero-py-float', floatShift.toFixed(1) + 'px');
+        }
+      }
+    }
   }
 
   function onScroll() {
@@ -32,21 +62,11 @@ function initScrollProgress() {
   update();
 }
 
-function initStickyHeader() {
-  const header = document.getElementById('siteHeader');
-  if (!header) return;
-
-  function onScroll() {
-    header.classList.toggle('is-scrolled', window.scrollY > 16);
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-}
-
 function initMobileMenu() {
   const header = document.getElementById('siteHeader');
   const toggleBtn = document.getElementById('navToggle');
   const mobileMenu = document.getElementById('mobileMenu');
+  const scrim = document.getElementById('navFlyoutScrim');
   if (!toggleBtn || !mobileMenu) return;
 
   function setMenuOpen(open) {
@@ -54,11 +74,24 @@ function initMobileMenu() {
     toggleBtn.classList.toggle('is-open', open);
     toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     toggleBtn.setAttribute('aria-label', open ? '關閉導覽選單' : '開啟導覽選單');
+    if (scrim && window.innerWidth <= 760) {
+      scrim.classList.toggle('is-open', open);
+    } else if (scrim && !open) {
+      scrim.classList.remove('is-open');
+    }
   }
 
   toggleBtn.addEventListener('click', function () {
     setMenuOpen(!mobileMenu.classList.contains('is-open'));
   });
+
+  if (scrim) {
+    scrim.addEventListener('click', function () {
+      if (mobileMenu.classList.contains('is-open')) {
+        setMenuOpen(false);
+      }
+    });
+  }
 
   mobileMenu.querySelectorAll('a, [data-future-route]').forEach(function (item) {
     item.addEventListener('click', function () {
@@ -115,44 +148,6 @@ function initScrollReveal() {
   els.forEach(function (el) {
     observer.observe(el);
   });
-}
-
-function initHeroParallax() {
-  const hero = document.querySelector('.hero');
-  if (!hero) return;
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  let ticking = false;
-
-  function update() {
-    ticking = false;
-    if (window.innerWidth <= 960) {
-      hero.style.setProperty('--hero-py-main', '0px');
-      hero.style.setProperty('--hero-py-float', '0px');
-      return;
-    }
-
-    const rect = hero.getBoundingClientRect();
-    const vh = window.innerHeight || 800;
-    if (rect.bottom < -80 || rect.top > vh + 80) return;
-
-    const progress = Math.max(-0.5, Math.min(1, -rect.top / Math.max(1, rect.height)));
-    const mainShift = Math.max(-14, Math.min(14, progress * -16));
-    const floatShift = Math.max(-22, Math.min(22, progress * 24));
-    hero.style.setProperty('--hero-py-main', mainShift.toFixed(1) + 'px');
-    hero.style.setProperty('--hero-py-float', floatShift.toFixed(1) + 'px');
-  }
-
-  function onScroll() {
-    if (!ticking) {
-      ticking = true;
-      window.requestAnimationFrame(update);
-    }
-  }
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
-  update();
 }
 
 function initAnnouncementBar() {
@@ -452,12 +447,10 @@ function initSoonPortals() {
 }
 
 export function initNavigation() {
-  initStickyHeader();
-  initScrollProgress();
+  initScrollEffects();
   initDesktopMegaMenu();
   initMobileMenu();
   initScrollReveal();
-  initHeroParallax();
   initAnnouncementBar();
   initSoonPortals();
 

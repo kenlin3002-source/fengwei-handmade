@@ -5,7 +5,7 @@
 
 import { siteConfig } from '../data/siteConfig.js';
 import { works as defaultWorks } from '../data/works.js';
-import { withBase } from '../utils/url.js';
+import { getWorkImages } from '../utils/url.js';
 
 export const gallery = (function () {
   let activeCategory = 'featured';
@@ -37,22 +37,6 @@ export const gallery = (function () {
       return siteConfig.getCategoryLabel(categoryId);
     }
     return '';
-  }
-
-  function resolveImageUrl(path) {
-    if (!path) return '';
-    if (/^(https?:|data:|\/)/i.test(path)) return path;
-    return withBase(path);
-  }
-
-  function getWorkImages(item) {
-    const raw =
-      item && Array.isArray(item.images) && item.images.length > 0
-        ? item.images
-        : item && item.image
-          ? [item.image]
-          : [];
-    return raw.map(resolveImageUrl);
   }
 
   function getFeaturedLimit() {
@@ -360,7 +344,6 @@ export const gallery = (function () {
     featuredToolbarEl.textContent = '';
 
     const poolSize = getFeaturedPool().length;
-    const shownCount = getFeaturedWorks().length;
     const shouldShow = !activeTag && activeCategory === 'featured' && poolSize > 1;
 
     if (!shouldShow) {
@@ -370,27 +353,18 @@ export const gallery = (function () {
 
     featuredToolbarEl.classList.add('is-visible');
 
-    const hint = document.createElement('span');
-    hint.textContent =
-      poolSize > shownCount
-        ? '從 ' + poolSize + ' 件精選作品中隨機策展 ' + shownCount + ' 件'
-        : '精選 ' + shownCount + ' 件代表作品';
-
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.id = 'shuffleFeaturedBtn';
     btn.className = 'featured-shuffle-btn';
+    btn.setAttribute('aria-label', '換一批精選');
+    btn.title = '換一批精選';
     btn.appendChild(createShuffleIcon());
-
-    const btnLabel = document.createElement('span');
-    btnLabel.textContent = '換一批精選';
-    btn.appendChild(btnLabel);
 
     btn.addEventListener('click', function () {
       reshuffleFeatured({ type: 'shuffle' });
     });
 
-    featuredToolbarEl.appendChild(hint);
     featuredToolbarEl.appendChild(btn);
   }
 
@@ -532,14 +506,17 @@ export const gallery = (function () {
       });
       titleEl.appendChild(triggerBtn);
 
-      const descEl = document.createElement('p');
-      descEl.className = 'work-desc';
-      descEl.textContent = item.shortDesc;
-
       const tagsWrap = document.createElement('div');
       tagsWrap.className = 'work-card-tags';
 
-      (item.tags || []).forEach(function (t) {
+      // 首頁展卡保留至多 3 顆精簡標籤（若篩選中標籤在後段則優先保留），完整敘述收斂至燈箱內
+      const allTags = Array.isArray(item.tags) ? item.tags : [];
+      let visibleTags = allTags.slice(0, 3);
+      if (activeTag && allTags.indexOf(activeTag) >= 3) {
+        visibleTags = allTags.slice(0, 2).concat([activeTag]);
+      }
+
+      visibleTags.forEach(function (t) {
         const tagBtn = document.createElement('button');
         tagBtn.type = 'button';
         tagBtn.className = 'work-card-tag' + (t === activeTag ? ' is-active' : '');
@@ -551,7 +528,6 @@ export const gallery = (function () {
       });
 
       body.appendChild(titleEl);
-      body.appendChild(descEl);
       body.appendChild(tagsWrap);
 
       card.appendChild(thumb);

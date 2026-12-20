@@ -79,6 +79,7 @@ import { withBase } from '../utils/url.js';
             <img
               src={withBase('assets/images/hero/outside.jpg')}
               alt="陽光下的鳳尾手作日系布作展售桌面與木作手寫招牌"
+              fetchpriority="high"
             />
           </div>
           <div class="hero-float-card">
@@ -110,10 +111,10 @@ import { withBase } from '../utils/url.js';
           </p>
         </div>
 
-        <!-- 左分類器＋右換一批同排控制列（寬螢幕不擠壓、讓作品提早露面） -->
+        <!-- 置中分類器＋右側極簡換一批操作鍵 -->
         <div class="works-controls-row reveal">
           <div id="galleryFilters" class="filter-bar" role="group" aria-label="作品分類篩選"></div>
-          <div id="featuredToolbar" class="featured-toolbar" aria-live="polite"></div>
+          <div id="featuredToolbar" class="featured-toolbar"></div>
         </div>
 
         <!-- 選中 #標籤 時的篩選提示列 -->
@@ -124,7 +125,6 @@ import { withBase } from '../utils/url.js';
 
         <!-- Apple 式策展收尾導流帶（預留 /products） -->
         <div class="works-portal reveal">
-          <p class="works-portal-note">這裡展示精選 12 件 · 當季現貨與詳細規格收錄於商品目錄</p>
           <button
             id="worksPortalBtn"
             type="button"

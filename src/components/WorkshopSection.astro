@@ -548,6 +548,7 @@ import { siteConfig } from '../data/siteConfig.js';
     font-size: 13px;
     color: var(--text-sub);
     line-height: 1.65;
+    text-wrap: balance;
   }
 
   /* ====== 三步驟手縫線稿微動畫 ====== */
@@ -786,6 +787,7 @@ import { siteConfig } from '../data/siteConfig.js';
     font-weight: 600;
     color: var(--text-sub);
     letter-spacing: 0.03em;
+    text-wrap: balance;
   }
 
   .ws-foot-meta {
@@ -916,7 +918,7 @@ import { siteConfig } from '../data/siteConfig.js';
 
   /* 右下深鼠尾草綠磚 */
   .ws-book-tile {
-    background: linear-gradient(145deg, #4C5D48 0%, #3A4737 100%);
+    background: linear-gradient(145deg, var(--btn-sage-bg) 0%, #3A4737 100%);
     border-color: transparent;
     color: #FFFDF9;
     padding: 24px;
@@ -1011,13 +1013,18 @@ import { siteConfig } from '../data/siteConfig.js';
     }
 
     .ws-tabs {
+      flex-wrap: nowrap;
       gap: 5px;
     }
 
     .ws-tab-btn {
-      padding: 6px 9px;
-      font-size: 11.5px;
-      letter-spacing: 0.01em;
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 6px 4px;
+      font-size: 11px;
+      letter-spacing: 0;
+      white-space: nowrap;
+      text-align: center;
     }
 
     .ws-stage {
