@@ -164,7 +164,7 @@
 /* ====== Hero 主視覺區 ====== */
 .hero {
   padding: clamp(36px, 5vw, 72px) 0 clamp(54px, 7vw, 96px);
-  overflow: hidden;
+  overflow-x: clip;
 }
 
 .hero-grid {

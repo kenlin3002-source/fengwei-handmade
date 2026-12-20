@@ -942,6 +942,7 @@ import { siteConfig } from '../data/siteConfig.js';
     let activeIdx = 0;
     let inViewport = false;
     let hoverPaused = false;
+    let tabHidden = document.hidden;
     let manualPaused = false;
     let timerId: number | null = null;
     let remainingMs = CYCLE_MS;
@@ -954,18 +955,27 @@ import { siteConfig } from '../data/siteConfig.js';
       }
     }
 
+    function isAutoPaused() {
+      return reducedMotion || manualPaused || hoverPaused || tabHidden || !inViewport;
+    }
+
+    function syncPauseVisual() {
+      mainTile?.classList.toggle('is-hover-paused', !manualPaused && (hoverPaused || tabHidden));
+    }
+
     function restartProgressBar() {
       if (!progressEl || reducedMotion || manualPaused) return;
       progressEl.classList.remove('is-running');
       void progressEl.offsetWidth;
-      if (inViewport) {
+      if (inViewport && !tabHidden) {
         progressEl.classList.add('is-running');
+        syncPauseVisual();
       }
     }
 
     function scheduleNext(delayMs: number) {
       clearCycleTimer();
-      if (reducedMotion || manualPaused || hoverPaused || !inViewport || document.hidden) return;
+      if (isAutoPaused()) return;
       remainingMs = delayMs;
       cycleStartTs = performance.now();
       timerId = window.setTimeout(() => {
@@ -973,22 +983,26 @@ import { siteConfig } from '../data/siteConfig.js';
       }, delayMs);
     }
 
-    function pauseForHover() {
-      if (manualPaused || reducedMotion || hoverPaused) return;
-      hoverPaused = true;
+    function pauseTimerPreserveRemaining() {
       if (timerId !== null) {
         const elapsed = performance.now() - cycleStartTs;
         remainingMs = Math.max(400, remainingMs - elapsed);
         clearCycleTimer();
       }
-      mainTile?.classList.add('is-hover-paused');
+      syncPauseVisual();
+    }
+
+    function pauseForHover() {
+      if (manualPaused || reducedMotion || hoverPaused) return;
+      hoverPaused = true;
+      pauseTimerPreserveRemaining();
     }
 
     function resumeFromHover() {
       if (!hoverPaused) return;
       hoverPaused = false;
-      mainTile?.classList.remove('is-hover-paused');
-      if (!manualPaused && inViewport && !document.hidden) {
+      syncPauseVisual();
+      if (!isAutoPaused()) {
         scheduleNext(remainingMs);
       }
     }
@@ -1006,6 +1020,7 @@ import { siteConfig } from '../data/siteConfig.js';
       const idx = ((nextIdx % total) + total) % total;
       if (fromUser) {
         lockManualPause();
+        if (idx === activeIdx) return;
       }
 
       activeIdx = idx;
@@ -1034,10 +1049,10 @@ import { siteConfig } from '../data/siteConfig.js';
         footEl.textContent = footNotes[activeIdx] || '';
       }
       if (counterEl) {
-        counterEl.textContent = `0${activeIdx + 1} / 0${total}`;
+        counterEl.textContent = `${String(activeIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
       }
 
-      if (!fromUser && !manualPaused && !reducedMotion && inViewport) {
+      if (!fromUser && !isAutoPaused()) {
         remainingMs = CYCLE_MS;
         restartProgressBar();
         scheduleNext(CYCLE_MS);
@@ -1081,10 +1096,18 @@ import { siteConfig } from '../data/siteConfig.js';
     }
 
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        pauseForHover();
+      tabHidden = document.hidden;
+      if (tabHidden) {
+        pauseTimerPreserveRemaining();
       } else {
-        resumeFromHover();
+        syncPauseVisual();
+        if (!isAutoPaused()) {
+          if (progressEl && !progressEl.classList.contains('is-running')) {
+            remainingMs = CYCLE_MS;
+            restartProgressBar();
+          }
+          scheduleNext(remainingMs);
+        }
       }
     });
 
@@ -1101,7 +1124,7 @@ import { siteConfig } from '../data/siteConfig.js';
             section.classList.add('is-entered');
             if (!inViewport) {
               inViewport = true;
-              if (!manualPaused && !hoverPaused) {
+              if (!isAutoPaused()) {
                 remainingMs = CYCLE_MS;
                 restartProgressBar();
                 scheduleNext(CYCLE_MS);
@@ -1109,7 +1132,9 @@ import { siteConfig } from '../data/siteConfig.js';
             }
           } else {
             inViewport = false;
+            hoverPaused = false;
             clearCycleTimer();
+            syncPauseVisual();
             progressEl?.classList.remove('is-running');
           }
         });

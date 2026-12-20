@@ -14,21 +14,50 @@ function initStickyHeader() {
 }
 
 function initMobileMenu() {
+  const header = document.getElementById('siteHeader');
   const toggleBtn = document.getElementById('navToggle');
   const mobileMenu = document.getElementById('mobileMenu');
   if (!toggleBtn || !mobileMenu) return;
 
-  toggleBtn.addEventListener('click', function () {
-    const open = mobileMenu.classList.toggle('is-open');
+  function setMenuOpen(open) {
+    mobileMenu.classList.toggle('is-open', open);
     toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggleBtn.setAttribute('aria-label', open ? '關閉導覽選單' : '開啟導覽選單');
+  }
+
+  toggleBtn.addEventListener('click', function () {
+    setMenuOpen(!mobileMenu.classList.contains('is-open'));
   });
 
   mobileMenu.querySelectorAll('a').forEach(function (link) {
     link.addEventListener('click', function () {
-      mobileMenu.classList.remove('is-open');
-      toggleBtn.setAttribute('aria-expanded', 'false');
+      setMenuOpen(false);
     });
   });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && mobileMenu.classList.contains('is-open')) {
+      setMenuOpen(false);
+      toggleBtn.focus({ preventScroll: true });
+    }
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!mobileMenu.classList.contains('is-open')) return;
+    if (header && e.target instanceof Node && !header.contains(e.target)) {
+      setMenuOpen(false);
+    }
+  });
+
+  window.addEventListener(
+    'resize',
+    function () {
+      if (window.innerWidth > 760 && mobileMenu.classList.contains('is-open')) {
+        setMenuOpen(false);
+      }
+    },
+    { passive: true }
+  );
 }
 
 function initScrollReveal() {

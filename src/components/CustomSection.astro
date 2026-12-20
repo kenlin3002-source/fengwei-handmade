@@ -101,6 +101,8 @@ const fabrics = [
               tabindex={idx === 0 ? 0 : -1}
               class:list={['swatch-btn', idx === 0 && 'is-active']}
               data-swatch-btn={idx}
+              data-swatch-name={fabric.name}
+              data-swatch-mat={fabric.material}
             >
               <span class="swatch-clip">
                 <img src={fabric.image} alt="" loading="lazy" />
@@ -529,14 +531,10 @@ const fabrics = [
     const plateEl = section.querySelector<HTMLElement>('.fabric-plate');
     const counterEl = section.querySelector<HTMLElement>('[data-fabric-counter]');
 
-    const meta = [
-      { name: '手繪黑白小貓', material: '原色棉麻' },
-      { name: '鼠尾草綠白熊', material: '日系棉麻' },
-      { name: '暖粉水彩果實', material: '亞麻混紡' },
-      { name: '靛藍森系花卉', material: '原色棉麻' },
-      { name: '北歐晴藍黃花', material: '日系厚棉麻' },
-      { name: '深藍橘心大花', material: '挺括厚棉' },
-    ];
+    const meta = buttons.map((btn) => ({
+      name: btn.dataset.swatchName || '',
+      material: btn.dataset.swatchMat || '',
+    }));
 
     const total = slides.length;
     if (!total) return;
@@ -564,7 +562,7 @@ const fabrics = [
       });
 
       if (counterEl) {
-        counterEl.textContent = `0${activeIdx + 1} / 0${total}`;
+        counterEl.textContent = `${String(activeIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
       }
 
       if (nameEl && matEl) {
